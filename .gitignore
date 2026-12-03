@@ -1,0 +1,13 @@
+# generated artifacts
+knuth-eye-out/
+.tmp/
+
+# profiles are inputs, not source
+*.cpuprofile
+
+# dependencies (none at runtime, but local tooling may add some)
+node_modules/
+
+# editor / OS noise
+.DS_Store
+Thumbs.db

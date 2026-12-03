@@ -1,0 +1,41 @@
+{
+  "name": "knuth-eye",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Find the critical 3% of slow code - in the eye of Knuth - from a flamegraph.",
+  "type": "module",
+  "bin": {
+    "knuth-eye": "./bin/knuth-eye.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/",
+    "demo": "node bin/knuth-eye.mjs demo",
+    "profile:bench": "node bin/knuth-eye.mjs run -- node bench/workload.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bindlez/knuth-eye.git"
+  },
+  "homepage": "https://github.com/bindlez/knuth-eye#readme",
+  "bugs": {
+    "url": "https://github.com/bindlez/knuth-eye/issues"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "SPEC.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "profiling",
+    "flamegraph",
+    "cpuprofile",
+    "speedscope",
+    "knuth"
+  ],
+  "license": "MIT"
+}
