@@ -395,10 +395,18 @@ Six artifacts per run, all in `--out`:
     "verdict": "mostly",
     "caveat": null
   },
-  "critical": [{ "rank": 1, "name": "normalizeFixtures", "kind": "code", "self": 1299.4, "selfPct": 30.921, "site": "fixtures.mjs:118" }],
-  "coverage": [],
-  "top": [],
-  "warmStacks": [],
+  "critical": [
+    { "rank": 1, "name": "normalizeFixtures", "kind": "code", "self": 1299.4, "selfPct": 30.921, "site": "fixtures.mjs:118", "critical": true }
+  ],
+  "coverage": [
+    { "rank": 1, "name": "normalizeFixtures", "kind": "code", "selfPct": 30.921, "inCoverageSet": true }
+  ],
+  "top": [
+    { "rank": 1, "name": "normalizeFixtures", "selfPct": 30.921 }
+  ],
+  "warmStacks": [
+    { "frames": ["runTests", "normalizeFixtures"], "weight": 1.15, "sharePct": 0.027 }
+  ],
   "artifacts": {
     "directory": "/abs/path/knuth-eye-out",
     "svg": "flamegraph.svg", "html": "report.html", "markdown": "report.md",
@@ -407,8 +415,8 @@ Six artifacts per run, all in `--out`:
 }
 ```
 
-The full field-by-field contract, including frame rows and the SVG geometry, is in
-**[SPEC.md](SPEC.md)**.
+Frame rows are abbreviated here; the full field-by-field contract, including every frame
+row field and the SVG geometry, is in **[SPEC.md](SPEC.md)**.
 
 ---
 
@@ -448,13 +456,13 @@ Measured on this machine (Node 26, Windows):
 | workload | result |
 | --- | --- |
 | folded profile, 60,000 stacks × 15 frames | 120 ms parse, 84 ms analyze, 69 MB heap |
-| demo profile (4,200 samples, 125 frames) | instant; artifacts written in well under a second |
+| demo profile (4,200 samples, 125 frames) | ~0.1 s end to end, artifacts included |
 | test suite | 40 tests in ~2 s, including real `run` end-to-end profiles |
 
-Determinism: frame ordering breaks ties by name, the demo profile is generated from a
-fixed seed, artifact file names are stable, and the JSON contains no timestamps. Two runs
-over the same profile produce the same report (the console report itself has the same
-text; only the human-facing artifact directory appears once).
+Determinism: frame ordering breaks ties by name, the demo profile is generated from fixed
+data, artifact file names are stable, and the JSON contains no timestamps. The same profile
+and options produce the same numbers and the same SVG bytes; only the absolute output
+directory recorded in `report.json` changes when you write somewhere else.
 
 ---
 
