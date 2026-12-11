@@ -10,6 +10,7 @@
   "scripts": {
     "test": "node --test test/",
     "demo": "node bin/knuth-eye.mjs demo",
+    "site:build": "node site/build.mjs",
     "profile:bench": "node bin/knuth-eye.mjs run -- node bench/workload.mjs"
   },
   "engines": {

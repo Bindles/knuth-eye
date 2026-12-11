@@ -624,6 +624,7 @@ bottleneck is off-CPU; the slowest stacks and the runtime share point you there.
 ```bash
 npm test          # node --test test/   (54 tests)
 npm run demo
+npm run site:build    # regenerate site/demo from the current CLI
 npm run profile:bench
 ```
 

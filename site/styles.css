@@ -166,6 +166,10 @@ a:hover {
   color: var(--blue);
 }
 
+.mobile-nav {
+  display: none;
+}
+
 .header-cta {
   display: inline-flex;
   align-items: center;
@@ -1534,6 +1538,29 @@ table.report td.num {
 
   .nav {
     gap: 10px;
+  }
+
+  .mobile-nav {
+    display: flex;
+    gap: 18px;
+    padding: 0 0 11px;
+    overflow-x: auto;
+    font-size: 12px;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+
+  .mobile-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobile-nav a {
+    color: var(--ink-soft);
+    text-decoration: none;
+  }
+
+  .mobile-nav a:hover {
+    color: var(--blue);
   }
 
   .header-inner {

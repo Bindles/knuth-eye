@@ -188,6 +188,20 @@ footer.page em{color:var(--muted)}
 </style>
 </head>
 <body>
+<nav class="ke-return" aria-label="knuth-eye site">
+  <a class="ke-return-home" href="/">← knuth-eye project</a>
+  <a href="/blog/">Launch note</a>
+  <a href="https://github.com/bindlez/knuth-eye">GitHub</a>
+  <span>live demo · v0.2.0</span>
+</nav>
+<style>
+.ke-return{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:9px 20px;background:#14212a;color:#f4f1e9;font:12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.ke-return a{color:#dbe6e4;text-decoration:none}
+.ke-return a:hover{color:#fff;text-decoration:underline}
+.ke-return-home{color:#9fd6b6!important;font-weight:650}
+.ke-return span{margin-left:auto;color:#8fa3a6;font:600 9.5px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase}
+@media(max-width:640px){.ke-return{gap:14px;padding:8px 14px}.ke-return span{display:none}}
+</style>
 <main class="page">
 <header class="hero">
   <div class="eyebrow"><span class="dot"></span> knuth-eye · profile atlas</div>
