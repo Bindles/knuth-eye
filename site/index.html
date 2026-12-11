@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>knuth-eye · Find the 3% of code that owns the time</title>
+<meta name="description" content="A zero-dependency CPU profile atlas: the critical 3%, the 97% coverage set, a run timeline, files, hot lines and a reproducible bundle.">
+<meta name="author" content="Bindlez">
+<meta name="theme-color" content="#f4f1e9">
+<link rel="canonical" href="https://knuth-eye-x8hmgc.freebuff.site/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%2314212a'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23f4f1e9' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%238fd0ad'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="knuth-eye">
+<meta property="og:title" content="knuth-eye · Find the 3% of code that owns the time">
+<meta property="og:description" content="A zero-dependency CPU profile atlas: the critical 3%, the 97% coverage set, a run timeline, files, hot lines and a reproducible bundle.">
+<meta property="og:url" content="https://knuth-eye-x8hmgc.freebuff.site/">
+<meta property="og:image" content="https://knuth-eye-x8hmgc.freebuff.site/assets/atlas.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="676">
+<meta property="og:image:alt" content="The knuth-eye report: verdict, critical frames and an interactive flamegraph.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="knuth-eye · Find the 3% of code that owns the time">
+<meta name="twitter:description" content="A zero-dependency CPU profile atlas: the critical 3%, the 97% coverage set, timeline, files, hot lines and a reproducible bundle.">
+<meta name="twitter:image" content="https://knuth-eye-x8hmgc.freebuff.site/assets/atlas.png">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "knuth-eye",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "description": "A zero-dependency Node CLI that turns a CPU profile into an interactive profile atlas: the critical 3%, the 97% coverage set, a run timeline, files, hot lines and a reproducible bundle.",
+  "url": "https://knuth-eye-x8hmgc.freebuff.site/",
+  "downloadUrl": "https://github.com/bindlez/knuth-eye",
+  "softwareVersion": "0.2.0",
+  "license": "https://opensource.org/licenses/MIT",
+  "author": {
+    "@type": "Person",
+    "name": "Bindlez",
+    "url": "https://github.com/bindlez"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the report</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="knuth-eye home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      knuth-eye <small>v0.2.0</small>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#why">Why</a>
+      <a href="#atlas">The atlas</a>
+      <a href="#report">The report</a>
+      <a href="#install">Install</a>
+      <a href="blog/">Launch note</a>
+      <a class="header-cta" href="demo/">Open the demo <span>→</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Zero dependencies · Node 22+ · MIT</p>
+      <h1>Find the <em>3%</em> of code that owns the time.</h1>
+      <p class="lede">A CPU profile gives you a flamegraph. <strong>knuth-eye</strong> gives you the answer: which few frames to optimize, how much they really own, and whether Knuth's 97/3 rule holds in <em>your</em> code.</p>
+      <div class="actions">
+        <a class="button" href="demo/">Open the live profile atlas <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="button button--ghost" href="blog/">Read the launch note</a>
+      </div>
+      <p class="hero-note">One command <span>·</span> six artifacts <span>·</span> no account, upload or network</p>
+    </div>
+
+    <div class="hero-visual">
+      <figure class="shot">
+        <div class="shot-bar" aria-hidden="true">
+          <span class="shot-dots"><i></i><i></i><i></i></span>
+          <span class="shot-url">knuth-eye-out/report.html</span>
+          <span class="shot-tag">offline</span>
+        </div>
+        <img src="assets/atlas.png" width="1280" height="676" alt="The knuth-eye profile atlas: a verdict, four critical frames and a zoomable flamegraph." fetchpriority="high">
+        <figcaption><span><b>The demo report.</b> Real output, not a mock.</span><span>4,200 samples · 125 frames</span></figcaption>
+      </figure>
+      <div class="shot-badge" aria-label="In the demo, four critical frames carry 83.7 percent of the time.">
+        <span>the critical 3%</span>
+        <strong>4 frames · <em>83.7%</em></strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="Demo numbers">
+    <div class="stats">
+      <div class="stat"><b>4 / 125</b><span><em>critical frames</em> · the slowest 3% of code</span></div>
+      <div class="stat"><b>83.7%</b><span>of measured time inside those <em>four frames</em></span></div>
+      <div class="stat"><b>74</b><span>frames needed to cover <em>97%</em> of the time</span></div>
+      <div class="stat"><b>0</b><span>runtime dependencies, <em>zero</em> network calls</span></div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="why">
+    <div class="section-head">
+      <div>
+        <p class="kicker">The gap after the flamegraph</p>
+        <h2>Width tells you where it was. It does not tell you what to change.</h2>
+      </div>
+      <p>A wide frame may be wide because one child is hot. Hovering every box is not a method. Knuth's claim is testable, so this tool tests it on your profile.</p>
+    </div>
+
+    <div class="gap-grid">
+      <article class="gap-card">
+        <span class="tag">A beautiful answer</span>
+        <h3>Where did the time go?</h3>
+        <p>A flamegraph shows inclusive time: every sample that passed through a frame. It is the right picture for a call path, and the wrong unit for choosing work.</p>
+        <p>In a real profile, the interesting part is a small set scattered across hundreds of frames. The eye sees width; the optimizer needs <strong>self time</strong>.</p>
+      </article>
+      <article class="gap-card gap-card--accent">
+        <span class="tag">The next question</span>
+        <h3>What is the smallest set worth optimizing?</h3>
+        <p>Rank frames by self time. Take the slowest <code>ceil(3% × code frames)</code>. Then walk that ranking until it covers 97% of the time.</p>
+        <p class="quote">“We should forget about small efficiencies, say about 97% of the time: premature optimization is the root of all evil. Yet we should not pass up our opportunities in that critical 3%.”<span>Donald E. Knuth · 1974</span></p>
+      </article>
+    </div>
+
+    <div class="flow">
+      <div class="flow-step">
+        <span class="num" aria-hidden="true">01</span>
+        <h3>The critical set</h3>
+        <p>The slowest 3% of code frames by self time. A fixed fraction of the program, not a fixed number of milliseconds.</p>
+      </div>
+      <div class="flow-step">
+        <span class="num" aria-hidden="true">02</span>
+        <h3>The coverage set</h3>
+        <p>The smallest prefix of the ranking that reaches 97%. This is the honest answer to how much code Knuth's rule needs here.</p>
+      </div>
+      <div class="flow-step">
+        <span class="num" aria-hidden="true">03</span>
+        <h3>The verdict</h3>
+        <p><code>confirmed</code>, <code>mostly</code>, <code>split</code> or <code>diffuse</code> — with attribution, caveats and the exact numbers beside the claim.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section section--tight" id="atlas">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Not a picture · an instrument</p>
+        <h2>A profile atlas you can read, zoom and keep.</h2>
+      </div>
+      <p>The report is one self-contained page. It opens offline, follows dark mode, and puts the evidence next to the verdict instead of in a separate notebook.</p>
+    </div>
+
+    <div class="features">
+      <article class="feature">
+        <div class="feature-kicker"><span>01 · Explore</span><i aria-hidden="true"></i></div>
+        <h3>Zoom, search, read every frame.</h3>
+        <p>Click a frame to focus its subtree. The breadcrumb keeps the path, <kbd>Esc</kbd> resets and <kbd>/</kbd> searches. Hover shows this node's self time, inclusive time, kind and hottest site.</p>
+        <div class="mini mini-frames" aria-hidden="true">
+          <i style="width:100%"></i><i style="width:78%"></i><i style="width:52%"></i><i style="width:29%"></i>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="feature-kicker"><span>02 · When</span><i aria-hidden="true"></i></div>
+        <h3>See when the time happened.</h3>
+        <p>A 48-bucket timeline over the sampled span highlights the busiest 10%. Profiles without timestamps omit it rather than fake a shape.</p>
+        <div class="mini mini-spark" aria-hidden="true">
+          <i style="height:16%"></i><i style="height:22%"></i><i style="height:18%"></i><i style="height:30%"></i><i style="height:26%"></i><i style="height:35%"></i><i style="height:48%"></i><i style="height:40%"></i><i style="height:55%"></i><i style="height:42%"></i><i class="hot" style="height:88%"></i><i class="hot" style="height:100%"></i><i class="hot" style="height:72%"></i><i style="height:46%"></i><i style="height:38%"></i><i style="height:44%"></i><i style="height:29%"></i><i style="height:33%"></i><i style="height:24%"></i><i style="height:28%"></i><i style="height:18%"></i><i style="height:21%"></i><i style="height:12%"></i><i style="height:8%"></i>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="feature-kicker"><span>03 · Where exactly</span><i aria-hidden="true"></i></div>
+        <h3>From a percentage to a line.</h3>
+        <p>Self time rolled up by source file, directory kind (project, dependency, runtime) and exact <code>file:line</code>. The hot-line table is usually the fastest route to the change.</p>
+        <div class="mini mini-table" aria-hidden="true">
+          <div><b>fixtures.mjs:118</b><span>30.9%</span></div>
+          <div><b>assert.mjs:64</b><span>23.8%</span></div>
+          <div><b>snapshot.mjs:203</b><span>17.2%</span></div>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="feature-kicker"><span>04 · The whole shape</span><i aria-hidden="true"></i></div>
+        <h3>Inclusive time, depth and recursion.</h3>
+        <p>The full-profile panel lists wall clock, sampling rate, stack-depth mean/median/p90, call-tree shape, recursion, a depth histogram and inclusive time per frame.</p>
+        <div class="mini mini-table" aria-hidden="true">
+          <div><b>depth mean / p90</b><span>2.97 / 3</span></div>
+          <div><b>tree nodes / leaves</b><span>133 / 125</span></div>
+          <div><b>recursion</b><span>0 stacks</span></div>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="feature-kicker"><span>05 · Trust</span><i aria-hidden="true"></i></div>
+        <h3>A data-quality grade with reasons.</h3>
+        <p>Few samples, a coarse interval, missing source sites, runtime overhead or a diffuse profile change the score. The report says when not to trust the percentages.</p>
+        <div class="mini mini-table" aria-hidden="true">
+          <div><b>quality</b><span>excellent · 100</span></div>
+          <div><b>source metadata</b><span>100%</span></div>
+          <div><b>runtime share</b><span>2.9%</span></div>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="feature-kicker"><span>06 · Keep it</span><i aria-hidden="true"></i></div>
+        <h3>One HTML file. One hashed zip.</h3>
+        <p>The HTML embeds its own report JSON and can download it. <code>--bundle</code> adds a deterministic zip of all seven artifacts plus a manifest with byte counts and SHA-256 for each.</p>
+        <div class="mini mini-table" aria-hidden="true">
+          <div><b>report.html</b><span>128 KB</span></div>
+          <div><b>knuth-eye-profile.zip</b><span>48 KB</span></div>
+          <div><b>entries</b><span>7 · reproducible</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap section section--tight" id="report">
+    <div class="section-head">
+      <div>
+        <p class="kicker">The demo, unedited</p>
+        <h2>A verdict, four rows, and the catch.</h2>
+      </div>
+      <p>The demo is a deterministic synthetic test suite: 4,200 samples, 4.2 s of code time, 125 code frames. These are the actual numbers.</p>
+    </div>
+
+    <div class="report-grid">
+      <div class="panel">
+        <div class="panel-head"><h3>The critical set</h3><span>4 of 125 frames · ranked by self time</span></div>
+        <div class="table-wrap">
+          <table class="report">
+            <thead><tr><th>#</th><th>Frame</th><th>Site</th><th>Self</th><th>Share</th></tr></thead>
+            <tbody>
+              <tr><td class="rank">1</td><td class="name">normalizeFixtures</td><td class="site">fixtures.mjs:118</td><td class="num">1.30 s</td><td><div class="share"><span class="share-value">30.9%</span><span class="share-track"><i style="width:30.9%"></i></span></div></td></tr>
+              <tr><td class="rank">2</td><td class="name">deepEqual</td><td class="site">assert.mjs:64</td><td class="num">999 ms</td><td><div class="share"><span class="share-value">23.8%</span><span class="share-track"><i style="width:23.8%"></i></span></div></td></tr>
+              <tr><td class="rank">3</td><td class="name">parseSnapshot</td><td class="site">snapshot.mjs:203</td><td class="num">722 ms</td><td><div class="share"><span class="share-value">17.2%</span><span class="share-track"><i style="width:17.2%"></i></span></div></td></tr>
+              <tr><td class="rank">4</td><td class="name">renderMarkup</td><td class="site">markup.mjs:51</td><td class="num">497 ms</td><td><div class="share"><span class="share-value">11.8%</span><span class="share-track"><i style="width:11.8%"></i></span></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="panel-foot"><strong>83.7% of measured time is inside 4 frames.</strong> All of the critical time is attributable code. The coverage set needs 74 frames for 97% — 59.2% of the code.</p>
+      </div>
+
+      <aside class="knuth-panel">
+        <span class="tag">Knuth check · demo profile</span>
+        <div class="verdict"><strong>mostly</strong><span>the verdict</span></div>
+        <p>The critical 3% carries 83.7% of the time. The hot core is real; the tail is long and individually cold. Optimize the four critical frames first.</p>
+        <dl class="knuth-facts">
+          <div><dt>Critical</dt><dd>4 / 125 frames</dd></div>
+          <div><dt>Coverage for 97%</dt><dd>74 frames · 59.2%</dd></div>
+          <div><dt>Attribution</dt><dd>100% code</dd></div>
+          <div><dt>Caveat</dt><dd>none</dd></div>
+        </dl>
+        <p class="fine">Function-level profiles are always fatter than statement-level Knuth. The report shows the gap instead of hiding it.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap install" id="install">
+    <div class="install-grid">
+      <div class="install-copy">
+        <p class="kicker">Thirty seconds to a real report</p>
+        <h2>No install step. No build. No lockfile.</h2>
+        <p>Clone it and run the demo, or point it at a profile you already have. The CLI reads V8 <code>.cpuprofile</code>, speedscope exports and folded stacks from <code>perf</code>, <code>pprof</code> or <code>py-spy</code>.</p>
+        <div class="actions">
+          <a class="button" href="demo/">Inspect the demo report <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="button button--ghost" href="https://github.com/bindlez/knuth-eye">View the source</a>
+        </div>
+        <div class="reads" aria-label="Supported profile formats">
+          <span class="chip">V8 .cpuprofile</span>
+          <span class="chip">speedscope</span>
+          <span class="chip">folded stacks</span>
+          <span class="chip">Bun</span>
+          <span class="chip">node --test</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="terminal">
+          <div class="term-head">
+            <span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="term-title">~/knuth-eye</span>
+            <button class="copy" type="button" data-copy="quickstart" aria-label="Copy the quickstart commands">Copy</button>
+          </div>
+          <pre id="quickstart"><span class="prompt">$</span> <span class="cmd">git clone https://github.com/bindlez/knuth-eye.git</span>
+<span class="prompt">$</span> <span class="cmd">cd knuth-eye</span>
+<span class="prompt">$</span> <span class="cmd">node bin/knuth-eye.mjs demo</span>
+<span class="comment"># writes 7 artifacts to knuth-eye-out/</span>
+<span class="prompt">$</span> <span class="cmd">open knuth-eye-out/report.html</span>
+<span class="comment"># macOS: open · Linux: xdg-open · Windows: start</span></pre>
+        </div>
+        <div class="command-row">
+          <div class="command"><b>profile a test suite</b>knuth-eye run -- node --test</div>
+          <div class="command"><b>read what you have</b>knuth-eye analyze app.cpuprofile</div>
+          <div class="command"><b>share the evidence</b>knuth-eye analyze stacks.folded --bundle</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap note-band">
+    <div class="note-card">
+      <div>
+        <p class="kicker">Launch note · 11 December 2026</p>
+        <h2>Your flamegraph shows where the time went. It does not show what to change.</h2>
+        <p>How the profile atlas works, why the demo verdict is <code>mostly</code>, and the limits worth knowing before you optimize.</p>
+      </div>
+      <a class="button" href="blog/">Read the note <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>knuth-eye</a>
+        <p>A zero-dependency CPU profile atlas. Built for the question a flamegraph leaves you with: what is the small part actually worth optimizing?</p>
+      </div>
+      <div class="footer-col">
+        <h3>Project</h3>
+        <a href="demo/">Live demo</a>
+        <a href="blog/">Launch note</a>
+        <a href="https://github.com/bindlez/knuth-eye">GitHub</a>
+        <a href="https://github.com/bindlez/knuth-eye/releases/tag/v0.2.0">Release 0.2.0</a>
+      </div>
+      <div class="footer-col">
+        <h3>Read</h3>
+        <a href="https://github.com/bindlez/knuth-eye#readme">README</a>
+        <a href="https://github.com/bindlez/knuth-eye/blob/main/SPEC.md">Specification</a>
+        <a href="https://github.com/bindlez/knuth-eye/blob/main/LICENSE">MIT license</a>
+        <a href="https://bindlez.github.io/knuth-eye.html">Project map</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Built by <a href="https://github.com/bindlez">Bindlez</a> · v0.2.0 · MIT</span>
+      <span>No telemetry. No uploads. No network at runtime.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  for (const button of document.querySelectorAll('[data-copy]')) {
+    button.addEventListener('click', async () => {
+      const source = document.getElementById(button.dataset.copy);
+      if (!source) return;
+      const text = source.innerText.replace(/^\$ /gm, '');
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.append(area);
+        area.select();
+        document.execCommand('copy');
+        area.remove();
+      }
+      const label = button.textContent;
+      button.textContent = 'Copied';
+      setTimeout(() => { button.textContent = label; }, 1600);
+    });
+  }
+})();
+</script>
+</body>
+</html>

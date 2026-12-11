@@ -1,0 +1,706 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="326" viewBox="0 0 1200 326" role="img" aria-labelledby="knuth-eye-svg-title knuth-eye-svg-desc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+<title id="knuth-eye-svg-title">Flamegraph by knuth-eye</title>
+<desc id="knuth-eye-svg-desc">4 of 125 code frames carry 83.7% of the measured time. Width is time; the leaf of each stack is self time.</desc>
+<style><![CDATA[.label{font-size:11px;fill:#241a12;pointer-events:none}.label.crit{font-weight:700}.h1{font-size:17px;font-weight:700;fill:#1d1712}.h2{font-size:12px;fill:#3d332b}.small{font-size:11px;fill:#6b5d51}.quote{font-size:11px;font-style:italic;fill:#6b5d51}.frame rect{shape-rendering:crispEdges}]]></style>
+<rect x="0" y="0" width="1200" height="326" fill="#fffaf4"/>
+<text class="h1" x="16" y="32">Flamegraph - where the time went</text>
+<text class="h2" x="16" y="56">demo: synthetic test-suite profile  -  4.20 s of code time  -  125 code frames</text>
+<text class="h2" x="16" y="76">the critical 3%: 4 of 125 code frames carry 83.7%  -  covering 97% takes 74 frames (59.2% of code)</text>
+<text class="small" x="16" y="94">hover a frame for self time, share and site  -  blue outline = the critical 3%  -  25 idle samples excluded  -  synthetic data: generated to exercise knuth-eye, not measured...</text>
+<g class="frame" data-name="all" data-kind="unknown"><rect x="16" y="105" width="1168" height="16" rx="1" fill="#ded4c8" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>all
+4.20 s of code time
+125 code frames, max depth 3
+the critical 3% carries 83.7%</title></rect><text class="label" x="20" y="117">all</text></g>
+<g class="frame" data-name="runTests" data-kind="unknown"><rect x="16" y="123" width="1168" height="16" rx="1" fill="hsl(38, 16%, 89%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>runTests
+self 0.00 ms (0% of code time)
+this frame and below 4.20 s (100.0%)</title></rect><text class="label" x="20" y="135">runTests</text></g>
+<g class="frame" data-name="(node internals)" data-kind="runtime"><rect x="16" y="141" width="34.04" height="16" rx="1" fill="hsl(205, 32%, 86%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>(node internals)
+self 122 ms (2.91% of code time)
+kind runtime
+site (hottest) node:internal/bootstrap/realm:424
+this frame and below 122 ms (2.91%)</title></rect></g>
+<g class="frame" data-name="suite: diffs" data-kind="unknown"><rect x="50.04" y="141" width="22.28" height="16" rx="1" fill="hsl(38, 16%, 86%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>suite: diffs
+self 0.00 ms (0% of code time)
+this frame and below 80.1 ms (1.91%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff0" data-kind="code"><rect x="50.04" y="159" width="0.56" height="16" rx="1" fill="hsl(26, 76%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff0
+self 2.01 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-0.mjs:12
+this frame and below 2.01 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff1" data-kind="code"><rect x="50.6" y="159" width="0.56" height="16" rx="1" fill="hsl(27, 77%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff1
+self 2.02 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-1.mjs:12
+this frame and below 2.02 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff10" data-kind="code"><rect x="51.16" y="159" width="0.51" height="16" rx="1" fill="hsl(49, 77%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff10
+self 1.82 ms (0.04% of code time)
+kind code
+site (hottest) fixtureDiff-10.mjs:12
+this frame and below 1.82 ms (0.04%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff11" data-kind="code"><rect x="51.67" y="159" width="0.53" height="16" rx="1" fill="hsl(50, 78%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff11
+self 1.89 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-11.mjs:12
+this frame and below 1.89 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff12" data-kind="code"><rect x="52.19" y="159" width="0.61" height="16" rx="1" fill="hsl(51, 79%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff12
+self 2.21 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-12.mjs:12
+this frame and below 2.21 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff13" data-kind="code"><rect x="52.81" y="159" width="0.61" height="16" rx="1" fill="hsl(8, 58%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff13
+self 2.18 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-13.mjs:12
+this frame and below 2.18 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff14" data-kind="code"><rect x="53.41" y="159" width="0.53" height="16" rx="1" fill="hsl(9, 59%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff14
+self 1.91 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-14.mjs:12
+this frame and below 1.91 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff15" data-kind="code"><rect x="53.94" y="159" width="0.53" height="16" rx="1" fill="hsl(10, 60%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff15
+self 1.91 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-15.mjs:12
+this frame and below 1.91 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff17" data-kind="code"><rect x="54.96" y="159" width="0.59" height="16" rx="1" fill="hsl(12, 62%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff17
+self 2.13 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-17.mjs:12
+this frame and below 2.13 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff18" data-kind="code"><rect x="55.55" y="159" width="0.58" height="16" rx="1" fill="hsl(13, 63%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff18
+self 2.10 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-18.mjs:12
+this frame and below 2.10 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff19" data-kind="code"><rect x="56.14" y="159" width="0.55" height="16" rx="1" fill="hsl(14, 64%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff19
+self 1.96 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-19.mjs:12
+this frame and below 1.96 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff2" data-kind="code"><rect x="56.68" y="159" width="0.53" height="16" rx="1" fill="hsl(28, 78%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff2
+self 1.90 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-2.mjs:12
+this frame and below 1.90 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff20" data-kind="code"><rect x="57.21" y="159" width="0.56" height="16" rx="1" fill="hsl(36, 64%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff20
+self 2.02 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-20.mjs:12
+this frame and below 2.02 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff21" data-kind="code"><rect x="57.77" y="159" width="0.57" height="16" rx="1" fill="hsl(37, 65%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff21
+self 2.03 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-21.mjs:12
+this frame and below 2.03 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff22" data-kind="code"><rect x="58.34" y="159" width="0.55" height="16" rx="1" fill="hsl(38, 66%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff22
+self 1.97 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-22.mjs:12
+this frame and below 1.97 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff23" data-kind="code"><rect x="58.88" y="159" width="0.53" height="16" rx="1" fill="hsl(39, 67%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff23
+self 1.92 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-23.mjs:12
+this frame and below 1.92 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff24" data-kind="code"><rect x="59.42" y="159" width="0.58" height="16" rx="1" fill="hsl(40, 68%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff24
+self 2.08 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-24.mjs:12
+this frame and below 2.08 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff25" data-kind="code"><rect x="60" y="159" width="0.61" height="16" rx="1" fill="hsl(41, 69%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff25
+self 2.21 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-25.mjs:12
+this frame and below 2.21 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff26" data-kind="code"><rect x="60.61" y="159" width="0.58" height="16" rx="1" fill="hsl(42, 70%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff26
+self 2.08 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-26.mjs:12
+this frame and below 2.08 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff27" data-kind="code"><rect x="61.19" y="159" width="0.57" height="16" rx="1" fill="hsl(43, 71%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff27
+self 2.06 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-27.mjs:12
+this frame and below 2.06 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff28" data-kind="code"><rect x="61.76" y="159" width="0.6" height="16" rx="1" fill="hsl(44, 72%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff28
+self 2.16 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-28.mjs:12
+this frame and below 2.16 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff29" data-kind="code"><rect x="62.36" y="159" width="0.54" height="16" rx="1" fill="hsl(45, 73%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff29
+self 1.95 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-29.mjs:12
+this frame and below 1.95 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff3" data-kind="code"><rect x="62.9" y="159" width="0.54" height="16" rx="1" fill="hsl(29, 79%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff3
+self 1.94 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-3.mjs:12
+this frame and below 1.94 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff30" data-kind="code"><rect x="63.44" y="159" width="0.52" height="16" rx="1" fill="hsl(23, 73%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff30
+self 1.87 ms (0.04% of code time)
+kind code
+site (hottest) fixtureDiff-30.mjs:12
+this frame and below 1.87 ms (0.04%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff31" data-kind="code"><rect x="63.96" y="159" width="0.54" height="16" rx="1" fill="hsl(24, 74%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff31
+self 1.95 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-31.mjs:12
+this frame and below 1.95 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff32" data-kind="code"><rect x="64.5" y="159" width="0.52" height="16" rx="1" fill="hsl(25, 75%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff32
+self 1.88 ms (0.04% of code time)
+kind code
+site (hottest) fixtureDiff-32.mjs:12
+this frame and below 1.88 ms (0.04%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff34" data-kind="code"><rect x="65.52" y="159" width="0.58" height="16" rx="1" fill="hsl(27, 77%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff34
+self 2.10 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-34.mjs:12
+this frame and below 2.10 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff35" data-kind="code"><rect x="66.11" y="159" width="0.63" height="16" rx="1" fill="hsl(28, 78%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff35
+self 2.25 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-35.mjs:12
+this frame and below 2.25 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff36" data-kind="code"><rect x="66.73" y="159" width="0.62" height="16" rx="1" fill="hsl(29, 79%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff36
+self 2.23 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-36.mjs:12
+this frame and below 2.23 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff37" data-kind="code"><rect x="67.35" y="159" width="0.57" height="16" rx="1" fill="hsl(30, 58%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff37
+self 2.06 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-37.mjs:12
+this frame and below 2.06 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff38" data-kind="code"><rect x="67.93" y="159" width="0.56" height="16" rx="1" fill="hsl(31, 59%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff38
+self 2.02 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-38.mjs:12
+this frame and below 2.02 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff4" data-kind="code"><rect x="68.98" y="159" width="0.5" height="16" rx="1" fill="hsl(30, 58%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff4
+self 1.81 ms (0.04% of code time)
+kind code
+site (hottest) fixtureDiff-4.mjs:12
+this frame and below 1.81 ms (0.04%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff5" data-kind="code"><rect x="69.48" y="159" width="0.53" height="16" rx="1" fill="hsl(31, 59%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff5
+self 1.91 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-5.mjs:12
+this frame and below 1.91 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff6" data-kind="code"><rect x="70.01" y="159" width="0.59" height="16" rx="1" fill="hsl(32, 60%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff6
+self 2.13 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-6.mjs:12
+this frame and below 2.13 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff7" data-kind="code"><rect x="70.6" y="159" width="0.6" height="16" rx="1" fill="hsl(33, 61%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff7
+self 2.16 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-7.mjs:12
+this frame and below 2.16 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff8" data-kind="code"><rect x="71.2" y="159" width="0.53" height="16" rx="1" fill="hsl(34, 62%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff8
+self 1.91 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-8.mjs:12
+this frame and below 1.91 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="fixtureDiff9" data-kind="code"><rect x="71.73" y="159" width="0.59" height="16" rx="1" fill="hsl(35, 63%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureDiff9
+self 2.11 ms (0.05% of code time)
+kind code
+site (hottest) fixtureDiff-9.mjs:12
+this frame and below 2.11 ms (0.05%)</title></rect></g>
+<g class="frame" data-name="suite: fixtures" data-kind="unknown"><rect x="72.32" y="141" width="89.11" height="16" rx="1" fill="hsl(38, 16%, 86%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>suite: fixtures
+self 0.00 ms (0% of code time)
+this frame and below 321 ms (7.63%)</title></rect><text class="label" x="76.32" y="153">suite: fi...</text></g>
+<g class="frame" data-name="fixtureParse0" data-kind="code"><rect x="72.32" y="159" width="2.26" height="16" rx="1" fill="hsl(38, 66%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse0
+self 8.11 ms (0.19% of code time)
+kind code
+site (hottest) fixtureParse-0.mjs:12
+this frame and below 8.11 ms (0.19%)</title></rect></g>
+<g class="frame" data-name="fixtureParse1" data-kind="code"><rect x="74.58" y="159" width="2.3" height="16" rx="1" fill="hsl(39, 67%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse1
+self 8.27 ms (0.20% of code time)
+kind code
+site (hottest) fixtureParse-1.mjs:12
+this frame and below 8.27 ms (0.20%)</title></rect></g>
+<g class="frame" data-name="fixtureParse10" data-kind="code"><rect x="76.88" y="159" width="2.18" height="16" rx="1" fill="hsl(37, 65%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse10
+self 7.85 ms (0.19% of code time)
+kind code
+site (hottest) fixtureParse-10.mjs:12
+this frame and below 7.85 ms (0.19%)</title></rect></g>
+<g class="frame" data-name="fixtureParse11" data-kind="code"><rect x="79.06" y="159" width="2.3" height="16" rx="1" fill="hsl(38, 66%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse11
+self 8.28 ms (0.20% of code time)
+kind code
+site (hottest) fixtureParse-11.mjs:12
+this frame and below 8.28 ms (0.20%)</title></rect></g>
+<g class="frame" data-name="fixtureParse12" data-kind="code"><rect x="81.36" y="159" width="2.18" height="16" rx="1" fill="hsl(39, 67%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse12
+self 7.83 ms (0.19% of code time)
+kind code
+site (hottest) fixtureParse-12.mjs:12
+this frame and below 7.83 ms (0.19%)</title></rect></g>
+<g class="frame" data-name="fixtureParse13" data-kind="code"><rect x="83.53" y="159" width="2.33" height="16" rx="1" fill="hsl(40, 68%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse13
+self 8.38 ms (0.20% of code time)
+kind code
+site (hottest) fixtureParse-13.mjs:12
+this frame and below 8.38 ms (0.20%)</title></rect></g>
+<g class="frame" data-name="fixtureParse14" data-kind="code"><rect x="85.87" y="159" width="2.29" height="16" rx="1" fill="hsl(41, 69%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse14
+self 8.22 ms (0.20% of code time)
+kind code
+site (hottest) fixtureParse-14.mjs:12
+this frame and below 8.22 ms (0.20%)</title></rect></g>
+<g class="frame" data-name="fixtureParse15" data-kind="code"><rect x="88.15" y="159" width="2.28" height="16" rx="1" fill="hsl(42, 70%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse15
+self 8.19 ms (0.19% of code time)
+kind code
+site (hottest) fixtureParse-15.mjs:12
+this frame and below 8.19 ms (0.19%)</title></rect></g>
+<g class="frame" data-name="fixtureParse16" data-kind="code"><rect x="90.43" y="159" width="2.18" height="16" rx="1" fill="hsl(43, 71%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse16
+self 7.83 ms (0.19% of code time)
+kind code
+site (hottest) fixtureParse-16.mjs:12
+this frame and below 7.83 ms (0.19%)</title></rect></g>
+<g class="frame" data-name="fixtureParse17" data-kind="code"><rect x="92.6" y="159" width="2.15" height="16" rx="1" fill="hsl(44, 72%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse17
+self 7.75 ms (0.18% of code time)
+kind code
+site (hottest) fixtureParse-17.mjs:12
+this frame and below 7.75 ms (0.18%)</title></rect></g>
+<g class="frame" data-name="fixtureParse18" data-kind="code"><rect x="94.76" y="159" width="2.29" height="16" rx="1" fill="hsl(45, 73%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse18
+self 8.23 ms (0.20% of code time)
+kind code
+site (hottest) fixtureParse-18.mjs:12
+this frame and below 8.23 ms (0.20%)</title></rect></g>
+<g class="frame" data-name="fixtureParse19" data-kind="code"><rect x="97.05" y="159" width="2.23" height="16" rx="1" fill="hsl(46, 74%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse19
+self 8.03 ms (0.19% of code time)
+kind code
+site (hottest) fixtureParse-19.mjs:12
+this frame and below 8.03 ms (0.19%)</title></rect></g>
+<g class="frame" data-name="fixtureParse2" data-kind="code"><rect x="99.28" y="159" width="2.34" height="16" rx="1" fill="hsl(40, 68%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse2
+self 8.41 ms (0.20% of code time)
+kind code
+site (hottest) fixtureParse-2.mjs:12
+this frame and below 8.41 ms (0.20%)</title></rect></g>
+<g class="frame" data-name="fixtureParse20" data-kind="code"><rect x="101.62" y="159" width="2.32" height="16" rx="1" fill="hsl(24, 74%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse20
+self 8.36 ms (0.20% of code time)
+kind code
+site (hottest) fixtureParse-20.mjs:12
+this frame and below 8.36 ms (0.20%)</title></rect></g>
+<g class="frame" data-name="fixtureParse21" data-kind="code"><rect x="103.94" y="159" width="2.19" height="16" rx="1" fill="hsl(25, 75%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse21
+self 7.88 ms (0.19% of code time)
+kind code
+site (hottest) fixtureParse-21.mjs:12
+this frame and below 7.88 ms (0.19%)</title></rect></g>
+<g class="frame" data-name="fixtureParse22" data-kind="code"><rect x="106.13" y="159" width="2.14" height="16" rx="1" fill="hsl(26, 76%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse22
+self 7.71 ms (0.18% of code time)
+kind code
+site (hottest) fixtureParse-22.mjs:12
+this frame and below 7.71 ms (0.18%)</title></rect></g>
+<g class="frame" data-name="fixtureParse23" data-kind="code"><rect x="108.27" y="159" width="2.23" height="16" rx="1" fill="hsl(27, 77%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse23
+self 8.01 ms (0.19% of code time)
+kind code
+site (hottest) fixtureParse-23.mjs:12
+this frame and below 8.01 ms (0.19%)</title></rect></g>
+<g class="frame" data-name="fixtureParse24" data-kind="code"><rect x="110.5" y="159" width="2.2" height="16" rx="1" fill="hsl(28, 78%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse24
+self 7.91 ms (0.19% of code time)
+kind code
+site (hottest) fixtureParse-24.mjs:12
+this frame and below 7.91 ms (0.19%)</title></rect></g>
+<g class="frame" data-name="fixtureParse25" data-kind="code"><rect x="112.7" y="159" width="2.15" height="16" rx="1" fill="hsl(29, 79%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse25
+self 7.75 ms (0.18% of code time)
+kind code
+site (hottest) fixtureParse-25.mjs:12
+this frame and below 7.75 ms (0.18%)</title></rect></g>
+<g class="frame" data-name="fixtureParse26" data-kind="code"><rect x="114.86" y="159" width="2.25" height="16" rx="1" fill="hsl(30, 58%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse26
+self 8.11 ms (0.19% of code time)
+kind code
+site (hottest) fixtureParse-26.mjs:12
+this frame and below 8.11 ms (0.19%)</title></rect></g>
+<g class="frame" data-name="fixtureParse27" data-kind="code"><rect x="117.11" y="159" width="2.25" height="16" rx="1" fill="hsl(31, 59%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse27
+self 8.10 ms (0.19% of code time)
+kind code
+site (hottest) fixtureParse-27.mjs:12
+this frame and below 8.10 ms (0.19%)</title></rect></g>
+<g class="frame" data-name="fixtureParse28" data-kind="code"><rect x="119.36" y="159" width="2.32" height="16" rx="1" fill="hsl(32, 60%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse28
+self 8.35 ms (0.20% of code time)
+kind code
+site (hottest) fixtureParse-28.mjs:12
+this frame and below 8.35 ms (0.20%)</title></rect></g>
+<g class="frame" data-name="fixtureParse29" data-kind="code"><rect x="121.69" y="159" width="2.37" height="16" rx="1" fill="hsl(33, 61%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse29
+self 8.52 ms (0.20% of code time)
+kind code
+site (hottest) fixtureParse-29.mjs:12
+this frame and below 8.52 ms (0.20%)</title></rect></g>
+<g class="frame" data-name="fixtureParse3" data-kind="code"><rect x="124.06" y="159" width="2.18" height="16" rx="1" fill="hsl(41, 69%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse3
+self 7.85 ms (0.19% of code time)
+kind code
+site (hottest) fixtureParse-3.mjs:12
+this frame and below 7.85 ms (0.19%)</title></rect></g>
+<g class="frame" data-name="fixtureParse30" data-kind="code"><rect x="126.24" y="159" width="2.19" height="16" rx="1" fill="hsl(11, 61%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse30
+self 7.88 ms (0.19% of code time)
+kind code
+site (hottest) fixtureParse-30.mjs:12
+this frame and below 7.88 ms (0.19%)</title></rect></g>
+<g class="frame" data-name="fixtureParse31" data-kind="code"><rect x="128.43" y="159" width="2.17" height="16" rx="1" fill="hsl(12, 62%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse31
+self 7.81 ms (0.19% of code time)
+kind code
+site (hottest) fixtureParse-31.mjs:12
+this frame and below 7.81 ms (0.19%)</title></rect></g>
+<g class="frame" data-name="fixtureParse32" data-kind="code"><rect x="130.6" y="159" width="2.25" height="16" rx="1" fill="hsl(13, 63%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse32
+self 8.08 ms (0.19% of code time)
+kind code
+site (hottest) fixtureParse-32.mjs:12
+this frame and below 8.08 ms (0.19%)</title></rect></g>
+<g class="frame" data-name="fixtureParse33" data-kind="code"><rect x="132.85" y="159" width="2.11" height="16" rx="1" fill="hsl(14, 64%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse33
+self 7.60 ms (0.18% of code time)
+kind code
+site (hottest) fixtureParse-33.mjs:12
+this frame and below 7.60 ms (0.18%)</title></rect></g>
+<g class="frame" data-name="fixtureParse34" data-kind="code"><rect x="134.96" y="159" width="2.12" height="16" rx="1" fill="hsl(15, 65%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse34
+self 7.62 ms (0.18% of code time)
+kind code
+site (hottest) fixtureParse-34.mjs:12
+this frame and below 7.62 ms (0.18%)</title></rect></g>
+<g class="frame" data-name="fixtureParse35" data-kind="code"><rect x="137.08" y="159" width="2.18" height="16" rx="1" fill="hsl(16, 66%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse35
+self 7.84 ms (0.19% of code time)
+kind code
+site (hottest) fixtureParse-35.mjs:12
+this frame and below 7.84 ms (0.19%)</title></rect></g>
+<g class="frame" data-name="fixtureParse36" data-kind="code"><rect x="139.26" y="159" width="2.14" height="16" rx="1" fill="hsl(17, 67%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse36
+self 7.70 ms (0.18% of code time)
+kind code
+site (hottest) fixtureParse-36.mjs:12
+this frame and below 7.70 ms (0.18%)</title></rect></g>
+<g class="frame" data-name="fixtureParse37" data-kind="code"><rect x="141.4" y="159" width="2.18" height="16" rx="1" fill="hsl(18, 68%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse37
+self 7.85 ms (0.19% of code time)
+kind code
+site (hottest) fixtureParse-37.mjs:12
+this frame and below 7.85 ms (0.19%)</title></rect></g>
+<g class="frame" data-name="fixtureParse38" data-kind="code"><rect x="143.58" y="159" width="2.28" height="16" rx="1" fill="hsl(19, 69%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse38
+self 8.20 ms (0.20% of code time)
+kind code
+site (hottest) fixtureParse-38.mjs:12
+this frame and below 8.20 ms (0.20%)</title></rect></g>
+<g class="frame" data-name="fixtureParse39" data-kind="code"><rect x="145.86" y="159" width="2.32" height="16" rx="1" fill="hsl(20, 70%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse39
+self 8.34 ms (0.20% of code time)
+kind code
+site (hottest) fixtureParse-39.mjs:12
+this frame and below 8.34 ms (0.20%)</title></rect></g>
+<g class="frame" data-name="fixtureParse4" data-kind="code"><rect x="148.18" y="159" width="2.21" height="16" rx="1" fill="hsl(42, 70%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse4
+self 7.95 ms (0.19% of code time)
+kind code
+site (hottest) fixtureParse-4.mjs:12
+this frame and below 7.95 ms (0.19%)</title></rect></g>
+<g class="frame" data-name="fixtureParse5" data-kind="code"><rect x="150.39" y="159" width="2.15" height="16" rx="1" fill="hsl(43, 71%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse5
+self 7.72 ms (0.18% of code time)
+kind code
+site (hottest) fixtureParse-5.mjs:12
+this frame and below 7.72 ms (0.18%)</title></rect></g>
+<g class="frame" data-name="fixtureParse6" data-kind="code"><rect x="152.53" y="159" width="2.24" height="16" rx="1" fill="hsl(44, 72%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse6
+self 8.07 ms (0.19% of code time)
+kind code
+site (hottest) fixtureParse-6.mjs:12
+this frame and below 8.07 ms (0.19%)</title></rect></g>
+<g class="frame" data-name="fixtureParse7" data-kind="code"><rect x="154.78" y="159" width="2.18" height="16" rx="1" fill="hsl(45, 73%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse7
+self 7.85 ms (0.19% of code time)
+kind code
+site (hottest) fixtureParse-7.mjs:12
+this frame and below 7.85 ms (0.19%)</title></rect></g>
+<g class="frame" data-name="fixtureParse8" data-kind="code"><rect x="156.96" y="159" width="2.26" height="16" rx="1" fill="hsl(46, 74%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse8
+self 8.13 ms (0.19% of code time)
+kind code
+site (hottest) fixtureParse-8.mjs:12
+this frame and below 8.13 ms (0.19%)</title></rect></g>
+<g class="frame" data-name="fixtureParse9" data-kind="code"><rect x="159.22" y="159" width="2.21" height="16" rx="1" fill="hsl(47, 75%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureParse9
+self 7.96 ms (0.19% of code time)
+kind code
+site (hottest) fixtureParse-9.mjs:12
+this frame and below 7.96 ms (0.19%)</title></rect></g>
+<g class="frame" data-name="suite: render" data-kind="unknown"><rect x="161.43" y="141" width="138.1" height="16" rx="1" fill="hsl(38, 16%, 86%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>suite: render
+self 0.00 ms (0% of code time)
+this frame and below 497 ms (11.8%)</title></rect><text class="label" x="165.43" y="153">suite: render</text></g>
+<g class="frame" data-name="renderMarkup" data-kind="code" data-critical="1"><rect x="161.43" y="159" width="138.1" height="16" rx="1" fill="hsl(50, 78%, 81%)" stroke="#0b5cad" stroke-width="1.5" stroke-opacity="1"><title>renderMarkup
+self 497 ms (11.8% of code time)
+kind code
+site (hottest) markup.mjs:51
+this frame and below 497 ms (11.8%)</title></rect><text class="label crit" x="165.43" y="171">renderMarkup</text></g>
+<g class="frame" data-name="suite: snapshot diffs" data-kind="unknown"><rect x="299.53" y="141" width="277.84" height="16" rx="1" fill="hsl(38, 16%, 86%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>suite: snapshot diffs
+self 0.00 ms (0% of code time)
+this frame and below 999 ms (23.8%)</title></rect><text class="label" x="303.53" y="153">suite: snapshot diffs</text></g>
+<g class="frame" data-name="deepEqual" data-kind="code" data-critical="1"><rect x="299.53" y="159" width="277.84" height="16" rx="1" fill="hsl(16, 66%, 81%)" stroke="#0b5cad" stroke-width="1.5" stroke-opacity="1"><title>deepEqual
+self 999 ms (23.8% of code time)
+kind code
+site (hottest) assert.mjs:64
+this frame and below 999 ms (23.8%)</title></rect><text class="label crit" x="303.53" y="171">deepEqual</text></g>
+<g class="frame" data-name="suite: snapshot fixtures" data-kind="unknown"><rect x="577.37" y="141" width="361.15" height="16" rx="1" fill="hsl(38, 16%, 86%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>suite: snapshot fixtures
+self 0.00 ms (0% of code time)
+this frame and below 1.30 s (30.9%)</title></rect><text class="label" x="581.37" y="153">suite: snapshot fixtures</text></g>
+<g class="frame" data-name="normalizeFixtures" data-kind="code" data-critical="1"><rect x="577.37" y="159" width="361.15" height="16" rx="1" fill="hsl(43, 71%, 81%)" stroke="#0b5cad" stroke-width="1.5" stroke-opacity="1"><title>normalizeFixtures
+self 1.30 s (30.9% of code time)
+kind code
+site (hottest) fixtures.mjs:118
+this frame and below 1.30 s (30.9%)</title></rect><text class="label crit" x="581.37" y="171">normalizeFixtures</text></g>
+<g class="frame" data-name="suite: snapshot parse" data-kind="unknown"><rect x="938.52" y="141" width="200.73" height="16" rx="1" fill="hsl(38, 16%, 86%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>suite: snapshot parse
+self 0.00 ms (0% of code time)
+this frame and below 722 ms (17.2%)</title></rect><text class="label" x="942.52" y="153">suite: snapshot parse</text></g>
+<g class="frame" data-name="parseSnapshot" data-kind="code" data-critical="1"><rect x="938.52" y="159" width="200.73" height="16" rx="1" fill="hsl(23, 73%, 81%)" stroke="#0b5cad" stroke-width="1.5" stroke-opacity="1"><title>parseSnapshot
+self 722 ms (17.2% of code time)
+kind code
+site (hottest) snapshot.mjs:203
+this frame and below 722 ms (17.2%)</title></rect><text class="label crit" x="942.52" y="171">parseSnapshot</text></g>
+<g class="frame" data-name="suite: sorting" data-kind="unknown"><rect x="1139.25" y="141" width="44.75" height="16" rx="1" fill="hsl(38, 16%, 86%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>suite: sorting
+self 0.00 ms (0% of code time)
+this frame and below 161 ms (3.83%)</title></rect><text class="label" x="1143.25" y="153">su...</text></g>
+<g class="frame" data-name="fixtureSort0" data-kind="code"><rect x="1139.25" y="159" width="1.16" height="16" rx="1" fill="hsl(29, 79%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort0
+self 4.19 ms (0.10% of code time)
+kind code
+site (hottest) fixtureSort-0.mjs:12
+this frame and below 4.19 ms (0.10%)</title></rect></g>
+<g class="frame" data-name="fixtureSort1" data-kind="code"><rect x="1140.41" y="159" width="1.1" height="16" rx="1" fill="hsl(30, 58%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort1
+self 3.95 ms (0.09% of code time)
+kind code
+site (hottest) fixtureSort-1.mjs:12
+this frame and below 3.95 ms (0.09%)</title></rect></g>
+<g class="frame" data-name="fixtureSort10" data-kind="code"><rect x="1141.51" y="159" width="1.11" height="16" rx="1" fill="hsl(10, 60%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort10
+self 4.00 ms (0.10% of code time)
+kind code
+site (hottest) fixtureSort-10.mjs:12
+this frame and below 4.00 ms (0.10%)</title></rect></g>
+<g class="frame" data-name="fixtureSort11" data-kind="code"><rect x="1142.62" y="159" width="1.13" height="16" rx="1" fill="hsl(11, 61%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort11
+self 4.08 ms (0.10% of code time)
+kind code
+site (hottest) fixtureSort-11.mjs:12
+this frame and below 4.08 ms (0.10%)</title></rect></g>
+<g class="frame" data-name="fixtureSort12" data-kind="code"><rect x="1143.76" y="159" width="1.07" height="16" rx="1" fill="hsl(12, 62%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort12
+self 3.86 ms (0.09% of code time)
+kind code
+site (hottest) fixtureSort-12.mjs:12
+this frame and below 3.86 ms (0.09%)</title></rect></g>
+<g class="frame" data-name="fixtureSort13" data-kind="code"><rect x="1144.83" y="159" width="1.18" height="16" rx="1" fill="hsl(13, 63%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort13
+self 4.24 ms (0.10% of code time)
+kind code
+site (hottest) fixtureSort-13.mjs:12
+this frame and below 4.24 ms (0.10%)</title></rect></g>
+<g class="frame" data-name="fixtureSort14" data-kind="code"><rect x="1146.01" y="159" width="1.03" height="16" rx="1" fill="hsl(14, 64%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort14
+self 3.72 ms (0.09% of code time)
+kind code
+site (hottest) fixtureSort-14.mjs:12
+this frame and below 3.72 ms (0.09%)</title></rect></g>
+<g class="frame" data-name="fixtureSort15" data-kind="code"><rect x="1147.04" y="159" width="1.1" height="16" rx="1" fill="hsl(15, 65%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort15
+self 3.96 ms (0.09% of code time)
+kind code
+site (hottest) fixtureSort-15.mjs:12
+this frame and below 3.96 ms (0.09%)</title></rect></g>
+<g class="frame" data-name="fixtureSort16" data-kind="code"><rect x="1148.15" y="159" width="1.04" height="16" rx="1" fill="hsl(16, 66%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort16
+self 3.72 ms (0.09% of code time)
+kind code
+site (hottest) fixtureSort-16.mjs:12
+this frame and below 3.72 ms (0.09%)</title></rect></g>
+<g class="frame" data-name="fixtureSort17" data-kind="code"><rect x="1149.18" y="159" width="1.15" height="16" rx="1" fill="hsl(17, 67%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort17
+self 4.15 ms (0.10% of code time)
+kind code
+site (hottest) fixtureSort-17.mjs:12
+this frame and below 4.15 ms (0.10%)</title></rect></g>
+<g class="frame" data-name="fixtureSort18" data-kind="code"><rect x="1150.33" y="159" width="1.14" height="16" rx="1" fill="hsl(18, 68%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort18
+self 4.11 ms (0.10% of code time)
+kind code
+site (hottest) fixtureSort-18.mjs:12
+this frame and below 4.11 ms (0.10%)</title></rect></g>
+<g class="frame" data-name="fixtureSort19" data-kind="code"><rect x="1151.48" y="159" width="1.08" height="16" rx="1" fill="hsl(19, 69%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort19
+self 3.89 ms (0.09% of code time)
+kind code
+site (hottest) fixtureSort-19.mjs:12
+this frame and below 3.89 ms (0.09%)</title></rect></g>
+<g class="frame" data-name="fixtureSort2" data-kind="code"><rect x="1152.56" y="159" width="1.2" height="16" rx="1" fill="hsl(31, 59%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort2
+self 4.33 ms (0.10% of code time)
+kind code
+site (hottest) fixtureSort-2.mjs:12
+this frame and below 4.33 ms (0.10%)</title></rect></g>
+<g class="frame" data-name="fixtureSort20" data-kind="code"><rect x="1153.76" y="159" width="1.17" height="16" rx="1" fill="hsl(41, 69%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort20
+self 4.20 ms (0.10% of code time)
+kind code
+site (hottest) fixtureSort-20.mjs:12
+this frame and below 4.20 ms (0.10%)</title></rect></g>
+<g class="frame" data-name="fixtureSort21" data-kind="code"><rect x="1154.93" y="159" width="1.16" height="16" rx="1" fill="hsl(42, 70%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort21
+self 4.16 ms (0.10% of code time)
+kind code
+site (hottest) fixtureSort-21.mjs:12
+this frame and below 4.16 ms (0.10%)</title></rect></g>
+<g class="frame" data-name="fixtureSort22" data-kind="code"><rect x="1156.09" y="159" width="1.12" height="16" rx="1" fill="hsl(43, 71%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort22
+self 4.03 ms (0.10% of code time)
+kind code
+site (hottest) fixtureSort-22.mjs:12
+this frame and below 4.03 ms (0.10%)</title></rect></g>
+<g class="frame" data-name="fixtureSort23" data-kind="code"><rect x="1157.21" y="159" width="1.14" height="16" rx="1" fill="hsl(44, 72%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort23
+self 4.11 ms (0.10% of code time)
+kind code
+site (hottest) fixtureSort-23.mjs:12
+this frame and below 4.11 ms (0.10%)</title></rect></g>
+<g class="frame" data-name="fixtureSort24" data-kind="code"><rect x="1158.35" y="159" width="1.17" height="16" rx="1" fill="hsl(45, 73%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort24
+self 4.22 ms (0.10% of code time)
+kind code
+site (hottest) fixtureSort-24.mjs:12
+this frame and below 4.22 ms (0.10%)</title></rect></g>
+<g class="frame" data-name="fixtureSort25" data-kind="code"><rect x="1159.53" y="159" width="1.12" height="16" rx="1" fill="hsl(46, 74%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort25
+self 4.04 ms (0.10% of code time)
+kind code
+site (hottest) fixtureSort-25.mjs:12
+this frame and below 4.04 ms (0.10%)</title></rect></g>
+<g class="frame" data-name="fixtureSort26" data-kind="code"><rect x="1160.65" y="159" width="1.11" height="16" rx="1" fill="hsl(47, 75%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort26
+self 4.00 ms (0.10% of code time)
+kind code
+site (hottest) fixtureSort-26.mjs:12
+this frame and below 4.00 ms (0.10%)</title></rect></g>
+<g class="frame" data-name="fixtureSort27" data-kind="code"><rect x="1161.76" y="159" width="1.06" height="16" rx="1" fill="hsl(48, 76%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort27
+self 3.81 ms (0.09% of code time)
+kind code
+site (hottest) fixtureSort-27.mjs:12
+this frame and below 3.81 ms (0.09%)</title></rect></g>
+<g class="frame" data-name="fixtureSort28" data-kind="code"><rect x="1162.82" y="159" width="1.18" height="16" rx="1" fill="hsl(49, 77%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort28
+self 4.23 ms (0.10% of code time)
+kind code
+site (hottest) fixtureSort-28.mjs:12
+this frame and below 4.23 ms (0.10%)</title></rect></g>
+<g class="frame" data-name="fixtureSort29" data-kind="code"><rect x="1163.99" y="159" width="1.06" height="16" rx="1" fill="hsl(50, 78%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort29
+self 3.80 ms (0.09% of code time)
+kind code
+site (hottest) fixtureSort-29.mjs:12
+this frame and below 3.80 ms (0.09%)</title></rect></g>
+<g class="frame" data-name="fixtureSort3" data-kind="code"><rect x="1165.05" y="159" width="1.1" height="16" rx="1" fill="hsl(32, 60%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort3
+self 3.97 ms (0.09% of code time)
+kind code
+site (hottest) fixtureSort-3.mjs:12
+this frame and below 3.97 ms (0.09%)</title></rect></g>
+<g class="frame" data-name="fixtureSort30" data-kind="code"><rect x="1166.16" y="159" width="1.09" height="16" rx="1" fill="hsl(28, 78%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort30
+self 3.92 ms (0.09% of code time)
+kind code
+site (hottest) fixtureSort-30.mjs:12
+this frame and below 3.92 ms (0.09%)</title></rect></g>
+<g class="frame" data-name="fixtureSort31" data-kind="code"><rect x="1167.25" y="159" width="1.08" height="16" rx="1" fill="hsl(29, 79%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort31
+self 3.90 ms (0.09% of code time)
+kind code
+site (hottest) fixtureSort-31.mjs:12
+this frame and below 3.90 ms (0.09%)</title></rect></g>
+<g class="frame" data-name="fixtureSort32" data-kind="code"><rect x="1168.33" y="159" width="1.1" height="16" rx="1" fill="hsl(30, 58%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort32
+self 3.97 ms (0.09% of code time)
+kind code
+site (hottest) fixtureSort-32.mjs:12
+this frame and below 3.97 ms (0.09%)</title></rect></g>
+<g class="frame" data-name="fixtureSort33" data-kind="code"><rect x="1169.43" y="159" width="1.11" height="16" rx="1" fill="hsl(31, 59%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort33
+self 4.00 ms (0.10% of code time)
+kind code
+site (hottest) fixtureSort-33.mjs:12
+this frame and below 4.00 ms (0.10%)</title></rect></g>
+<g class="frame" data-name="fixtureSort34" data-kind="code"><rect x="1170.55" y="159" width="1.07" height="16" rx="1" fill="hsl(32, 60%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort34
+self 3.84 ms (0.09% of code time)
+kind code
+site (hottest) fixtureSort-34.mjs:12
+this frame and below 3.84 ms (0.09%)</title></rect></g>
+<g class="frame" data-name="fixtureSort35" data-kind="code"><rect x="1171.61" y="159" width="1.21" height="16" rx="1" fill="hsl(33, 61%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort35
+self 4.36 ms (0.10% of code time)
+kind code
+site (hottest) fixtureSort-35.mjs:12
+this frame and below 4.36 ms (0.10%)</title></rect></g>
+<g class="frame" data-name="fixtureSort36" data-kind="code"><rect x="1172.83" y="159" width="1.19" height="16" rx="1" fill="hsl(34, 62%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort36
+self 4.27 ms (0.10% of code time)
+kind code
+site (hottest) fixtureSort-36.mjs:12
+this frame and below 4.27 ms (0.10%)</title></rect></g>
+<g class="frame" data-name="fixtureSort37" data-kind="code"><rect x="1174.01" y="159" width="1.09" height="16" rx="1" fill="hsl(35, 63%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort37
+self 3.90 ms (0.09% of code time)
+kind code
+site (hottest) fixtureSort-37.mjs:12
+this frame and below 3.90 ms (0.09%)</title></rect></g>
+<g class="frame" data-name="fixtureSort38" data-kind="code"><rect x="1175.1" y="159" width="1.1" height="16" rx="1" fill="hsl(36, 64%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort38
+self 3.96 ms (0.09% of code time)
+kind code
+site (hottest) fixtureSort-38.mjs:12
+this frame and below 3.96 ms (0.09%)</title></rect></g>
+<g class="frame" data-name="fixtureSort39" data-kind="code"><rect x="1176.2" y="159" width="1.03" height="16" rx="1" fill="hsl(37, 65%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort39
+self 3.69 ms (0.09% of code time)
+kind code
+site (hottest) fixtureSort-39.mjs:12
+this frame and below 3.69 ms (0.09%)</title></rect></g>
+<g class="frame" data-name="fixtureSort4" data-kind="code"><rect x="1177.23" y="159" width="1.13" height="16" rx="1" fill="hsl(33, 61%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort4
+self 4.08 ms (0.10% of code time)
+kind code
+site (hottest) fixtureSort-4.mjs:12
+this frame and below 4.08 ms (0.10%)</title></rect></g>
+<g class="frame" data-name="fixtureSort5" data-kind="code"><rect x="1178.36" y="159" width="1.1" height="16" rx="1" fill="hsl(34, 62%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort5
+self 3.95 ms (0.09% of code time)
+kind code
+site (hottest) fixtureSort-5.mjs:12
+this frame and below 3.95 ms (0.09%)</title></rect></g>
+<g class="frame" data-name="fixtureSort6" data-kind="code"><rect x="1179.46" y="159" width="1.07" height="16" rx="1" fill="hsl(35, 63%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort6
+self 3.85 ms (0.09% of code time)
+kind code
+site (hottest) fixtureSort-6.mjs:12
+this frame and below 3.85 ms (0.09%)</title></rect></g>
+<g class="frame" data-name="fixtureSort7" data-kind="code"><rect x="1180.53" y="159" width="1.13" height="16" rx="1" fill="hsl(36, 64%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort7
+self 4.07 ms (0.10% of code time)
+kind code
+site (hottest) fixtureSort-7.mjs:12
+this frame and below 4.07 ms (0.10%)</title></rect></g>
+<g class="frame" data-name="fixtureSort8" data-kind="code"><rect x="1181.66" y="159" width="1.15" height="16" rx="1" fill="hsl(37, 65%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort8
+self 4.14 ms (0.10% of code time)
+kind code
+site (hottest) fixtureSort-8.mjs:12
+this frame and below 4.14 ms (0.10%)</title></rect></g>
+<g class="frame" data-name="fixtureSort9" data-kind="code"><rect x="1182.82" y="159" width="1.18" height="16" rx="1" fill="hsl(38, 66%, 81%)" stroke="#4b3a2c" stroke-width="0.6" stroke-opacity="0.45"><title>fixtureSort9
+self 4.26 ms (0.10% of code time)
+kind code
+site (hottest) fixtureSort-9.mjs:12
+this frame and below 4.26 ms (0.10%)</title></rect></g>
+<text class="small" x="16" y="197">timeline  -  48 buckets over 4.23 s of sampled code  -  the busiest 10.4% of the run holds 10.5% of the samples</text>
+<rect x="64.67" y="201" width="121.66" height="32" fill="#0b5cad" fill-opacity="0.08"/>
+<rect x="16" y="211.33" width="23.33" height="18.67" fill="#c2410c" fill-opacity="0.78"><title>0.00 ms  -  1.52% of samples</title></rect>
+<rect x="40.33" y="204.27" width="23.33" height="25.73" fill="#c2410c" fill-opacity="0.78"><title>88.0 ms  -  2.10% of samples</title></rect>
+<rect x="64.67" y="204.22" width="23.33" height="25.78" fill="#c2410c" fill-opacity="0.78"><title>176 ms  -  2.10% of samples</title></rect>
+<rect x="89" y="204.15" width="23.33" height="25.85" fill="#c2410c" fill-opacity="0.78"><title>264 ms  -  2.10% of samples</title></rect>
+<rect x="113.33" y="204.39" width="23.33" height="25.61" fill="#c2410c" fill-opacity="0.78"><title>352 ms  -  2.08% of samples</title></rect>
+<rect x="137.67" y="204.33" width="23.33" height="25.67" fill="#c2410c" fill-opacity="0.78"><title>440 ms  -  2.09% of samples</title></rect>
+<rect x="162" y="204" width="23.33" height="26" fill="#c2410c" fill-opacity="0.78"><title>528 ms  -  2.12% of samples</title></rect>
+<rect x="186.33" y="204.31" width="23.33" height="25.69" fill="#c2410c" fill-opacity="0.78"><title>616 ms  -  2.09% of samples</title></rect>
+<rect x="210.67" y="204.48" width="23.33" height="25.52" fill="#c2410c" fill-opacity="0.78"><title>704 ms  -  2.08% of samples</title></rect>
+<rect x="235" y="204.12" width="23.33" height="25.88" fill="#c2410c" fill-opacity="0.78"><title>792 ms  -  2.11% of samples</title></rect>
+<rect x="259.33" y="204.43" width="23.33" height="25.57" fill="#c2410c" fill-opacity="0.78"><title>880 ms  -  2.08% of samples</title></rect>
+<rect x="283.67" y="204.07" width="23.33" height="25.93" fill="#c2410c" fill-opacity="0.78"><title>968 ms  -  2.11% of samples</title></rect>
+<rect x="308" y="204.42" width="23.33" height="25.58" fill="#c2410c" fill-opacity="0.78"><title>1.06 s  -  2.08% of samples</title></rect>
+<rect x="332.33" y="204.06" width="23.33" height="25.94" fill="#c2410c" fill-opacity="0.78"><title>1.14 s  -  2.11% of samples</title></rect>
+<rect x="356.67" y="204.29" width="23.33" height="25.71" fill="#c2410c" fill-opacity="0.78"><title>1.23 s  -  2.09% of samples</title></rect>
+<rect x="381" y="204.29" width="23.33" height="25.71" fill="#c2410c" fill-opacity="0.78"><title>1.32 s  -  2.09% of samples</title></rect>
+<rect x="405.33" y="204.26" width="23.33" height="25.74" fill="#c2410c" fill-opacity="0.78"><title>1.41 s  -  2.10% of samples</title></rect>
+<rect x="429.67" y="204.34" width="23.33" height="25.66" fill="#c2410c" fill-opacity="0.78"><title>1.50 s  -  2.09% of samples</title></rect>
+<rect x="454" y="204.18" width="23.33" height="25.82" fill="#c2410c" fill-opacity="0.78"><title>1.58 s  -  2.10% of samples</title></rect>
+<rect x="478.33" y="204.45" width="23.33" height="25.55" fill="#c2410c" fill-opacity="0.78"><title>1.67 s  -  2.08% of samples</title></rect>
+<rect x="502.67" y="204.07" width="23.33" height="25.93" fill="#c2410c" fill-opacity="0.78"><title>1.76 s  -  2.11% of samples</title></rect>
+<rect x="527" y="204.21" width="23.33" height="25.79" fill="#c2410c" fill-opacity="0.78"><title>1.85 s  -  2.10% of samples</title></rect>
+<rect x="551.33" y="204.39" width="23.33" height="25.61" fill="#c2410c" fill-opacity="0.78"><title>1.94 s  -  2.08% of samples</title></rect>
+<rect x="575.67" y="204.16" width="23.33" height="25.84" fill="#c2410c" fill-opacity="0.78"><title>2.02 s  -  2.10% of samples</title></rect>
+<rect x="600" y="204.31" width="23.33" height="25.69" fill="#c2410c" fill-opacity="0.78"><title>2.11 s  -  2.09% of samples</title></rect>
+<rect x="624.33" y="204.42" width="23.33" height="25.58" fill="#c2410c" fill-opacity="0.78"><title>2.20 s  -  2.08% of samples</title></rect>
+<rect x="648.67" y="204.21" width="23.33" height="25.79" fill="#c2410c" fill-opacity="0.78"><title>2.29 s  -  2.10% of samples</title></rect>
+<rect x="673" y="204.2" width="23.33" height="25.8" fill="#c2410c" fill-opacity="0.78"><title>2.38 s  -  2.10% of samples</title></rect>
+<rect x="697.33" y="204.34" width="23.33" height="25.66" fill="#c2410c" fill-opacity="0.78"><title>2.46 s  -  2.09% of samples</title></rect>
+<rect x="721.67" y="204.15" width="23.33" height="25.85" fill="#c2410c" fill-opacity="0.78"><title>2.55 s  -  2.10% of samples</title></rect>
+<rect x="746" y="204.26" width="23.33" height="25.74" fill="#c2410c" fill-opacity="0.78"><title>2.64 s  -  2.10% of samples</title></rect>
+<rect x="770.33" y="204.37" width="23.33" height="25.63" fill="#c2410c" fill-opacity="0.78"><title>2.73 s  -  2.09% of samples</title></rect>
+<rect x="794.67" y="204.27" width="23.33" height="25.73" fill="#c2410c" fill-opacity="0.78"><title>2.82 s  -  2.10% of samples</title></rect>
+<rect x="819" y="204.31" width="23.33" height="25.69" fill="#c2410c" fill-opacity="0.78"><title>2.90 s  -  2.09% of samples</title></rect>
+<rect x="843.33" y="204.25" width="23.33" height="25.75" fill="#c2410c" fill-opacity="0.78"><title>2.99 s  -  2.10% of samples</title></rect>
+<rect x="867.67" y="204.28" width="23.33" height="25.72" fill="#c2410c" fill-opacity="0.78"><title>3.08 s  -  2.09% of samples</title></rect>
+<rect x="892" y="204.18" width="23.33" height="25.82" fill="#c2410c" fill-opacity="0.78"><title>3.17 s  -  2.10% of samples</title></rect>
+<rect x="916.33" y="204.21" width="23.33" height="25.79" fill="#c2410c" fill-opacity="0.78"><title>3.26 s  -  2.10% of samples</title></rect>
+<rect x="940.67" y="204.37" width="23.33" height="25.63" fill="#c2410c" fill-opacity="0.78"><title>3.35 s  -  2.09% of samples</title></rect>
+<rect x="965" y="204.17" width="23.33" height="25.83" fill="#c2410c" fill-opacity="0.78"><title>3.43 s  -  2.10% of samples</title></rect>
+<rect x="989.33" y="204.32" width="23.33" height="25.68" fill="#c2410c" fill-opacity="0.78"><title>3.52 s  -  2.09% of samples</title></rect>
+<rect x="1013.67" y="204.12" width="23.33" height="25.88" fill="#c2410c" fill-opacity="0.78"><title>3.61 s  -  2.11% of samples</title></rect>
+<rect x="1038" y="204.27" width="23.33" height="25.73" fill="#c2410c" fill-opacity="0.78"><title>3.70 s  -  2.10% of samples</title></rect>
+<rect x="1062.33" y="204.5" width="23.33" height="25.5" fill="#c2410c" fill-opacity="0.78"><title>3.79 s  -  2.08% of samples</title></rect>
+<rect x="1086.67" y="204.04" width="23.33" height="25.96" fill="#c2410c" fill-opacity="0.78"><title>3.87 s  -  2.11% of samples</title></rect>
+<rect x="1111" y="204.38" width="23.33" height="25.62" fill="#c2410c" fill-opacity="0.78"><title>3.96 s  -  2.09% of samples</title></rect>
+<rect x="1135.33" y="204.33" width="23.33" height="25.67" fill="#c2410c" fill-opacity="0.78"><title>4.05 s  -  2.09% of samples</title></rect>
+<rect x="1159.67" y="204.32" width="23.33" height="25.68" fill="#c2410c" fill-opacity="0.78"><title>4.14 s  -  2.09% of samples</title></rect>
+<line x1="16" y1="231" x2="1184" y2="231" stroke="#e0d3c3" stroke-width="1"/>
+<rect x="16" y="244" width="12" height="12" rx="1" fill="#f2b071" stroke="#4b3a2c" stroke-width="0.6"/>
+<text class="small" x="36" y="254">frame  -  width is time; hover for self time and site; leaf = where the samples landed</text>
+<rect x="16" y="264" width="12" height="12" rx="1" fill="#fffaf4" stroke="#0b5cad" stroke-width="1.5"/>
+<text class="small" x="36" y="274">critical 3%  -  4 frames to optimize, and stop</text>
+<text class="small" x="16" y="292">125 files  -  ~1.00 ms sampling  -  quality excellent 100/100  -  125 hot lines</text>
+<text class="quote" x="16" y="312">&quot;We should forget about small efficiencies, say about 97% of the time: premature optimization is the root of all evil.&quot; - Donald E. Knuth, 1974</text>
+</svg>

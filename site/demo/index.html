@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en" data-verdict="mostly">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The live knuth-eye demo report: four critical frames carry 83.7% of the time, with a zoomable flamegraph, run timeline, hot lines and quality notes.">
+<meta name="author" content="Bindlez">
+<meta name="theme-color" content="#faf6f0">
+<link rel="canonical" href="https://knuth-eye-x8hmgc.freebuff.site/demo/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%2314212a'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23f4f1e9' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%238fd0ad'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="knuth-eye">
+<meta property="og:title" content="knuth-eye · live demo profile atlas">
+<meta property="og:description" content="Four critical frames carry 83.7% of the time in this synthetic demo. Explore the graph, timeline and full profile.">
+<meta property="og:url" content="https://knuth-eye-x8hmgc.freebuff.site/demo/">
+<meta property="og:image" content="https://knuth-eye-x8hmgc.freebuff.site/assets/atlas.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="676">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="knuth-eye · live demo profile atlas">
+<meta name="twitter:description" content="Four critical frames carry 83.7% of the time. Explore the graph, timeline and full profile.">
+<meta name="twitter:image" content="https://knuth-eye-x8hmgc.freebuff.site/assets/atlas.png">
+<meta name="generator" content="knuth-eye 0.2.0">
+<title>knuth-eye · demo: synthetic test-suite profile · profile atlas</title>
+<style>
+:root{
+  color-scheme:light;
+  --paper:#faf6f0;--card:#fffdfa;--ink:#1c1712;--muted:#6d6053;--line:#e8ddcf;
+  --accent:#0b5cad;--accent-soft:#e9f1fb;--warm:#c2410c;--good:#15803d;--warn:#b45309;
+  --cell-stroke:#5f4d3d;--cell-ink:#241a12;--cell-l:88%;
+  --serif:ui-serif,"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --shadow:0 1px 2px rgba(40,28,16,.05),0 12px 32px -24px rgba(40,28,16,.25);
+}
+@media (prefers-color-scheme:dark){
+  :root{color-scheme:dark;--paper:#14110e;--card:#1c1814;--ink:#f4ecdf;--muted:#af9f8e;--line:#342c24;
+    --accent:#83bcff;--accent-soft:#1b2b3d;--warm:#fb923c;--good:#4ade80;--warn:#fbbf24;
+    --cell-stroke:#0c0a08;--cell-ink:#1c1510;--cell-l:64%;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 20px 40px -30px rgba(0,0,0,.8);}
+}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+.page{max-width:1180px;margin:0 auto;padding:44px 24px 80px}
+h1,h2,h3,p{margin:0}
+h1{font-family:var(--serif);font-size:clamp(34px,5vw,52px);line-height:1.02;letter-spacing:-.025em;margin:10px 0 12px}
+h2{font-size:15px;line-height:1.3;letter-spacing:-.01em}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:26px 0 10px}
+a{color:var(--accent)}
+code{font-family:var(--mono);font-size:.86em;background:color-mix(in srgb,var(--line) 45%,transparent);padding:1px 5px;border-radius:4px}
+.hero{padding:8px 0 26px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.eyebrow{display:flex;gap:9px;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent)}
+.lede{color:var(--muted);max-width:78ch;font-size:14px}
+.lede strong{color:var(--ink);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:24px 0 0}
+.kpis div{background:var(--card);padding:14px 16px 12px;min-width:0}
+.kpis dt{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.kpis dd{font-family:var(--mono);font-size:19px;font-weight:600;letter-spacing:-.02em;margin:3px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpis span{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:0 0 18px;box-shadow:var(--shadow)}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-bottom:14px}
+.card-head p{font-size:12.5px;color:var(--muted);margin-top:3px;max-width:70ch}
+.tag{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap;background:var(--paper)}
+.verdict{border-left:4px solid var(--accent);background:linear-gradient(100deg,var(--accent-soft),transparent 72%),var(--card)}
+.verdict[data-code="confirmed"]{--accent:#15803d;--accent-soft:#eaf7ee;border-left-color:#15803d}
+.verdict[data-code="mostly"]{--accent:#b45309;--accent-soft:#fdf3e3;border-left-color:#b45309}
+.verdict[data-code="split"]{--accent:#c2410c;--accent-soft:#fdeee5;border-left-color:#c2410c}
+.verdict[data-code="diffuse"]{--accent:#6d6053;--accent-soft:#f3eee7;border-left-color:#6d6053}
+@media (prefers-color-scheme:dark){
+  .verdict[data-code="confirmed"]{--accent:#4ade80;--accent-soft:#12251a}
+  .verdict[data-code="mostly"]{--accent:#fbbf24;--accent-soft:#2a2110}
+  .verdict[data-code="split"]{--accent:#fb923c;--accent-soft:#2b1a0f}
+  .verdict[data-code="diffuse"]{--accent:#af9f8e;--accent-soft:#221d18}
+}
+.verdict-line{display:flex;gap:14px;align-items:flex-start}
+.badge{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:999px;padding:5px 11px;white-space:nowrap;margin-top:2px}
+.verdict h2{font-family:var(--serif);font-size:clamp(21px,2.6vw,29px);line-height:1.14;letter-spacing:-.02em;font-weight:600}
+.advice{margin:12px 0 0;color:var(--muted);max-width:88ch}
+.gauge{position:relative;height:8px;border-radius:999px;background:color-mix(in srgb,var(--line) 70%,transparent);margin:18px 0 8px;overflow:visible}
+.gauge-fill{position:absolute;inset:0 auto 0 0;border-radius:999px;background:var(--accent);opacity:.9}
+.gauge-target{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.55}
+.gauge-legend{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:var(--mono)}
+.verdict-notes{list-style:none;padding:0;margin:14px 0 0;font-size:12.5px;color:var(--muted)}
+.verdict-notes li{margin:3px 0}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type=search]{font:13px var(--mono);padding:8px 12px;border:1px solid var(--line);border-radius:9px;min-width:230px;background:var(--paper);color:var(--ink);outline:none}
+input[type=search]:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
+.btn{font:12px var(--sans);font-weight:600;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:9px;padding:8px 12px;cursor:pointer;text-decoration:none;display:inline-block;line-height:1.2}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{opacity:.9;color:#fff}
+.btn.ghost{background:transparent}
+.hint,.note{font-size:12px;color:var(--muted)}
+.crumb{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;margin:4px 0 10px;min-height:20px}
+.crumb button{font:inherit;border:0;background:none;color:var(--accent);cursor:pointer;padding:2px 0}
+.crumb button:hover{text-decoration:underline}
+.crumb .sep{color:var(--muted);opacity:.5}
+.crumb .current{color:var(--muted)}
+.graph{overflow:auto;max-height:72vh;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 0}
+.graph svg{display:block;font-family:var(--mono);min-width:100%}
+.cell rect{fill:hsl(var(--h) 62% var(--cell-l));stroke:var(--cell-stroke);stroke-width:1;shape-rendering:crispEdges;transition:filter .12s ease}
+.cell:hover rect{filter:brightness(1.07) saturate(1.08)}
+.cell text{font-size:11px;fill:var(--cell-ink);pointer-events:none;user-select:none}
+.cell.crit rect{stroke:var(--accent);stroke-width:2}
+.cell.hit rect{stroke:var(--warm);stroke-width:2}
+.cell.dim{opacity:.28}
+.legend{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:12px}
+.legend .sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:hsl(28 62% var(--cell-l));border:1px solid var(--cell-stroke)}
+.legend .sw.crit{background:transparent;border:2px solid var(--accent)}
+.legend .sw.runtime{background:hsl(205 62% var(--cell-l))}
+.legend .sw.unknown{background:hsl(40 30% var(--cell-l))}
+.legend .hint{margin-left:auto;font-family:var(--mono);font-size:11px}
+.timeline{position:relative;height:78px;border-bottom:1px solid var(--line);margin-top:6px}
+.tl-hot{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--accent) 12%,transparent);border-left:1px solid var(--accent);border-right:1px solid var(--accent);pointer-events:none;z-index:0}
+.tl-bars{position:absolute;inset:0;display:flex;align-items:flex-end;gap:1px;z-index:1}
+.tl-bars i{flex:1;min-width:1px;background:linear-gradient(180deg,var(--warm),color-mix(in srgb,var(--warm) 55%,var(--paper)));border-radius:2px 2px 0 0;opacity:.82}
+.tl-bars i:hover{opacity:1}
+.tl-axis{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--muted);padding-top:6px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:18px}
+.grid3 .card{margin:0;min-width:0}
+.rank{list-style:none;margin:0;padding:0}
+.rank li{padding:8px 0;border-top:1px solid var(--line)}
+.rank li:first-child{border-top:0;padding-top:2px}
+.rank-line{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.rank-name{font-family:var(--mono);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank-value{font-family:var(--mono);font-size:11.5px;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.rank-track{height:4px;background:color-mix(in srgb,var(--line) 60%,transparent);border-radius:999px;margin:6px 0 4px;overflow:hidden}
+.rank-track i{display:block;height:100%;background:var(--accent);opacity:.75;border-radius:999px}
+.rank-meta{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.table-wrap{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{position:sticky;top:0;z-index:1;background:var(--card);font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:600}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:color-mix(in srgb,var(--accent-soft) 55%,transparent)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.mono,th.mono{font-family:var(--mono);font-size:11.5px}
+td.kind{color:var(--muted);font-size:11px}
+td.crit{color:var(--accent);font-weight:700}
+td.stack{overflow-wrap:anywhere;color:var(--muted)}
+.full summary{display:flex;justify-content:space-between;gap:18px;align-items:baseline;cursor:pointer;list-style:none}
+.full summary::-webkit-details-marker{display:none}
+.full summary h2{display:inline}
+.full summary span{font-size:11.5px;color:var(--muted)}
+.full summary::after{content:"+";font-family:var(--mono);color:var(--muted);font-size:16px;margin-left:6px}
+.full[open] summary::after{content:"–"}
+.details-body{border-top:1px solid var(--line);margin-top:12px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 28px;margin:0}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12.5px;min-width:0}
+.facts dt{color:var(--muted);white-space:nowrap}
+.facts dd{margin:0;text-align:right;font-family:var(--mono);font-size:11.5px;overflow-wrap:anywhere}
+.quality-head{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.grade{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper)}
+.grade[data-grade="excellent"]{color:var(--good);border-color:color-mix(in srgb,var(--good) 40%,transparent)}
+.grade[data-grade="good"]{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+.grade[data-grade="fair"]{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,transparent)}
+.grade[data-grade="weak"]{color:var(--warm);border-color:color-mix(in srgb,var(--warm) 40%,transparent)}
+.notes{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.notes li{font-size:12.5px;color:var(--muted);padding-left:20px;position:relative}
+.notes li::before{content:"·";position:absolute;left:7px;top:-1px;font-size:18px;color:var(--accent)}
+.notes li[data-level="warn"]::before{content:"!";font:700 11px var(--mono);top:3px;color:var(--warn)}
+.notes li[data-level="good"]::before{content:"+";font:700 13px var(--mono);top:2px;color:var(--good)}
+.depth{display:grid;gap:4px}
+.depth-row{display:grid;grid-template-columns:32px 1fr 52px;gap:10px;align-items:center;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.depth-label{text-align:right}
+.depth-track{height:6px;background:color-mix(in srgb,var(--line) 60%,transparent);border-radius:999px;overflow:hidden}
+.depth-track i{display:block;height:100%;background:var(--accent);opacity:.7;border-radius:999px}
+.depth-value{text-align:right}
+.save{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.empty{color:var(--muted);font-size:12.5px}
+footer.page{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:34px;padding-top:18px;font-size:11.5px;color:var(--muted)}
+footer.page em{color:var(--muted)}
+#tip{position:fixed;z-index:99;left:0;top:0;max-width:400px;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:12px/1.5 var(--sans);box-shadow:0 10px 30px -12px rgba(20,14,8,.4);opacity:0;transform:translateY(4px);transition:opacity .1s ease,transform .1s ease}
+#tip.on{opacity:1;transform:none}
+#tip b{display:block;font-family:var(--mono);font-size:12px;margin-bottom:4px;overflow-wrap:anywhere}
+#tip span{display:block}
+#tip .muted{color:var(--muted)}
+#tip .crit{color:var(--accent);font-weight:600}
+@media (max-width:960px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.grid3{grid-template-columns:1fr}.legend .hint{margin-left:0}}
+@media (max-width:620px){.page{padding:26px 14px 60px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:16px}.card-head{flex-direction:column}.tools{width:100%}input[type=search]{flex:1;min-width:0}.verdict-line{flex-direction:column;gap:8px}.full summary{flex-wrap:wrap}}
+@media print{
+  body{background:#fff}.page{max-width:none;padding:0}.card{box-shadow:none;break-inside:avoid}
+  .tools,.save,#tip{display:none}.graph{max-height:none}.table-wrap{max-height:none}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="hero">
+  <div class="eyebrow"><span class="dot"></span> knuth-eye · profile atlas</div>
+  <h1>Where the time went</h1>
+  <p class="lede"><strong>demo: synthetic test-suite profile</strong> · V8 cpuprofile (synthetic, deterministic) · synthetic data: generated to exercise knuth-eye, not measured from your code. Width is time; the blue outline is the critical 3%.</p>
+  <dl class="kpis"><div><dt>code time</dt><dd>4.20 s</dd><span>4,200 samples</span></div><div><dt>critical share</dt><dd>83.7%</dd><span>4 frames of 125</span></div><div><dt>code frames</dt><dd>125</dd><span>125 files</span></div><div><dt>stack depth</dt><dd>3</dd><span>median 3</span></div><div><dt>coverage set</dt><dd>74</dd><span>59.2% of code</span></div><div><dt>quality</dt><dd>excellent</dd><span>100/100</span></div></dl>
+</header>
+
+<section class="card verdict" data-code="mostly">
+  <div class="verdict-line">
+    <span class="badge">mostly</span>
+    <h2>the critical 3% carries 83.7% - the time is concentrated in a handful of frames.</h2>
+  </div>
+  <p class="advice">Optimize the 4 critical frames first. Reaching 97% takes 74 frames (59.2% of the code), but each one is individually cold.</p>
+  <div class="gauge" role="img" aria-label="critical share 83.7% of the 97% target">
+    <span class="gauge-fill" style="width:83.72%"></span>
+    <span class="gauge-target" style="left:97.00%"></span>
+  </div>
+  <div class="gauge-legend"><span>critical 83.7%</span><span>coverage target 97%</span></div>
+  <ul class="verdict-notes">
+    <li>all of the critical time is attributable code.</li>
+
+    <li>97% of the time lives in 3% of the code</li>
+  </ul>
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <div><h2>The flamegraph</h2><p>Click a frame to zoom into its subtree. Hover for self time, inclusive time and site. The blue outline is the critical set.</p></div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="find a frame…" autocomplete="off" spellcheck="false" aria-label="Find a frame by name">
+      <span class="hint" id="hits"></span>
+      <button class="btn ghost" id="reset" type="button">Reset zoom</button>
+    </div>
+  </div>
+  <nav class="crumb" id="crumb" aria-label="Flamegraph zoom path"></nav>
+  <div class="graph" id="graph"><svg id="fg" role="img" aria-label="Interactive flamegraph. Width is inclusive time."></svg></div>
+  <div class="legend">
+    <span><i class="sw crit"></i>critical 3%</span>
+    <span><i class="sw"></i>your code</span>
+    <span><i class="sw runtime"></i>runtime</span>
+    <span><i class="sw unknown"></i>no source</span>
+    <span class="hint">esc reset · / search · click zoom</span>
+  </div>
+  <noscript><p class="note">JavaScript is off: the same data is in <a href="flamegraph.svg">flamegraph.svg</a> and <code>report.json</code>.</p></noscript>
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <div><h2>Timeline</h2><p>When the time happened. Each bar is 88.0 ms of sampled code.</p></div>
+    <span class="tag">4.23 s sampled</span>
+  </div>
+  <div class="timeline">
+    <span class="tl-hot" style="left:4.17%;width:10.42%"></span>
+    <div class="tl-bars"><i style="height:71.80%" title="0.00 ms – 88.0 ms: 1.52% of samples"></i><i style="height:98.96%" title="88.0 ms – 176 ms: 2.10% of samples"></i><i style="height:99.15%" title="176 ms – 264 ms: 2.10% of samples"></i><i style="height:99.43%" title="264 ms – 352 ms: 2.10% of samples"></i><i style="height:98.49%" title="352 ms – 440 ms: 2.08% of samples"></i><i style="height:98.72%" title="440 ms – 528 ms: 2.09% of samples"></i><i style="height:100.00%" title="528 ms – 616 ms: 2.12% of samples"></i><i style="height:98.82%" title="616 ms – 704 ms: 2.09% of samples"></i><i style="height:98.16%" title="704 ms – 792 ms: 2.08% of samples"></i><i style="height:99.53%" title="792 ms – 880 ms: 2.11% of samples"></i><i style="height:98.35%" title="880 ms – 968 ms: 2.08% of samples"></i><i style="height:99.72%" title="968 ms – 1.06 s: 2.11% of samples"></i><i style="height:98.39%" title="1.06 s – 1.14 s: 2.08% of samples"></i><i style="height:99.76%" title="1.14 s – 1.23 s: 2.11% of samples"></i><i style="height:98.87%" title="1.23 s – 1.32 s: 2.09% of samples"></i><i style="height:98.87%" title="1.32 s – 1.41 s: 2.09% of samples"></i><i style="height:99.01%" title="1.41 s – 1.50 s: 2.10% of samples"></i><i style="height:98.68%" title="1.50 s – 1.58 s: 2.09% of samples"></i><i style="height:99.29%" title="1.58 s – 1.67 s: 2.10% of samples"></i><i style="height:98.25%" title="1.67 s – 1.76 s: 2.08% of samples"></i><i style="height:99.72%" title="1.76 s – 1.85 s: 2.11% of samples"></i><i style="height:99.20%" title="1.85 s – 1.94 s: 2.10% of samples"></i><i style="height:98.49%" title="1.94 s – 2.02 s: 2.08% of samples"></i><i style="height:99.39%" title="2.02 s – 2.11 s: 2.10% of samples"></i><i style="height:98.82%" title="2.11 s – 2.20 s: 2.09% of samples"></i><i style="height:98.39%" title="2.20 s – 2.29 s: 2.08% of samples"></i><i style="height:99.20%" title="2.29 s – 2.38 s: 2.10% of samples"></i><i style="height:99.24%" title="2.38 s – 2.46 s: 2.10% of samples"></i><i style="height:98.68%" title="2.46 s – 2.55 s: 2.09% of samples"></i><i style="height:99.43%" title="2.55 s – 2.64 s: 2.10% of samples"></i><i style="height:99.01%" title="2.64 s – 2.73 s: 2.10% of samples"></i><i style="height:98.58%" title="2.73 s – 2.82 s: 2.09% of samples"></i><i style="height:98.96%" title="2.82 s – 2.90 s: 2.10% of samples"></i><i style="height:98.82%" title="2.90 s – 2.99 s: 2.09% of samples"></i><i style="height:99.06%" title="2.99 s – 3.08 s: 2.10% of samples"></i><i style="height:98.91%" title="3.08 s – 3.17 s: 2.09% of samples"></i><i style="height:99.29%" title="3.17 s – 3.26 s: 2.10% of samples"></i><i style="height:99.20%" title="3.26 s – 3.35 s: 2.10% of samples"></i><i style="height:98.58%" title="3.35 s – 3.43 s: 2.09% of samples"></i><i style="height:99.34%" title="3.43 s – 3.52 s: 2.10% of samples"></i><i style="height:98.77%" title="3.52 s – 3.61 s: 2.09% of samples"></i><i style="height:99.53%" title="3.61 s – 3.70 s: 2.11% of samples"></i><i style="height:98.96%" title="3.70 s – 3.79 s: 2.10% of samples"></i><i style="height:98.06%" title="3.79 s – 3.87 s: 2.08% of samples"></i><i style="height:99.86%" title="3.87 s – 3.96 s: 2.11% of samples"></i><i style="height:98.54%" title="3.96 s – 4.05 s: 2.09% of samples"></i><i style="height:98.72%" title="4.05 s – 4.14 s: 2.09% of samples"></i><i style="height:98.77%" title="4.14 s – 4.23 s: 2.09% of samples"></i></div>
+  </div>
+  <div class="tl-axis"><span>0</span><span>2.11 s</span><span>4.23 s</span></div>
+  <p class="note">The busiest 10.4% of the run (176 ms – 616 ms) holds <strong>10.5%</strong> of the samples.</p>
+</section>
+
+<div class="grid3">
+  <section class="card">
+    <div class="card-head"><div><h2>Files</h2><p>Self time by source file.</p></div></div>
+    <ol class="rank"><li>
+  <div class="rank-line"><span class="rank-name" title="file:///C:/demo/test/helpers/fixtures.mjs">helpers/fixtures.mjs</span><span class="rank-value">30.9%</span></div>
+  <div class="rank-track"><i style="width:30.92%"></i></div>
+  <div class="rank-meta">1.30 s · 1 frame · 1 critical</div>
+</li><li>
+  <div class="rank-line"><span class="rank-name" title="file:///C:/demo/test/helpers/assert.mjs">helpers/assert.mjs</span><span class="rank-value">23.8%</span></div>
+  <div class="rank-track"><i style="width:23.79%"></i></div>
+  <div class="rank-meta">999 ms · 1 frame · 1 critical</div>
+</li><li>
+  <div class="rank-line"><span class="rank-name" title="file:///C:/demo/test/helpers/snapshot.mjs">helpers/snapshot.mjs</span><span class="rank-value">17.2%</span></div>
+  <div class="rank-track"><i style="width:17.19%"></i></div>
+  <div class="rank-meta">722 ms · 1 frame · 1 critical</div>
+</li><li>
+  <div class="rank-line"><span class="rank-name" title="file:///C:/demo/src/render/markup.mjs">render/markup.mjs</span><span class="rank-value">11.8%</span></div>
+  <div class="rank-track"><i style="width:11.82%"></i></div>
+  <div class="rank-meta">497 ms · 1 frame · 1 critical</div>
+</li><li>
+  <div class="rank-line"><span class="rank-name" title="node:internal/bootstrap/realm">node:internal/bootstrap/realm</span><span class="rank-value">2.91%</span></div>
+  <div class="rank-track"><i style="width:2.91%"></i></div>
+  <div class="rank-meta">122 ms · 1 frame</div>
+</li><li>
+  <div class="rank-line"><span class="rank-name" title="file:///C:/demo/test/helpers/fixtureParse-29.mjs">helpers/fixtureParse-29.mjs</span><span class="rank-value">0.20%</span></div>
+  <div class="rank-track"><i style="width:0.80%"></i></div>
+  <div class="rank-meta">8.52 ms · 1 frame</div>
+</li><li>
+  <div class="rank-line"><span class="rank-name" title="file:///C:/demo/test/helpers/fixtureParse-2.mjs">helpers/fixtureParse-2.mjs</span><span class="rank-value">0.20%</span></div>
+  <div class="rank-track"><i style="width:0.80%"></i></div>
+  <div class="rank-meta">8.41 ms · 1 frame</div>
+</li><li>
+  <div class="rank-line"><span class="rank-name" title="file:///C:/demo/test/helpers/fixtureParse-13.mjs">helpers/fixtureParse-13.mjs</span><span class="rank-value">0.20%</span></div>
+  <div class="rank-track"><i style="width:0.80%"></i></div>
+  <div class="rank-meta">8.38 ms · 1 frame</div>
+</li></ol>
+  </section>
+  <section class="card">
+    <div class="card-head"><div><h2>Directories</h2><p>Your code, dependencies and runtime.</p></div></div>
+    <ol class="rank"><li>
+  <div class="rank-line"><span class="rank-name" title="test/helpers (project)">test/helpers</span><span class="rank-value">85.3%</span></div>
+  <div class="rank-track"><i style="width:85.26%"></i></div>
+  <div class="rank-meta">3.58 s · project · 123 frames</div>
+</li><li>
+  <div class="rank-line"><span class="rank-name" title="src/render (project)">src/render</span><span class="rank-value">11.8%</span></div>
+  <div class="rank-track"><i style="width:11.82%"></i></div>
+  <div class="rank-meta">497 ms · project · 1 frame</div>
+</li><li>
+  <div class="rank-line"><span class="rank-name" title="node:internal/bootstrap (runtime)">node:internal/bootstrap</span><span class="rank-value">2.91%</span></div>
+  <div class="rank-track"><i style="width:2.91%"></i></div>
+  <div class="rank-meta">122 ms · runtime · 1 frame</div>
+</li></ol>
+  </section>
+  <section class="card">
+    <div class="card-head"><div><h2>Hot lines</h2><p>The exact leaves where samples landed.</p></div></div>
+    <ol class="rank"><li>
+  <div class="rank-line"><span class="rank-name" title="fixtures.mjs:118">normalizeFixtures</span><span class="rank-value">30.9%</span></div>
+  <div class="rank-track"><i style="width:30.92%"></i></div>
+  <div class="rank-meta">fixtures.mjs:118 · 1.30 s · critical</div>
+</li><li>
+  <div class="rank-line"><span class="rank-name" title="assert.mjs:64">deepEqual</span><span class="rank-value">23.8%</span></div>
+  <div class="rank-track"><i style="width:23.79%"></i></div>
+  <div class="rank-meta">assert.mjs:64 · 999 ms · critical</div>
+</li><li>
+  <div class="rank-line"><span class="rank-name" title="snapshot.mjs:203">parseSnapshot</span><span class="rank-value">17.2%</span></div>
+  <div class="rank-track"><i style="width:17.19%"></i></div>
+  <div class="rank-meta">snapshot.mjs:203 · 722 ms · critical</div>
+</li><li>
+  <div class="rank-line"><span class="rank-name" title="markup.mjs:51">renderMarkup</span><span class="rank-value">11.8%</span></div>
+  <div class="rank-track"><i style="width:11.82%"></i></div>
+  <div class="rank-meta">markup.mjs:51 · 497 ms · critical</div>
+</li><li>
+  <div class="rank-line"><span class="rank-name" title="node:internal/bootstrap/realm:424">(node internals)</span><span class="rank-value">2.91%</span></div>
+  <div class="rank-track"><i style="width:2.91%"></i></div>
+  <div class="rank-meta">node:internal/bootstrap/realm:424 · 122 ms</div>
+</li><li>
+  <div class="rank-line"><span class="rank-name" title="fixtureParse-29.mjs:12">fixtureParse29</span><span class="rank-value">0.20%</span></div>
+  <div class="rank-track"><i style="width:0.80%"></i></div>
+  <div class="rank-meta">fixtureParse-29.mjs:12 · 8.52 ms</div>
+</li><li>
+  <div class="rank-line"><span class="rank-name" title="fixtureParse-2.mjs:12">fixtureParse2</span><span class="rank-value">0.20%</span></div>
+  <div class="rank-track"><i style="width:0.80%"></i></div>
+  <div class="rank-meta">fixtureParse-2.mjs:12 · 8.41 ms</div>
+</li><li>
+  <div class="rank-line"><span class="rank-name" title="fixtureParse-13.mjs:12">fixtureParse13</span><span class="rank-value">0.20%</span></div>
+  <div class="rank-track"><i style="width:0.80%"></i></div>
+  <div class="rank-meta">fixtureParse-13.mjs:12 · 8.38 ms</div>
+</li></ol>
+  </section>
+</div>
+
+<section class="card">
+  <div class="card-head">
+    <div><h2>The critical 3%</h2><p>Ranked by self time: the frames where samples actually landed.</p></div>
+    <span class="tag">4 frames · 83.7%</span>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th class="num">#</th><th class="num">self</th><th class="num">share</th><th class="num">cum.</th><th class="">kind</th><th class="">frame</th><th class="">site</th></tr></thead><tbody><tr><td class="num">1</td><td class="num">1.30 s</td><td class="num">30.9%</td><td class="num">30.9%</td><td class="kind">code</td><td class="mono crit">normalizeFixtures</td><td>fixtures.mjs:118</td></tr><tr><td class="num">2</td><td class="num">999 ms</td><td class="num">23.8%</td><td class="num">54.7%</td><td class="kind">code</td><td class="mono crit">deepEqual</td><td>assert.mjs:64</td></tr><tr><td class="num">3</td><td class="num">722 ms</td><td class="num">17.2%</td><td class="num">71.9%</td><td class="kind">code</td><td class="mono crit">parseSnapshot</td><td>snapshot.mjs:203</td></tr><tr><td class="num">4</td><td class="num">497 ms</td><td class="num">11.8%</td><td class="num">83.7%</td><td class="kind">code</td><td class="mono crit">renderMarkup</td><td>markup.mjs:51</td></tr></tbody></table></div>
+  
+</section>
+
+<details class="card">
+  <summary><h2>Frames needed for 97%</h2><span>74 frames · 59.2% of the code</span></summary>
+  <div class="details-body">
+  <div class="table-wrap"><table><thead><tr><th class="num">#</th><th class="num">self</th><th class="num">share</th><th class="num">cum.</th><th class="">kind</th><th class="">frame</th><th class="">site</th></tr></thead><tbody><tr><td class="num">1</td><td class="num">1.30 s</td><td class="num">30.9%</td><td class="num">30.9%</td><td class="kind">code</td><td class="mono">normalizeFixtures</td><td>fixtures.mjs:118</td></tr><tr><td class="num">2</td><td class="num">999 ms</td><td class="num">23.8%</td><td class="num">54.7%</td><td class="kind">code</td><td class="mono">deepEqual</td><td>assert.mjs:64</td></tr><tr><td class="num">3</td><td class="num">722 ms</td><td class="num">17.2%</td><td class="num">71.9%</td><td class="kind">code</td><td class="mono">parseSnapshot</td><td>snapshot.mjs:203</td></tr><tr><td class="num">4</td><td class="num">497 ms</td><td class="num">11.8%</td><td class="num">83.7%</td><td class="kind">code</td><td class="mono">renderMarkup</td><td>markup.mjs:51</td></tr><tr><td class="num">5</td><td class="num">122 ms</td><td class="num">2.91%</td><td class="num">86.6%</td><td class="kind">runtime</td><td class="mono">(node internals)</td><td>node:internal/bootstrap/realm:424</td></tr><tr><td class="num">6</td><td class="num">8.52 ms</td><td class="num">0.20%</td><td class="num">86.8%</td><td class="kind">code</td><td class="mono">fixtureParse29</td><td>fixtureParse-29.mjs:12</td></tr><tr><td class="num">7</td><td class="num">8.41 ms</td><td class="num">0.20%</td><td class="num">87.0%</td><td class="kind">code</td><td class="mono">fixtureParse2</td><td>fixtureParse-2.mjs:12</td></tr><tr><td class="num">8</td><td class="num">8.38 ms</td><td class="num">0.20%</td><td class="num">87.2%</td><td class="kind">code</td><td class="mono">fixtureParse13</td><td>fixtureParse-13.mjs:12</td></tr><tr><td class="num">9</td><td class="num">8.36 ms</td><td class="num">0.20%</td><td class="num">87.4%</td><td class="kind">code</td><td class="mono">fixtureParse20</td><td>fixtureParse-20.mjs:12</td></tr><tr><td class="num">10</td><td class="num">8.35 ms</td><td class="num">0.20%</td><td class="num">87.6%</td><td class="kind">code</td><td class="mono">fixtureParse28</td><td>fixtureParse-28.mjs:12</td></tr><tr><td class="num">11</td><td class="num">8.34 ms</td><td class="num">0.20%</td><td class="num">87.8%</td><td class="kind">code</td><td class="mono">fixtureParse39</td><td>fixtureParse-39.mjs:12</td></tr><tr><td class="num">12</td><td class="num">8.28 ms</td><td class="num">0.20%</td><td class="num">88.0%</td><td class="kind">code</td><td class="mono">fixtureParse11</td><td>fixtureParse-11.mjs:12</td></tr><tr><td class="num">13</td><td class="num">8.27 ms</td><td class="num">0.20%</td><td class="num">88.2%</td><td class="kind">code</td><td class="mono">fixtureParse1</td><td>fixtureParse-1.mjs:12</td></tr><tr><td class="num">14</td><td class="num">8.23 ms</td><td class="num">0.20%</td><td class="num">88.4%</td><td class="kind">code</td><td class="mono">fixtureParse18</td><td>fixtureParse-18.mjs:12</td></tr><tr><td class="num">15</td><td class="num">8.22 ms</td><td class="num">0.20%</td><td class="num">88.6%</td><td class="kind">code</td><td class="mono">fixtureParse14</td><td>fixtureParse-14.mjs:12</td></tr><tr><td class="num">16</td><td class="num">8.20 ms</td><td class="num">0.20%</td><td class="num">88.8%</td><td class="kind">code</td><td class="mono">fixtureParse38</td><td>fixtureParse-38.mjs:12</td></tr><tr><td class="num">17</td><td class="num">8.19 ms</td><td class="num">0.19%</td><td class="num">89.0%</td><td class="kind">code</td><td class="mono">fixtureParse15</td><td>fixtureParse-15.mjs:12</td></tr><tr><td class="num">18</td><td class="num">8.13 ms</td><td class="num">0.19%</td><td class="num">89.2%</td><td class="kind">code</td><td class="mono">fixtureParse8</td><td>fixtureParse-8.mjs:12</td></tr><tr><td class="num">19</td><td class="num">8.11 ms</td><td class="num">0.19%</td><td class="num">89.4%</td><td class="kind">code</td><td class="mono">fixtureParse0</td><td>fixtureParse-0.mjs:12</td></tr><tr><td class="num">20</td><td class="num">8.11 ms</td><td class="num">0.19%</td><td class="num">89.6%</td><td class="kind">code</td><td class="mono">fixtureParse26</td><td>fixtureParse-26.mjs:12</td></tr></tbody></table></div>
+  <p class="note">Showing the top 20; all 74 are in report.json.</p>
+  </div>
+</details>
+
+<section class="card">
+  <div class="card-head">
+    <div><h2>Slowest stacks</h2><p>Each row is one sampled call path, largest first. The last frame is where that sample spent its self time.</p></div>
+    <span class="tag">25 frames</span>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th class="num">#</th><th class="num">time</th><th class="num">share</th><th class="">stack</th></tr></thead><tbody><tr><td class="num">1</td><td class="num">1.15 ms</td><td class="num">0.03%</td><td class="mono stack">runTests › suite: snapshot fixtures › normalizeFixtures</td></tr><tr><td class="num">2</td><td class="num">1.15 ms</td><td class="num">0.03%</td><td class="mono stack">runTests › suite: snapshot diffs › deepEqual</td></tr><tr><td class="num">3</td><td class="num">1.15 ms</td><td class="num">0.03%</td><td class="mono stack">runTests › suite: snapshot parse › parseSnapshot</td></tr><tr><td class="num">4</td><td class="num">1.15 ms</td><td class="num">0.03%</td><td class="mono stack">runTests › suite: render › renderMarkup</td></tr><tr><td class="num">5</td><td class="num">1.15 ms</td><td class="num">0.03%</td><td class="mono stack">runTests › suite: fixtures › fixtureParse18</td></tr><tr><td class="num">6</td><td class="num">1.15 ms</td><td class="num">0.03%</td><td class="mono stack">runTests › suite: fixtures › fixtureParse20</td></tr><tr><td class="num">7</td><td class="num">1.15 ms</td><td class="num">0.03%</td><td class="mono stack">runTests › suite: diffs › fixtureDiff0</td></tr><tr><td class="num">8</td><td class="num">1.15 ms</td><td class="num">0.03%</td><td class="mono stack">runTests › suite: fixtures › fixtureParse1</td></tr><tr><td class="num">9</td><td class="num">1.15 ms</td><td class="num">0.03%</td><td class="mono stack">runTests › suite: sorting › fixtureSort2</td></tr><tr><td class="num">10</td><td class="num">1.15 ms</td><td class="num">0.03%</td><td class="mono stack">runTests › (node internals)</td></tr><tr><td class="num">11</td><td class="num">1.15 ms</td><td class="num">0.03%</td><td class="mono stack">runTests › suite: sorting › fixtureSort36</td></tr><tr><td class="num">12</td><td class="num">1.15 ms</td><td class="num">0.03%</td><td class="mono stack">runTests › suite: fixtures › fixtureParse2</td></tr><tr><td class="num">13</td><td class="num">1.15 ms</td><td class="num">0.03%</td><td class="mono stack">runTests › suite: fixtures › fixtureParse14</td></tr><tr><td class="num">14</td><td class="num">1.15 ms</td><td class="num">0.03%</td><td class="mono stack">runTests › suite: fixtures › fixtureParse15</td></tr><tr><td class="num">15</td><td class="num">1.15 ms</td><td class="num">0.03%</td><td class="mono stack">runTests › suite: sorting › fixtureSort32</td></tr><tr><td class="num">16</td><td class="num">1.15 ms</td><td class="num">0.03%</td><td class="mono stack">runTests › suite: fixtures › fixtureParse0</td></tr><tr><td class="num">17</td><td class="num">1.15 ms</td><td class="num">0.03%</td><td class="mono stack">runTests › suite: sorting › fixtureSort35</td></tr><tr><td class="num">18</td><td class="num">1.15 ms</td><td class="num">0.03%</td><td class="mono stack">runTests › suite: fixtures › fixtureParse28</td></tr><tr><td class="num">19</td><td class="num">1.14 ms</td><td class="num">0.03%</td><td class="mono stack">runTests › suite: fixtures › fixtureParse29</td></tr><tr><td class="num">20</td><td class="num">1.14 ms</td><td class="num">0.03%</td><td class="mono stack">runTests › suite: fixtures › fixtureParse17</td></tr></tbody></table></div>
+</section>
+
+<details class="card full" open>
+  <summary><h2>Full profile</h2><span>every measured fact, saved in this page</span></summary>
+  <div class="details-body">
+    <h3>Profile facts</h3>
+    <dl class="facts"><div><dt>source</dt><dd>demo: synthetic test-suite profile</dd></div><div><dt>format</dt><dd>V8 cpuprofile (synthetic, deterministic)</dd></div><div><dt>unit</dt><dd>milliseconds from the profile timebase</dd></div><div><dt>code time</dt><dd>4.20 s</dd></div><div><dt>samples</dt><dd>4,200 used of 4,225 parsed</dd></div><div><dt>wall clock</dt><dd>4.23 s</dd></div><div><dt>sampling</dt><dd>~1.00 ms (1,000 Hz)</dd></div><div><dt>code frames</dt><dd>125</dd></div><div><dt>max stack depth</dt><dd>3 (mean 2.971)</dd></div><div><dt>depth p90</dt><dd>3</dd></div><div><dt>files</dt><dd>125</dd></div><div><dt>directories</dt><dd>3</dd></div><div><dt>hot lines</dt><dd>125</dd></div><div><dt>recursive stacks</dt><dd>0 (max 0x)</dd></div><div><dt>call tree</dt><dd>133 nodes, 125 leaves, max 40 children</dd></div><div><dt>quality</dt><dd>excellent (100/100)</dd></div><div><dt>idle excluded</dt><dd>25 samples (24.3 ms)</dd></div><div><dt>note</dt><dd>synthetic data: generated to exercise knuth-eye, not measured from your code</dd></div></dl>
+    <h3>Data quality</h3>
+    <div class="quality-head">
+      <span class="grade" data-grade="excellent">excellent · 100/100</span>
+      <span class="hint">attributable code 97.1% · runtime overhead 2.91% · no source metadata 0% · sampling interval 1.00 ms</span>
+    </div>
+    <ul class="notes"><li data-level="info">25 idle samples (24.3 ms) were excluded; shares describe active code.</li></ul>
+    <h3>Where samples land (stack depth)</h3>
+    <div class="depth"><div class="depth-row"><span class="depth-label">1</span><span class="depth-track"><i style="width:0.00%"></i></span><span class="depth-value">0%</span></div><div class="depth-row"><span class="depth-label">2</span><span class="depth-track"><i style="width:2.91%"></i></span><span class="depth-value">2.91%</span></div><div class="depth-row"><span class="depth-label">3</span><span class="depth-track"><i style="width:97.09%"></i></span><span class="depth-value">97.1%</span></div></div>
+    <h3>Inclusive time</h3>
+    <p class="hint">Total self time of every subtree rooted at a frame. A recursive frame can appear in several paths, so shares can sum past 100%.</p>
+    <div class="table-wrap"><table><thead><tr><th class="">frame</th><th class="num">inclusive</th><th class="num">share</th><th class="num">self</th><th class="num">paths</th></tr></thead><tbody><tr><td class="mono">runTests</td><td class="num">4.20 s</td><td class="num">100.0%</td><td class="num">0.00 ms</td><td class="num">1</td></tr><tr><td class="mono">normalizeFixtures</td><td class="num">1.30 s</td><td class="num">30.9%</td><td class="num">1.30 s</td><td class="num">1</td></tr><tr><td class="mono">suite: snapshot fixtures</td><td class="num">1.30 s</td><td class="num">30.9%</td><td class="num">0.00 ms</td><td class="num">1</td></tr><tr><td class="mono">deepEqual</td><td class="num">999 ms</td><td class="num">23.8%</td><td class="num">999 ms</td><td class="num">1</td></tr><tr><td class="mono">suite: snapshot diffs</td><td class="num">999 ms</td><td class="num">23.8%</td><td class="num">0.00 ms</td><td class="num">1</td></tr><tr><td class="mono">parseSnapshot</td><td class="num">722 ms</td><td class="num">17.2%</td><td class="num">722 ms</td><td class="num">1</td></tr><tr><td class="mono">suite: snapshot parse</td><td class="num">722 ms</td><td class="num">17.2%</td><td class="num">0.00 ms</td><td class="num">1</td></tr><tr><td class="mono">renderMarkup</td><td class="num">497 ms</td><td class="num">11.8%</td><td class="num">497 ms</td><td class="num">1</td></tr><tr><td class="mono">suite: render</td><td class="num">497 ms</td><td class="num">11.8%</td><td class="num">0.00 ms</td><td class="num">1</td></tr><tr><td class="mono">suite: fixtures</td><td class="num">321 ms</td><td class="num">7.63%</td><td class="num">0.00 ms</td><td class="num">1</td></tr></tbody></table></div>
+  </div>
+</details>
+
+<section class="card save-card">
+  <div class="card-head">
+    <div><h2>Save &amp; share</h2><p>This page embeds the whole analysis: no network, no dependencies, one file.</p></div>
+    <span class="tag">83.7% critical</span>
+  </div>
+  <div class="save">
+    <button class="btn primary" id="download-json" type="button">Download JSON</button>
+    <button class="btn" id="copy-summary" type="button">Copy summary</button>
+    <a class="btn ghost" href="flamegraph.svg" download>flamegraph.svg</a>
+    <a class="btn ghost" href="report.md" download>report.md</a>
+    <a class="btn ghost" href="speedscope.json" download>speedscope.json</a>
+  </div>
+  <p class="note">Beside this file: <code>report.json</code> <code>flamegraph.svg</code> <code>report.md</code> <code>flamegraph.folded</code> <code>speedscope.json</code> <code>knuth-eye-profile.zip</code>. Run with <code>--bundle</code> to pack every artifact into one deterministic zip. demo: synthetic test-suite profile.</p>
+</section>
+
+<footer class="page">
+  <span>Generated by knuth-eye 0.2.0 · V8 cpuprofile (synthetic, deterministic) · 4,200 samples</span>
+  <span>“We should forget about small efficiencies, say about 97% of the time…” — Donald E. Knuth, 1974</span>
+</footer>
+</main>
+<div id="tip" role="status" aria-live="polite"></div>
+<script type="application/json" id="knuth-data">{"unit":"ms","total":4200.944,"tree":{"names":["(node internals)","fixtureDiff0","fixtureDiff1","fixtureDiff10","fixtureDiff11","fixtureDiff12","fixtureDiff13","fixtureDiff14","fixtureDiff15","fixtureDiff16","fixtureDiff17","fixtureDiff18","fixtureDiff19","fixtureDiff2","fixtureDiff20","fixtureDiff21","fixtureDiff22","fixtureDiff23","fixtureDiff24","fixtureDiff25","fixtureDiff26","fixtureDiff27","fixtureDiff28","fixtureDiff29","fixtureDiff3","fixtureDiff30","fixtureDiff31","fixtureDiff32","fixtureDiff33","fixtureDiff34","fixtureDiff35","fixtureDiff36","fixtureDiff37","fixtureDiff38","fixtureDiff39","fixtureDiff4","fixtureDiff5","fixtureDiff6","fixtureDiff7","fixtureDiff8","fixtureDiff9","suite: diffs","fixtureParse0","fixtureParse1","fixtureParse10","fixtureParse11","fixtureParse12","fixtureParse13","fixtureParse14","fixtureParse15","fixtureParse16","fixtureParse17","fixtureParse18","fixtureParse19","fixtureParse2","fixtureParse20","fixtureParse21","fixtureParse22","fixtureParse23","fixtureParse24","fixtureParse25","fixtureParse26","fixtureParse27","fixtureParse28","fixtureParse29","fixtureParse3","fixtureParse30","fixtureParse31","fixtureParse32","fixtureParse33","fixtureParse34","fixtureParse35","fixtureParse36","fixtureParse37","fixtureParse38","fixtureParse39","fixtureParse4","fixtureParse5","fixtureParse6","fixtureParse7","fixtureParse8","fixtureParse9","suite: fixtures","renderMarkup","suite: render","deepEqual","suite: snapshot diffs","normalizeFixtures","suite: snapshot fixtures","parseSnapshot","suite: snapshot parse","fixtureSort0","fixtureSort1","fixtureSort10","fixtureSort11","fixtureSort12","fixtureSort13","fixtureSort14","fixtureSort15","fixtureSort16","fixtureSort17","fixtureSort18","fixtureSort19","fixtureSort2","fixtureSort20","fixtureSort21","fixtureSort22","fixtureSort23","fixtureSort24","fixtureSort25","fixtureSort26","fixtureSort27","fixtureSort28","fixtureSort29","fixtureSort3","fixtureSort30","fixtureSort31","fixtureSort32","fixtureSort33","fixtureSort34","fixtureSort35","fixtureSort36","fixtureSort37","fixtureSort38","fixtureSort39","fixtureSort4","fixtureSort5","fixtureSort6","fixtureSort7","fixtureSort8","fixtureSort9","suite: sorting","runTests","all"],"root":[133,0,4200.944,[[132,0,4200.944,[[0,122.433,122.433,[]],[41,0,80.133,[[1,2.007,2.007,[]],[2,2.023,2.023,[]],[3,1.823,1.823,[]],[4,1.892,1.892,[]],[5,2.205,2.205,[]],[6,2.178,2.178,[]],[7,1.905,1.905,[]],[8,1.908,1.908,[]],[9,1.761,1.761,[]],[10,2.127,2.127,[]],[11,2.104,2.104,[]],[12,1.961,1.961,[]],[13,1.9,1.9,[]],[14,2.015,2.015,[]],[15,2.034,2.034,[]],[16,1.967,1.967,[]],[17,1.92,1.92,[]],[18,2.082,2.082,[]],[19,2.205,2.205,[]],[20,2.076,2.076,[]],[21,2.06,2.06,[]],[22,2.157,2.157,[]],[23,1.952,1.952,[]],[24,1.935,1.935,[]],[25,1.874,1.874,[]],[26,1.949,1.949,[]],[27,1.879,1.879,[]],[28,1.793,1.793,[]],[29,2.097,2.097,[]],[30,2.252,2.252,[]],[31,2.234,2.234,[]],[32,2.064,2.064,[]],[33,2.021,2.021,[]],[34,1.743,1.743,[]],[35,1.806,1.806,[]],[36,1.908,1.908,[]],[37,2.126,2.126,[]],[38,2.164,2.164,[]],[39,1.912,1.912,[]],[40,2.114,2.114,[]]]],[82,0,320.509,[[42,8.112,8.112,[]],[43,8.272,8.272,[]],[44,7.849,7.849,[]],[45,8.277,8.277,[]],[46,7.825,7.825,[]],[47,8.383,8.383,[]],[48,8.219,8.219,[]],[49,8.186,8.186,[]],[50,7.828,7.828,[]],[51,7.746,7.746,[]],[52,8.234,8.234,[]],[53,8.033,8.033,[]],[54,8.411,8.411,[]],[55,8.36,8.36,[]],[56,7.876,7.876,[]],[57,7.705,7.705,[]],[58,8.014,8.014,[]],[59,7.915,7.915,[]],[60,7.749,7.749,[]],[61,8.11,8.11,[]],[62,8.099,8.099,[]],[63,8.353,8.353,[]],[64,8.523,8.523,[]],[65,7.846,7.846,[]],[66,7.88,7.88,[]],[67,7.808,7.808,[]],[68,8.084,8.084,[]],[69,7.595,7.595,[]],[70,7.623,7.623,[]],[71,7.838,7.838,[]],[72,7.7,7.7,[]],[73,7.845,7.845,[]],[74,8.196,8.196,[]],[75,8.339,8.339,[]],[76,7.954,7.954,[]],[77,7.717,7.717,[]],[78,8.072,8.072,[]],[79,7.849,7.849,[]],[80,8.126,8.126,[]],[81,7.958,7.958,[]]]],[84,0,496.711,[[83,496.711,496.711,[]]]],[86,0,999.3,[[85,999.3,999.3,[]]]],[88,0,1298.956,[[87,1298.956,1298.956,[]]]],[90,0,721.953,[[89,721.953,721.953,[]]]],[131,0,160.949,[[91,4.186,4.186,[]],[92,3.953,3.953,[]],[93,3.996,3.996,[]],[94,4.076,4.076,[]],[95,3.856,3.856,[]],[96,4.244,4.244,[]],[97,3.722,3.722,[]],[98,3.962,3.962,[]],[99,3.723,3.723,[]],[100,4.146,4.146,[]],[101,4.109,4.109,[]],[102,3.888,3.888,[]],[103,4.332,4.332,[]],[104,4.202,4.202,[]],[105,4.161,4.161,[]],[106,4.029,4.029,[]],[107,4.114,4.114,[]],[108,4.222,4.222,[]],[109,4.037,4.037,[]],[110,4.003,4.003,[]],[111,3.809,3.809,[]],[112,4.227,4.227,[]],[113,3.802,3.802,[]],[114,3.973,3.973,[]],[115,3.918,3.918,[]],[116,3.895,3.895,[]],[117,3.97,3.97,[]],[118,4.001,4.001,[]],[119,3.841,3.841,[]],[120,4.361,4.361,[]],[121,4.275,4.275,[]],[122,3.903,3.903,[]],[123,3.965,3.965,[]],[124,3.689,3.689,[]],[125,4.079,4.079,[]],[126,3.947,3.947,[]],[127,3.854,3.854,[]],[128,4.075,4.075,[]],[129,4.144,4.144,[]],[130,4.26,4.26,[]]]]]]]],"pruned":{"nodes":0,"groups":0,"thresholdPct":0.005}},"meta":{"normalizeFixtures":["code","fixtures.mjs:118",30.921],"deepEqual":["code","assert.mjs:64",23.788],"parseSnapshot":["code","snapshot.mjs:203",17.185],"renderMarkup":["code","markup.mjs:51",11.824],"(node internals)":["runtime","node:internal/bootstrap/realm:424",2.914],"fixtureParse29":["code","fixtureParse-29.mjs:12",0.203],"fixtureParse2":["code","fixtureParse-2.mjs:12",0.2],"fixtureParse13":["code","fixtureParse-13.mjs:12",0.2],"fixtureParse20":["code","fixtureParse-20.mjs:12",0.199],"fixtureParse28":["code","fixtureParse-28.mjs:12",0.199],"fixtureParse39":["code","fixtureParse-39.mjs:12",0.199],"fixtureParse11":["code","fixtureParse-11.mjs:12",0.197],"fixtureParse1":["code","fixtureParse-1.mjs:12",0.197],"fixtureParse18":["code","fixtureParse-18.mjs:12",0.196],"fixtureParse14":["code","fixtureParse-14.mjs:12",0.196],"fixtureParse38":["code","fixtureParse-38.mjs:12",0.195],"fixtureParse15":["code","fixtureParse-15.mjs:12",0.195],"fixtureParse8":["code","fixtureParse-8.mjs:12",0.193],"fixtureParse0":["code","fixtureParse-0.mjs:12",0.193],"fixtureParse26":["code","fixtureParse-26.mjs:12",0.193],"fixtureParse27":["code","fixtureParse-27.mjs:12",0.193],"fixtureParse32":["code","fixtureParse-32.mjs:12",0.192],"fixtureParse6":["code","fixtureParse-6.mjs:12",0.192],"fixtureParse19":["code","fixtureParse-19.mjs:12",0.191],"fixtureParse23":["code","fixtureParse-23.mjs:12",0.191],"fixtureParse9":["code","fixtureParse-9.mjs:12",0.189],"fixtureParse4":["code","fixtureParse-4.mjs:12",0.189],"fixtureParse24":["code","fixtureParse-24.mjs:12",0.188],"fixtureParse30":["code","fixtureParse-30.mjs:12",0.188],"fixtureParse21":["code","fixtureParse-21.mjs:12",0.187],"fixtureParse10":["code","fixtureParse-10.mjs:12",0.187],"fixtureParse7":["code","fixtureParse-7.mjs:12",0.187],"fixtureParse3":["code","fixtureParse-3.mjs:12",0.187],"fixtureParse37":["code","fixtureParse-37.mjs:12",0.187],"fixtureParse35":["code","fixtureParse-35.mjs:12",0.187],"fixtureParse16":["code","fixtureParse-16.mjs:12",0.186],"fixtureParse12":["code","fixtureParse-12.mjs:12",0.186],"fixtureParse31":["code","fixtureParse-31.mjs:12",0.186],"fixtureParse25":["code","fixtureParse-25.mjs:12",0.184],"fixtureParse17":["code","fixtureParse-17.mjs:12",0.184],"fixtureParse5":["code","fixtureParse-5.mjs:12",0.184],"fixtureParse22":["code","fixtureParse-22.mjs:12",0.183],"fixtureParse36":["code","fixtureParse-36.mjs:12",0.183],"fixtureParse34":["code","fixtureParse-34.mjs:12",0.181],"fixtureParse33":["code","fixtureParse-33.mjs:12",0.181],"fixtureSort35":["code","fixtureSort-35.mjs:12",0.104],"fixtureSort2":["code","fixtureSort-2.mjs:12",0.103],"fixtureSort36":["code","fixtureSort-36.mjs:12",0.102],"fixtureSort9":["code","fixtureSort-9.mjs:12",0.101],"fixtureSort13":["code","fixtureSort-13.mjs:12",0.101],"fixtureSort28":["code","fixtureSort-28.mjs:12",0.101],"fixtureSort24":["code","fixtureSort-24.mjs:12",0.101],"fixtureSort20":["code","fixtureSort-20.mjs:12",0.1],"fixtureSort0":["code","fixtureSort-0.mjs:12",0.1],"fixtureSort21":["code","fixtureSort-21.mjs:12",0.099],"fixtureSort17":["code","fixtureSort-17.mjs:12",0.099],"fixtureSort8":["code","fixtureSort-8.mjs:12",0.099],"fixtureSort23":["code","fixtureSort-23.mjs:12",0.098],"fixtureSort18":["code","fixtureSort-18.mjs:12",0.098],"fixtureSort4":["code","fixtureSort-4.mjs:12",0.097],"fixtureSort11":["code","fixtureSort-11.mjs:12",0.097],"fixtureSort7":["code","fixtureSort-7.mjs:12",0.097],"fixtureSort25":["code","fixtureSort-25.mjs:12",0.096],"fixtureSort22":["code","fixtureSort-22.mjs:12",0.096],"fixtureSort26":["code","fixtureSort-26.mjs:12",0.095],"fixtureSort33":["code","fixtureSort-33.mjs:12",0.095],"fixtureSort10":["code","fixtureSort-10.mjs:12",0.095],"fixtureSort3":["code","fixtureSort-3.mjs:12",0.095],"fixtureSort32":["code","fixtureSort-32.mjs:12",0.095],"fixtureSort38":["code","fixtureSort-38.mjs:12",0.094],"fixtureSort15":["code","fixtureSort-15.mjs:12",0.094],"fixtureSort1":["code","fixtureSort-1.mjs:12",0.094],"fixtureSort5":["code","fixtureSort-5.mjs:12",0.094],"fixtureSort30":["code","fixtureSort-30.mjs:12",0.093],"fixtureSort37":["code","fixtureSort-37.mjs:12",0.093],"fixtureSort31":["code","fixtureSort-31.mjs:12",0.093],"fixtureSort19":["code","fixtureSort-19.mjs:12",0.093],"fixtureSort12":["code","fixtureSort-12.mjs:12",0.092],"fixtureSort6":["code","fixtureSort-6.mjs:12",0.092],"fixtureSort34":["code","fixtureSort-34.mjs:12",0.091],"fixtureSort27":["code","fixtureSort-27.mjs:12",0.091],"fixtureSort29":["code","fixtureSort-29.mjs:12",0.091],"fixtureSort16":["code","fixtureSort-16.mjs:12",0.089],"fixtureSort14":["code","fixtureSort-14.mjs:12",0.089],"fixtureSort39":["code","fixtureSort-39.mjs:12",0.088],"fixtureDiff35":["code","fixtureDiff-35.mjs:12",0.054],"fixtureDiff36":["code","fixtureDiff-36.mjs:12",0.053],"fixtureDiff12":["code","fixtureDiff-12.mjs:12",0.052],"fixtureDiff25":["code","fixtureDiff-25.mjs:12",0.052],"fixtureDiff13":["code","fixtureDiff-13.mjs:12",0.052],"fixtureDiff7":["code","fixtureDiff-7.mjs:12",0.052],"fixtureDiff28":["code","fixtureDiff-28.mjs:12",0.051],"fixtureDiff17":["code","fixtureDiff-17.mjs:12",0.051],"fixtureDiff6":["code","fixtureDiff-6.mjs:12",0.051],"fixtureDiff9":["code","fixtureDiff-9.mjs:12",0.05],"fixtureDiff18":["code","fixtureDiff-18.mjs:12",0.05],"fixtureDiff34":["code","fixtureDiff-34.mjs:12",0.05],"fixtureDiff24":["code","fixtureDiff-24.mjs:12",0.05],"fixtureDiff26":["code","fixtureDiff-26.mjs:12",0.049],"fixtureDiff37":["code","fixtureDiff-37.mjs:12",0.049],"fixtureDiff27":["code","fixtureDiff-27.mjs:12",0.049],"fixtureDiff21":["code","fixtureDiff-21.mjs:12",0.048],"fixtureDiff1":["code","fixtureDiff-1.mjs:12",0.048],"fixtureDiff38":["code","fixtureDiff-38.mjs:12",0.048],"fixtureDiff20":["code","fixtureDiff-20.mjs:12",0.048],"fixtureDiff0":["code","fixtureDiff-0.mjs:12",0.048],"fixtureDiff22":["code","fixtureDiff-22.mjs:12",0.047],"fixtureDiff19":["code","fixtureDiff-19.mjs:12",0.047],"fixtureDiff29":["code","fixtureDiff-29.mjs:12",0.046],"fixtureDiff31":["code","fixtureDiff-31.mjs:12",0.046],"fixtureDiff3":["code","fixtureDiff-3.mjs:12",0.046],"fixtureDiff23":["code","fixtureDiff-23.mjs:12",0.046],"fixtureDiff8":["code","fixtureDiff-8.mjs:12",0.046],"fixtureDiff15":["code","fixtureDiff-15.mjs:12",0.045],"fixtureDiff5":["code","fixtureDiff-5.mjs:12",0.045],"fixtureDiff14":["code","fixtureDiff-14.mjs:12",0.045],"fixtureDiff2":["code","fixtureDiff-2.mjs:12",0.045],"fixtureDiff11":["code","fixtureDiff-11.mjs:12",0.045],"fixtureDiff32":["code","fixtureDiff-32.mjs:12",0.045],"fixtureDiff30":["code","fixtureDiff-30.mjs:12",0.045],"fixtureDiff10":["code","fixtureDiff-10.mjs:12",0.043],"fixtureDiff4":["code","fixtureDiff-4.mjs:12",0.043],"fixtureDiff33":["code","fixtureDiff-33.mjs:12",0.043],"fixtureDiff16":["code","fixtureDiff-16.mjs:12",0.042],"fixtureDiff39":["code","fixtureDiff-39.mjs:12",0.041]},"pruned":{"nodes":0,"groups":0,"thresholdPct":0.005},"critical":["normalizeFixtures","deepEqual","parseSnapshot","renderMarkup"],"summaryRows":[["1.30 s","30.9%","normalizeFixtures","fixtures.mjs:118"],["999 ms","23.8%","deepEqual","assert.mjs:64"],["722 ms","17.2%","parseSnapshot","snapshot.mjs:203"],["497 ms","11.8%","renderMarkup","markup.mjs:51"]],"headline":"the critical 3% carries 83.7% - the time is concentrated in a handful of frames.","model":"97% of the time lives in 3% of the code","verdict":"mostly"}</script>
+<script type="application/json" id="report-data">{"schema":"knuth-eye/report/1","tool":{"name":"knuth-eye","version":"0.2.0"},"meta":{"source":"demo: synthetic test-suite profile","format":"V8 cpuprofile (synthetic, deterministic)","files":["demo.cpuprofile"],"note":"synthetic data: generated to exercise knuth-eye, not measured from your code"},"profile":{"unit":"ms","codeTime":4200.944,"samples":4200,"rawSamples":4225,"codeFrames":125,"maxDepth":3,"excluded":{"idleSamples":25,"idleWeight":24.332,"emptySamples":0,"zeroWeightSamples":0}},"knuth":{"model":"97% of the time lives in 3% of the code","criticalPct":3,"coveragePct":97,"criticalFrames":4,"criticalTimePct":83.717,"criticalAttributablePct":100,"criticalUnknownPct":0,"coverageFrames":74,"coverageFramePct":59.2,"coverageTimePct":97.093,"verdict":"mostly","headline":"the critical 3% carries 83.7% - the time is concentrated in a handful of frames.","advice":"Optimize the 4 critical frames first. Reaching 97% takes 74 frames (59.2% of the code), but each one is individually cold.","caveat":null},"critical":[{"rank":1,"name":"normalizeFixtures","kind":"code","self":1298.956,"selfPct":30.921,"cumulativePct":30.921,"site":"fixtures.mjs:118","url":"file:///C:/demo/test/helpers/fixtures.mjs","line":117,"critical":true,"inCoverageSet":true},{"rank":2,"name":"deepEqual","kind":"code","self":999.3,"selfPct":23.788,"cumulativePct":54.708,"site":"assert.mjs:64","url":"file:///C:/demo/test/helpers/assert.mjs","line":63,"critical":true,"inCoverageSet":true},{"rank":3,"name":"parseSnapshot","kind":"code","self":721.953,"selfPct":17.185,"cumulativePct":71.894,"site":"snapshot.mjs:203","url":"file:///C:/demo/test/helpers/snapshot.mjs","line":202,"critical":true,"inCoverageSet":true},{"rank":4,"name":"renderMarkup","kind":"code","self":496.711,"selfPct":11.824,"cumulativePct":83.717,"site":"markup.mjs:51","url":"file:///C:/demo/src/render/markup.mjs","line":50,"critical":true,"inCoverageSet":true}],"coverage":[{"rank":1,"name":"normalizeFixtures","kind":"code","self":1298.956,"selfPct":30.921,"cumulativePct":30.921,"site":"fixtures.mjs:118","url":"file:///C:/demo/test/helpers/fixtures.mjs","line":117,"critical":true,"inCoverageSet":true},{"rank":2,"name":"deepEqual","kind":"code","self":999.3,"selfPct":23.788,"cumulativePct":54.708,"site":"assert.mjs:64","url":"file:///C:/demo/test/helpers/assert.mjs","line":63,"critical":true,"inCoverageSet":true},{"rank":3,"name":"parseSnapshot","kind":"code","self":721.953,"selfPct":17.185,"cumulativePct":71.894,"site":"snapshot.mjs:203","url":"file:///C:/demo/test/helpers/snapshot.mjs","line":202,"critical":true,"inCoverageSet":true},{"rank":4,"name":"renderMarkup","kind":"code","self":496.711,"selfPct":11.824,"cumulativePct":83.717,"site":"markup.mjs:51","url":"file:///C:/demo/src/render/markup.mjs","line":50,"critical":true,"inCoverageSet":true},{"rank":5,"name":"(node internals)","kind":"runtime","self":122.433,"selfPct":2.914,"cumulativePct":86.632,"site":"node:internal/bootstrap/realm:424","url":"node:internal/bootstrap/realm","line":423,"critical":false,"inCoverageSet":true},{"rank":6,"name":"fixtureParse29","kind":"code","self":8.523,"selfPct":0.203,"cumulativePct":86.835,"site":"fixtureParse-29.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-29.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":7,"name":"fixtureParse2","kind":"code","self":8.411,"selfPct":0.2,"cumulativePct":87.035,"site":"fixtureParse-2.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-2.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":8,"name":"fixtureParse13","kind":"code","self":8.383,"selfPct":0.2,"cumulativePct":87.234,"site":"fixtureParse-13.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-13.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":9,"name":"fixtureParse20","kind":"code","self":8.36,"selfPct":0.199,"cumulativePct":87.433,"site":"fixtureParse-20.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-20.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":10,"name":"fixtureParse28","kind":"code","self":8.353,"selfPct":0.199,"cumulativePct":87.632,"site":"fixtureParse-28.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-28.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":11,"name":"fixtureParse39","kind":"code","self":8.339,"selfPct":0.199,"cumulativePct":87.831,"site":"fixtureParse-39.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-39.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":12,"name":"fixtureParse11","kind":"code","self":8.277,"selfPct":0.197,"cumulativePct":88.028,"site":"fixtureParse-11.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-11.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":13,"name":"fixtureParse1","kind":"code","self":8.272,"selfPct":0.197,"cumulativePct":88.225,"site":"fixtureParse-1.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-1.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":14,"name":"fixtureParse18","kind":"code","self":8.234,"selfPct":0.196,"cumulativePct":88.421,"site":"fixtureParse-18.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-18.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":15,"name":"fixtureParse14","kind":"code","self":8.219,"selfPct":0.196,"cumulativePct":88.616,"site":"fixtureParse-14.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-14.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":16,"name":"fixtureParse38","kind":"code","self":8.196,"selfPct":0.195,"cumulativePct":88.811,"site":"fixtureParse-38.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-38.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":17,"name":"fixtureParse15","kind":"code","self":8.186,"selfPct":0.195,"cumulativePct":89.006,"site":"fixtureParse-15.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-15.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":18,"name":"fixtureParse8","kind":"code","self":8.126,"selfPct":0.193,"cumulativePct":89.2,"site":"fixtureParse-8.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-8.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":19,"name":"fixtureParse0","kind":"code","self":8.112,"selfPct":0.193,"cumulativePct":89.393,"site":"fixtureParse-0.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-0.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":20,"name":"fixtureParse26","kind":"code","self":8.11,"selfPct":0.193,"cumulativePct":89.586,"site":"fixtureParse-26.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-26.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":21,"name":"fixtureParse27","kind":"code","self":8.099,"selfPct":0.193,"cumulativePct":89.779,"site":"fixtureParse-27.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-27.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":22,"name":"fixtureParse32","kind":"code","self":8.084,"selfPct":0.192,"cumulativePct":89.971,"site":"fixtureParse-32.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-32.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":23,"name":"fixtureParse6","kind":"code","self":8.072,"selfPct":0.192,"cumulativePct":90.163,"site":"fixtureParse-6.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-6.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":24,"name":"fixtureParse19","kind":"code","self":8.033,"selfPct":0.191,"cumulativePct":90.355,"site":"fixtureParse-19.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-19.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":25,"name":"fixtureParse23","kind":"code","self":8.014,"selfPct":0.191,"cumulativePct":90.545,"site":"fixtureParse-23.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-23.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":26,"name":"fixtureParse9","kind":"code","self":7.958,"selfPct":0.189,"cumulativePct":90.735,"site":"fixtureParse-9.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-9.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":27,"name":"fixtureParse4","kind":"code","self":7.954,"selfPct":0.189,"cumulativePct":90.924,"site":"fixtureParse-4.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-4.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":28,"name":"fixtureParse24","kind":"code","self":7.915,"selfPct":0.188,"cumulativePct":91.112,"site":"fixtureParse-24.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-24.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":29,"name":"fixtureParse30","kind":"code","self":7.88,"selfPct":0.188,"cumulativePct":91.3,"site":"fixtureParse-30.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-30.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":30,"name":"fixtureParse21","kind":"code","self":7.876,"selfPct":0.187,"cumulativePct":91.488,"site":"fixtureParse-21.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-21.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":31,"name":"fixtureParse10","kind":"code","self":7.849,"selfPct":0.187,"cumulativePct":91.674,"site":"fixtureParse-10.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-10.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":32,"name":"fixtureParse7","kind":"code","self":7.849,"selfPct":0.187,"cumulativePct":91.861,"site":"fixtureParse-7.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-7.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":33,"name":"fixtureParse3","kind":"code","self":7.846,"selfPct":0.187,"cumulativePct":92.048,"site":"fixtureParse-3.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-3.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":34,"name":"fixtureParse37","kind":"code","self":7.845,"selfPct":0.187,"cumulativePct":92.235,"site":"fixtureParse-37.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-37.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":35,"name":"fixtureParse35","kind":"code","self":7.838,"selfPct":0.187,"cumulativePct":92.421,"site":"fixtureParse-35.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-35.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":36,"name":"fixtureParse16","kind":"code","self":7.828,"selfPct":0.186,"cumulativePct":92.608,"site":"fixtureParse-16.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-16.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":37,"name":"fixtureParse12","kind":"code","self":7.825,"selfPct":0.186,"cumulativePct":92.794,"site":"fixtureParse-12.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-12.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":38,"name":"fixtureParse31","kind":"code","self":7.808,"selfPct":0.186,"cumulativePct":92.98,"site":"fixtureParse-31.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-31.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":39,"name":"fixtureParse25","kind":"code","self":7.749,"selfPct":0.184,"cumulativePct":93.164,"site":"fixtureParse-25.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-25.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":40,"name":"fixtureParse17","kind":"code","self":7.746,"selfPct":0.184,"cumulativePct":93.349,"site":"fixtureParse-17.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-17.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":41,"name":"fixtureParse5","kind":"code","self":7.717,"selfPct":0.184,"cumulativePct":93.532,"site":"fixtureParse-5.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-5.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":42,"name":"fixtureParse22","kind":"code","self":7.705,"selfPct":0.183,"cumulativePct":93.716,"site":"fixtureParse-22.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-22.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":43,"name":"fixtureParse36","kind":"code","self":7.7,"selfPct":0.183,"cumulativePct":93.899,"site":"fixtureParse-36.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-36.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":44,"name":"fixtureParse34","kind":"code","self":7.623,"selfPct":0.181,"cumulativePct":94.08,"site":"fixtureParse-34.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-34.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":45,"name":"fixtureParse33","kind":"code","self":7.595,"selfPct":0.181,"cumulativePct":94.261,"site":"fixtureParse-33.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-33.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":46,"name":"fixtureSort35","kind":"code","self":4.361,"selfPct":0.104,"cumulativePct":94.365,"site":"fixtureSort-35.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-35.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":47,"name":"fixtureSort2","kind":"code","self":4.332,"selfPct":0.103,"cumulativePct":94.468,"site":"fixtureSort-2.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-2.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":48,"name":"fixtureSort36","kind":"code","self":4.275,"selfPct":0.102,"cumulativePct":94.57,"site":"fixtureSort-36.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-36.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":49,"name":"fixtureSort9","kind":"code","self":4.26,"selfPct":0.101,"cumulativePct":94.671,"site":"fixtureSort-9.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-9.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":50,"name":"fixtureSort13","kind":"code","self":4.244,"selfPct":0.101,"cumulativePct":94.772,"site":"fixtureSort-13.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-13.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":51,"name":"fixtureSort28","kind":"code","self":4.227,"selfPct":0.101,"cumulativePct":94.873,"site":"fixtureSort-28.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-28.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":52,"name":"fixtureSort24","kind":"code","self":4.222,"selfPct":0.101,"cumulativePct":94.973,"site":"fixtureSort-24.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-24.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":53,"name":"fixtureSort20","kind":"code","self":4.202,"selfPct":0.1,"cumulativePct":95.074,"site":"fixtureSort-20.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-20.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":54,"name":"fixtureSort0","kind":"code","self":4.186,"selfPct":0.1,"cumulativePct":95.173,"site":"fixtureSort-0.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-0.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":55,"name":"fixtureSort21","kind":"code","self":4.161,"selfPct":0.099,"cumulativePct":95.272,"site":"fixtureSort-21.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-21.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":56,"name":"fixtureSort17","kind":"code","self":4.146,"selfPct":0.099,"cumulativePct":95.371,"site":"fixtureSort-17.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-17.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":57,"name":"fixtureSort8","kind":"code","self":4.144,"selfPct":0.099,"cumulativePct":95.47,"site":"fixtureSort-8.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-8.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":58,"name":"fixtureSort23","kind":"code","self":4.114,"selfPct":0.098,"cumulativePct":95.567,"site":"fixtureSort-23.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-23.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":59,"name":"fixtureSort18","kind":"code","self":4.109,"selfPct":0.098,"cumulativePct":95.665,"site":"fixtureSort-18.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-18.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":60,"name":"fixtureSort4","kind":"code","self":4.079,"selfPct":0.097,"cumulativePct":95.762,"site":"fixtureSort-4.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-4.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":61,"name":"fixtureSort11","kind":"code","self":4.076,"selfPct":0.097,"cumulativePct":95.859,"site":"fixtureSort-11.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-11.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":62,"name":"fixtureSort7","kind":"code","self":4.075,"selfPct":0.097,"cumulativePct":95.956,"site":"fixtureSort-7.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-7.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":63,"name":"fixtureSort25","kind":"code","self":4.037,"selfPct":0.096,"cumulativePct":96.053,"site":"fixtureSort-25.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-25.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":64,"name":"fixtureSort22","kind":"code","self":4.029,"selfPct":0.096,"cumulativePct":96.148,"site":"fixtureSort-22.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-22.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":65,"name":"fixtureSort26","kind":"code","self":4.003,"selfPct":0.095,"cumulativePct":96.244,"site":"fixtureSort-26.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-26.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":66,"name":"fixtureSort33","kind":"code","self":4.001,"selfPct":0.095,"cumulativePct":96.339,"site":"fixtureSort-33.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-33.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":67,"name":"fixtureSort10","kind":"code","self":3.996,"selfPct":0.095,"cumulativePct":96.434,"site":"fixtureSort-10.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-10.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":68,"name":"fixtureSort3","kind":"code","self":3.973,"selfPct":0.095,"cumulativePct":96.529,"site":"fixtureSort-3.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-3.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":69,"name":"fixtureSort32","kind":"code","self":3.97,"selfPct":0.095,"cumulativePct":96.623,"site":"fixtureSort-32.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-32.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":70,"name":"fixtureSort38","kind":"code","self":3.965,"selfPct":0.094,"cumulativePct":96.718,"site":"fixtureSort-38.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-38.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":71,"name":"fixtureSort15","kind":"code","self":3.962,"selfPct":0.094,"cumulativePct":96.812,"site":"fixtureSort-15.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-15.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":72,"name":"fixtureSort1","kind":"code","self":3.953,"selfPct":0.094,"cumulativePct":96.906,"site":"fixtureSort-1.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-1.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":73,"name":"fixtureSort5","kind":"code","self":3.947,"selfPct":0.094,"cumulativePct":97,"site":"fixtureSort-5.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-5.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":74,"name":"fixtureSort30","kind":"code","self":3.918,"selfPct":0.093,"cumulativePct":97.093,"site":"fixtureSort-30.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-30.mjs","line":11,"critical":false,"inCoverageSet":true}],"top":[{"rank":1,"name":"normalizeFixtures","kind":"code","self":1298.956,"selfPct":30.921,"cumulativePct":30.921,"site":"fixtures.mjs:118","url":"file:///C:/demo/test/helpers/fixtures.mjs","line":117,"critical":true,"inCoverageSet":true},{"rank":2,"name":"deepEqual","kind":"code","self":999.3,"selfPct":23.788,"cumulativePct":54.708,"site":"assert.mjs:64","url":"file:///C:/demo/test/helpers/assert.mjs","line":63,"critical":true,"inCoverageSet":true},{"rank":3,"name":"parseSnapshot","kind":"code","self":721.953,"selfPct":17.185,"cumulativePct":71.894,"site":"snapshot.mjs:203","url":"file:///C:/demo/test/helpers/snapshot.mjs","line":202,"critical":true,"inCoverageSet":true},{"rank":4,"name":"renderMarkup","kind":"code","self":496.711,"selfPct":11.824,"cumulativePct":83.717,"site":"markup.mjs:51","url":"file:///C:/demo/src/render/markup.mjs","line":50,"critical":true,"inCoverageSet":true},{"rank":5,"name":"(node internals)","kind":"runtime","self":122.433,"selfPct":2.914,"cumulativePct":86.632,"site":"node:internal/bootstrap/realm:424","url":"node:internal/bootstrap/realm","line":423,"critical":false,"inCoverageSet":true},{"rank":6,"name":"fixtureParse29","kind":"code","self":8.523,"selfPct":0.203,"cumulativePct":86.835,"site":"fixtureParse-29.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-29.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":7,"name":"fixtureParse2","kind":"code","self":8.411,"selfPct":0.2,"cumulativePct":87.035,"site":"fixtureParse-2.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-2.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":8,"name":"fixtureParse13","kind":"code","self":8.383,"selfPct":0.2,"cumulativePct":87.234,"site":"fixtureParse-13.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-13.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":9,"name":"fixtureParse20","kind":"code","self":8.36,"selfPct":0.199,"cumulativePct":87.433,"site":"fixtureParse-20.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-20.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":10,"name":"fixtureParse28","kind":"code","self":8.353,"selfPct":0.199,"cumulativePct":87.632,"site":"fixtureParse-28.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-28.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":11,"name":"fixtureParse39","kind":"code","self":8.339,"selfPct":0.199,"cumulativePct":87.831,"site":"fixtureParse-39.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-39.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":12,"name":"fixtureParse11","kind":"code","self":8.277,"selfPct":0.197,"cumulativePct":88.028,"site":"fixtureParse-11.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-11.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":13,"name":"fixtureParse1","kind":"code","self":8.272,"selfPct":0.197,"cumulativePct":88.225,"site":"fixtureParse-1.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-1.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":14,"name":"fixtureParse18","kind":"code","self":8.234,"selfPct":0.196,"cumulativePct":88.421,"site":"fixtureParse-18.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-18.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":15,"name":"fixtureParse14","kind":"code","self":8.219,"selfPct":0.196,"cumulativePct":88.616,"site":"fixtureParse-14.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-14.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":16,"name":"fixtureParse38","kind":"code","self":8.196,"selfPct":0.195,"cumulativePct":88.811,"site":"fixtureParse-38.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-38.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":17,"name":"fixtureParse15","kind":"code","self":8.186,"selfPct":0.195,"cumulativePct":89.006,"site":"fixtureParse-15.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-15.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":18,"name":"fixtureParse8","kind":"code","self":8.126,"selfPct":0.193,"cumulativePct":89.2,"site":"fixtureParse-8.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-8.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":19,"name":"fixtureParse0","kind":"code","self":8.112,"selfPct":0.193,"cumulativePct":89.393,"site":"fixtureParse-0.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-0.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":20,"name":"fixtureParse26","kind":"code","self":8.11,"selfPct":0.193,"cumulativePct":89.586,"site":"fixtureParse-26.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-26.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":21,"name":"fixtureParse27","kind":"code","self":8.099,"selfPct":0.193,"cumulativePct":89.779,"site":"fixtureParse-27.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-27.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":22,"name":"fixtureParse32","kind":"code","self":8.084,"selfPct":0.192,"cumulativePct":89.971,"site":"fixtureParse-32.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-32.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":23,"name":"fixtureParse6","kind":"code","self":8.072,"selfPct":0.192,"cumulativePct":90.163,"site":"fixtureParse-6.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-6.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":24,"name":"fixtureParse19","kind":"code","self":8.033,"selfPct":0.191,"cumulativePct":90.355,"site":"fixtureParse-19.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-19.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":25,"name":"fixtureParse23","kind":"code","self":8.014,"selfPct":0.191,"cumulativePct":90.545,"site":"fixtureParse-23.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-23.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":26,"name":"fixtureParse9","kind":"code","self":7.958,"selfPct":0.189,"cumulativePct":90.735,"site":"fixtureParse-9.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-9.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":27,"name":"fixtureParse4","kind":"code","self":7.954,"selfPct":0.189,"cumulativePct":90.924,"site":"fixtureParse-4.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-4.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":28,"name":"fixtureParse24","kind":"code","self":7.915,"selfPct":0.188,"cumulativePct":91.112,"site":"fixtureParse-24.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-24.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":29,"name":"fixtureParse30","kind":"code","self":7.88,"selfPct":0.188,"cumulativePct":91.3,"site":"fixtureParse-30.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-30.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":30,"name":"fixtureParse21","kind":"code","self":7.876,"selfPct":0.187,"cumulativePct":91.488,"site":"fixtureParse-21.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-21.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":31,"name":"fixtureParse10","kind":"code","self":7.849,"selfPct":0.187,"cumulativePct":91.674,"site":"fixtureParse-10.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-10.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":32,"name":"fixtureParse7","kind":"code","self":7.849,"selfPct":0.187,"cumulativePct":91.861,"site":"fixtureParse-7.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-7.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":33,"name":"fixtureParse3","kind":"code","self":7.846,"selfPct":0.187,"cumulativePct":92.048,"site":"fixtureParse-3.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-3.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":34,"name":"fixtureParse37","kind":"code","self":7.845,"selfPct":0.187,"cumulativePct":92.235,"site":"fixtureParse-37.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-37.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":35,"name":"fixtureParse35","kind":"code","self":7.838,"selfPct":0.187,"cumulativePct":92.421,"site":"fixtureParse-35.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-35.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":36,"name":"fixtureParse16","kind":"code","self":7.828,"selfPct":0.186,"cumulativePct":92.608,"site":"fixtureParse-16.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-16.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":37,"name":"fixtureParse12","kind":"code","self":7.825,"selfPct":0.186,"cumulativePct":92.794,"site":"fixtureParse-12.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-12.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":38,"name":"fixtureParse31","kind":"code","self":7.808,"selfPct":0.186,"cumulativePct":92.98,"site":"fixtureParse-31.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-31.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":39,"name":"fixtureParse25","kind":"code","self":7.749,"selfPct":0.184,"cumulativePct":93.164,"site":"fixtureParse-25.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-25.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":40,"name":"fixtureParse17","kind":"code","self":7.746,"selfPct":0.184,"cumulativePct":93.349,"site":"fixtureParse-17.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-17.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":41,"name":"fixtureParse5","kind":"code","self":7.717,"selfPct":0.184,"cumulativePct":93.532,"site":"fixtureParse-5.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-5.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":42,"name":"fixtureParse22","kind":"code","self":7.705,"selfPct":0.183,"cumulativePct":93.716,"site":"fixtureParse-22.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-22.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":43,"name":"fixtureParse36","kind":"code","self":7.7,"selfPct":0.183,"cumulativePct":93.899,"site":"fixtureParse-36.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-36.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":44,"name":"fixtureParse34","kind":"code","self":7.623,"selfPct":0.181,"cumulativePct":94.08,"site":"fixtureParse-34.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-34.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":45,"name":"fixtureParse33","kind":"code","self":7.595,"selfPct":0.181,"cumulativePct":94.261,"site":"fixtureParse-33.mjs:12","url":"file:///C:/demo/test/helpers/fixtureParse-33.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":46,"name":"fixtureSort35","kind":"code","self":4.361,"selfPct":0.104,"cumulativePct":94.365,"site":"fixtureSort-35.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-35.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":47,"name":"fixtureSort2","kind":"code","self":4.332,"selfPct":0.103,"cumulativePct":94.468,"site":"fixtureSort-2.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-2.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":48,"name":"fixtureSort36","kind":"code","self":4.275,"selfPct":0.102,"cumulativePct":94.57,"site":"fixtureSort-36.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-36.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":49,"name":"fixtureSort9","kind":"code","self":4.26,"selfPct":0.101,"cumulativePct":94.671,"site":"fixtureSort-9.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-9.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":50,"name":"fixtureSort13","kind":"code","self":4.244,"selfPct":0.101,"cumulativePct":94.772,"site":"fixtureSort-13.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-13.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":51,"name":"fixtureSort28","kind":"code","self":4.227,"selfPct":0.101,"cumulativePct":94.873,"site":"fixtureSort-28.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-28.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":52,"name":"fixtureSort24","kind":"code","self":4.222,"selfPct":0.101,"cumulativePct":94.973,"site":"fixtureSort-24.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-24.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":53,"name":"fixtureSort20","kind":"code","self":4.202,"selfPct":0.1,"cumulativePct":95.074,"site":"fixtureSort-20.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-20.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":54,"name":"fixtureSort0","kind":"code","self":4.186,"selfPct":0.1,"cumulativePct":95.173,"site":"fixtureSort-0.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-0.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":55,"name":"fixtureSort21","kind":"code","self":4.161,"selfPct":0.099,"cumulativePct":95.272,"site":"fixtureSort-21.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-21.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":56,"name":"fixtureSort17","kind":"code","self":4.146,"selfPct":0.099,"cumulativePct":95.371,"site":"fixtureSort-17.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-17.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":57,"name":"fixtureSort8","kind":"code","self":4.144,"selfPct":0.099,"cumulativePct":95.47,"site":"fixtureSort-8.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-8.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":58,"name":"fixtureSort23","kind":"code","self":4.114,"selfPct":0.098,"cumulativePct":95.567,"site":"fixtureSort-23.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-23.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":59,"name":"fixtureSort18","kind":"code","self":4.109,"selfPct":0.098,"cumulativePct":95.665,"site":"fixtureSort-18.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-18.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":60,"name":"fixtureSort4","kind":"code","self":4.079,"selfPct":0.097,"cumulativePct":95.762,"site":"fixtureSort-4.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-4.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":61,"name":"fixtureSort11","kind":"code","self":4.076,"selfPct":0.097,"cumulativePct":95.859,"site":"fixtureSort-11.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-11.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":62,"name":"fixtureSort7","kind":"code","self":4.075,"selfPct":0.097,"cumulativePct":95.956,"site":"fixtureSort-7.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-7.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":63,"name":"fixtureSort25","kind":"code","self":4.037,"selfPct":0.096,"cumulativePct":96.053,"site":"fixtureSort-25.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-25.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":64,"name":"fixtureSort22","kind":"code","self":4.029,"selfPct":0.096,"cumulativePct":96.148,"site":"fixtureSort-22.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-22.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":65,"name":"fixtureSort26","kind":"code","self":4.003,"selfPct":0.095,"cumulativePct":96.244,"site":"fixtureSort-26.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-26.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":66,"name":"fixtureSort33","kind":"code","self":4.001,"selfPct":0.095,"cumulativePct":96.339,"site":"fixtureSort-33.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-33.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":67,"name":"fixtureSort10","kind":"code","self":3.996,"selfPct":0.095,"cumulativePct":96.434,"site":"fixtureSort-10.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-10.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":68,"name":"fixtureSort3","kind":"code","self":3.973,"selfPct":0.095,"cumulativePct":96.529,"site":"fixtureSort-3.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-3.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":69,"name":"fixtureSort32","kind":"code","self":3.97,"selfPct":0.095,"cumulativePct":96.623,"site":"fixtureSort-32.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-32.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":70,"name":"fixtureSort38","kind":"code","self":3.965,"selfPct":0.094,"cumulativePct":96.718,"site":"fixtureSort-38.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-38.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":71,"name":"fixtureSort15","kind":"code","self":3.962,"selfPct":0.094,"cumulativePct":96.812,"site":"fixtureSort-15.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-15.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":72,"name":"fixtureSort1","kind":"code","self":3.953,"selfPct":0.094,"cumulativePct":96.906,"site":"fixtureSort-1.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-1.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":73,"name":"fixtureSort5","kind":"code","self":3.947,"selfPct":0.094,"cumulativePct":97,"site":"fixtureSort-5.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-5.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":74,"name":"fixtureSort30","kind":"code","self":3.918,"selfPct":0.093,"cumulativePct":97.093,"site":"fixtureSort-30.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-30.mjs","line":11,"critical":false,"inCoverageSet":true},{"rank":75,"name":"fixtureSort37","kind":"code","self":3.903,"selfPct":0.093,"cumulativePct":97.186,"site":"fixtureSort-37.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-37.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":76,"name":"fixtureSort31","kind":"code","self":3.895,"selfPct":0.093,"cumulativePct":97.279,"site":"fixtureSort-31.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-31.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":77,"name":"fixtureSort19","kind":"code","self":3.888,"selfPct":0.093,"cumulativePct":97.371,"site":"fixtureSort-19.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-19.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":78,"name":"fixtureSort12","kind":"code","self":3.856,"selfPct":0.092,"cumulativePct":97.463,"site":"fixtureSort-12.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-12.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":79,"name":"fixtureSort6","kind":"code","self":3.854,"selfPct":0.092,"cumulativePct":97.555,"site":"fixtureSort-6.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-6.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":80,"name":"fixtureSort34","kind":"code","self":3.841,"selfPct":0.091,"cumulativePct":97.646,"site":"fixtureSort-34.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-34.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":81,"name":"fixtureSort27","kind":"code","self":3.809,"selfPct":0.091,"cumulativePct":97.737,"site":"fixtureSort-27.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-27.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":82,"name":"fixtureSort29","kind":"code","self":3.802,"selfPct":0.091,"cumulativePct":97.827,"site":"fixtureSort-29.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-29.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":83,"name":"fixtureSort16","kind":"code","self":3.723,"selfPct":0.089,"cumulativePct":97.916,"site":"fixtureSort-16.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-16.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":84,"name":"fixtureSort14","kind":"code","self":3.722,"selfPct":0.089,"cumulativePct":98.005,"site":"fixtureSort-14.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-14.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":85,"name":"fixtureSort39","kind":"code","self":3.689,"selfPct":0.088,"cumulativePct":98.093,"site":"fixtureSort-39.mjs:12","url":"file:///C:/demo/test/helpers/fixtureSort-39.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":86,"name":"fixtureDiff35","kind":"code","self":2.252,"selfPct":0.054,"cumulativePct":98.146,"site":"fixtureDiff-35.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-35.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":87,"name":"fixtureDiff36","kind":"code","self":2.234,"selfPct":0.053,"cumulativePct":98.199,"site":"fixtureDiff-36.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-36.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":88,"name":"fixtureDiff12","kind":"code","self":2.205,"selfPct":0.052,"cumulativePct":98.252,"site":"fixtureDiff-12.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-12.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":89,"name":"fixtureDiff25","kind":"code","self":2.205,"selfPct":0.052,"cumulativePct":98.304,"site":"fixtureDiff-25.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-25.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":90,"name":"fixtureDiff13","kind":"code","self":2.178,"selfPct":0.052,"cumulativePct":98.356,"site":"fixtureDiff-13.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-13.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":91,"name":"fixtureDiff7","kind":"code","self":2.164,"selfPct":0.052,"cumulativePct":98.408,"site":"fixtureDiff-7.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-7.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":92,"name":"fixtureDiff28","kind":"code","self":2.157,"selfPct":0.051,"cumulativePct":98.459,"site":"fixtureDiff-28.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-28.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":93,"name":"fixtureDiff17","kind":"code","self":2.127,"selfPct":0.051,"cumulativePct":98.51,"site":"fixtureDiff-17.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-17.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":94,"name":"fixtureDiff6","kind":"code","self":2.126,"selfPct":0.051,"cumulativePct":98.56,"site":"fixtureDiff-6.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-6.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":95,"name":"fixtureDiff9","kind":"code","self":2.114,"selfPct":0.05,"cumulativePct":98.611,"site":"fixtureDiff-9.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-9.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":96,"name":"fixtureDiff18","kind":"code","self":2.104,"selfPct":0.05,"cumulativePct":98.661,"site":"fixtureDiff-18.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-18.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":97,"name":"fixtureDiff34","kind":"code","self":2.097,"selfPct":0.05,"cumulativePct":98.711,"site":"fixtureDiff-34.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-34.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":98,"name":"fixtureDiff24","kind":"code","self":2.082,"selfPct":0.05,"cumulativePct":98.76,"site":"fixtureDiff-24.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-24.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":99,"name":"fixtureDiff26","kind":"code","self":2.076,"selfPct":0.049,"cumulativePct":98.81,"site":"fixtureDiff-26.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-26.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":100,"name":"fixtureDiff37","kind":"code","self":2.064,"selfPct":0.049,"cumulativePct":98.859,"site":"fixtureDiff-37.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-37.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":101,"name":"fixtureDiff27","kind":"code","self":2.06,"selfPct":0.049,"cumulativePct":98.908,"site":"fixtureDiff-27.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-27.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":102,"name":"fixtureDiff21","kind":"code","self":2.034,"selfPct":0.048,"cumulativePct":98.956,"site":"fixtureDiff-21.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-21.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":103,"name":"fixtureDiff1","kind":"code","self":2.023,"selfPct":0.048,"cumulativePct":99.004,"site":"fixtureDiff-1.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-1.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":104,"name":"fixtureDiff38","kind":"code","self":2.021,"selfPct":0.048,"cumulativePct":99.052,"site":"fixtureDiff-38.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-38.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":105,"name":"fixtureDiff20","kind":"code","self":2.015,"selfPct":0.048,"cumulativePct":99.1,"site":"fixtureDiff-20.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-20.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":106,"name":"fixtureDiff0","kind":"code","self":2.007,"selfPct":0.048,"cumulativePct":99.148,"site":"fixtureDiff-0.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-0.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":107,"name":"fixtureDiff22","kind":"code","self":1.967,"selfPct":0.047,"cumulativePct":99.195,"site":"fixtureDiff-22.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-22.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":108,"name":"fixtureDiff19","kind":"code","self":1.961,"selfPct":0.047,"cumulativePct":99.242,"site":"fixtureDiff-19.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-19.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":109,"name":"fixtureDiff29","kind":"code","self":1.952,"selfPct":0.046,"cumulativePct":99.288,"site":"fixtureDiff-29.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-29.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":110,"name":"fixtureDiff31","kind":"code","self":1.949,"selfPct":0.046,"cumulativePct":99.334,"site":"fixtureDiff-31.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-31.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":111,"name":"fixtureDiff3","kind":"code","self":1.935,"selfPct":0.046,"cumulativePct":99.381,"site":"fixtureDiff-3.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-3.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":112,"name":"fixtureDiff23","kind":"code","self":1.92,"selfPct":0.046,"cumulativePct":99.426,"site":"fixtureDiff-23.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-23.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":113,"name":"fixtureDiff8","kind":"code","self":1.912,"selfPct":0.046,"cumulativePct":99.472,"site":"fixtureDiff-8.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-8.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":114,"name":"fixtureDiff15","kind":"code","self":1.908,"selfPct":0.045,"cumulativePct":99.517,"site":"fixtureDiff-15.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-15.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":115,"name":"fixtureDiff5","kind":"code","self":1.908,"selfPct":0.045,"cumulativePct":99.563,"site":"fixtureDiff-5.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-5.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":116,"name":"fixtureDiff14","kind":"code","self":1.905,"selfPct":0.045,"cumulativePct":99.608,"site":"fixtureDiff-14.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-14.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":117,"name":"fixtureDiff2","kind":"code","self":1.9,"selfPct":0.045,"cumulativePct":99.653,"site":"fixtureDiff-2.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-2.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":118,"name":"fixtureDiff11","kind":"code","self":1.892,"selfPct":0.045,"cumulativePct":99.698,"site":"fixtureDiff-11.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-11.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":119,"name":"fixtureDiff32","kind":"code","self":1.879,"selfPct":0.045,"cumulativePct":99.743,"site":"fixtureDiff-32.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-32.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":120,"name":"fixtureDiff30","kind":"code","self":1.874,"selfPct":0.045,"cumulativePct":99.788,"site":"fixtureDiff-30.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-30.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":121,"name":"fixtureDiff10","kind":"code","self":1.823,"selfPct":0.043,"cumulativePct":99.831,"site":"fixtureDiff-10.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-10.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":122,"name":"fixtureDiff4","kind":"code","self":1.806,"selfPct":0.043,"cumulativePct":99.874,"site":"fixtureDiff-4.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-4.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":123,"name":"fixtureDiff33","kind":"code","self":1.793,"selfPct":0.043,"cumulativePct":99.917,"site":"fixtureDiff-33.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-33.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":124,"name":"fixtureDiff16","kind":"code","self":1.761,"selfPct":0.042,"cumulativePct":99.959,"site":"fixtureDiff-16.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-16.mjs","line":11,"critical":false,"inCoverageSet":false},{"rank":125,"name":"fixtureDiff39","kind":"code","self":1.743,"selfPct":0.041,"cumulativePct":100,"site":"fixtureDiff-39.mjs:12","url":"file:///C:/demo/test/helpers/fixtureDiff-39.mjs","line":11,"critical":false,"inCoverageSet":false}],"warmStacks":[{"frames":["runTests","suite: snapshot fixtures","normalizeFixtures"],"weight":1.15,"sharePct":0.027},{"frames":["runTests","suite: snapshot diffs","deepEqual"],"weight":1.15,"sharePct":0.027},{"frames":["runTests","suite: snapshot parse","parseSnapshot"],"weight":1.15,"sharePct":0.027},{"frames":["runTests","suite: render","renderMarkup"],"weight":1.15,"sharePct":0.027},{"frames":["runTests","suite: fixtures","fixtureParse18"],"weight":1.15,"sharePct":0.027},{"frames":["runTests","suite: fixtures","fixtureParse20"],"weight":1.15,"sharePct":0.027},{"frames":["runTests","suite: diffs","fixtureDiff0"],"weight":1.15,"sharePct":0.027},{"frames":["runTests","suite: fixtures","fixtureParse1"],"weight":1.149,"sharePct":0.027},{"frames":["runTests","suite: sorting","fixtureSort2"],"weight":1.149,"sharePct":0.027},{"frames":["runTests","(node internals)"],"weight":1.149,"sharePct":0.027},{"frames":["runTests","suite: sorting","fixtureSort36"],"weight":1.148,"sharePct":0.027},{"frames":["runTests","suite: fixtures","fixtureParse2"],"weight":1.147,"sharePct":0.027},{"frames":["runTests","suite: fixtures","fixtureParse14"],"weight":1.147,"sharePct":0.027},{"frames":["runTests","suite: fixtures","fixtureParse15"],"weight":1.147,"sharePct":0.027},{"frames":["runTests","suite: sorting","fixtureSort32"],"weight":1.147,"sharePct":0.027},{"frames":["runTests","suite: fixtures","fixtureParse0"],"weight":1.146,"sharePct":0.027},{"frames":["runTests","suite: sorting","fixtureSort35"],"weight":1.146,"sharePct":0.027},{"frames":["runTests","suite: fixtures","fixtureParse28"],"weight":1.145,"sharePct":0.027},{"frames":["runTests","suite: fixtures","fixtureParse29"],"weight":1.144,"sharePct":0.027},{"frames":["runTests","suite: fixtures","fixtureParse17"],"weight":1.143,"sharePct":0.027},{"frames":["runTests","suite: fixtures","fixtureParse4"],"weight":1.142,"sharePct":0.027},{"frames":["runTests","suite: fixtures","fixtureParse21"],"weight":1.142,"sharePct":0.027},{"frames":["runTests","suite: fixtures","fixtureParse38"],"weight":1.142,"sharePct":0.027},{"frames":["runTests","suite: sorting","fixtureSort28"],"weight":1.142,"sharePct":0.027},{"frames":["runTests","suite: diffs","fixtureDiff12"],"weight":1.142,"sharePct":0.027}],"insights":{"counts":{"files":125,"directories":3,"sites":125,"unknownFiles":0,"unknownSelf":0},"quality":{"score":100,"grade":"excellent","metadataPct":100,"codePct":97.086,"runtimePct":2.914,"unknownPct":0,"samplingIntervalMs":1,"samplingHz":1000,"notes":[{"level":"info","text":"25 idle samples (24.3 ms) were excluded; shares describe active code."}]},"wallMs":4225.276,"timeline":{"bucketMs":88.027,"durationMs":4225.276,"hot":{"startPct":4.167,"endPct":14.583,"sharePct":10.496},"partial":false,"buckets":[{"index":0,"startMs":0,"weight":63.865,"sharePct":1.52},{"index":1,"startMs":88.027,"weight":88.014,"sharePct":2.095},{"index":2,"startMs":176.053,"weight":88.19,"sharePct":2.099},{"index":3,"startMs":264.08,"weight":88.421,"sharePct":2.105},{"index":4,"startMs":352.106,"weight":87.592,"sharePct":2.085},{"index":5,"startMs":440.133,"weight":87.796,"sharePct":2.09},{"index":6,"startMs":528.16,"weight":88.953,"sharePct":2.117},{"index":7,"startMs":616.186,"weight":87.891,"sharePct":2.092},{"index":8,"startMs":704.213,"weight":87.304,"sharePct":2.078},{"index":9,"startMs":792.239,"weight":88.516,"sharePct":2.107},{"index":10,"startMs":880.266,"weight":87.447,"sharePct":2.082},{"index":11,"startMs":968.292,"weight":88.665,"sharePct":2.111},{"index":12,"startMs":1056.319,"weight":87.519,"sharePct":2.083},{"index":13,"startMs":1144.346,"weight":88.712,"sharePct":2.112},{"index":14,"startMs":1232.372,"weight":87.927,"sharePct":2.093},{"index":15,"startMs":1320.399,"weight":87.918,"sharePct":2.093},{"index":16,"startMs":1408.425,"weight":88.037,"sharePct":2.096},{"index":17,"startMs":1496.452,"weight":87.745,"sharePct":2.089},{"index":18,"startMs":1584.479,"weight":88.321,"sharePct":2.102},{"index":19,"startMs":1672.505,"weight":87.391,"sharePct":2.08},{"index":20,"startMs":1760.532,"weight":88.682,"sharePct":2.111},{"index":21,"startMs":1848.558,"weight":88.199,"sharePct":2.1},{"index":22,"startMs":1936.585,"weight":87.583,"sharePct":2.085},{"index":23,"startMs":2024.611,"weight":88.378,"sharePct":2.104},{"index":24,"startMs":2112.638,"weight":87.884,"sharePct":2.092},{"index":25,"startMs":2200.665,"weight":87.496,"sharePct":2.083},{"index":26,"startMs":2288.691,"weight":88.211,"sharePct":2.1},{"index":27,"startMs":2376.718,"weight":88.246,"sharePct":2.101},{"index":28,"startMs":2464.744,"weight":87.748,"sharePct":2.089},{"index":29,"startMs":2552.771,"weight":88.432,"sharePct":2.105},{"index":30,"startMs":2640.797,"weight":88.039,"sharePct":2.096},{"index":31,"startMs":2728.824,"weight":87.659,"sharePct":2.087},{"index":32,"startMs":2816.851,"weight":87.996,"sharePct":2.095},{"index":33,"startMs":2904.877,"weight":87.887,"sharePct":2.092},{"index":34,"startMs":2992.904,"weight":88.083,"sharePct":2.097},{"index":35,"startMs":3080.93,"weight":87.979,"sharePct":2.094},{"index":36,"startMs":3168.957,"weight":88.322,"sharePct":2.102},{"index":37,"startMs":3256.984,"weight":88.204,"sharePct":2.1},{"index":38,"startMs":3345.01,"weight":87.671,"sharePct":2.087},{"index":39,"startMs":3433.037,"weight":88.359,"sharePct":2.103},{"index":40,"startMs":3521.063,"weight":87.849,"sharePct":2.091},{"index":41,"startMs":3609.09,"weight":88.496,"sharePct":2.107},{"index":42,"startMs":3697.117,"weight":87.996,"sharePct":2.095},{"index":43,"startMs":3785.143,"weight":87.216,"sharePct":2.076},{"index":44,"startMs":3873.17,"weight":88.797,"sharePct":2.114},{"index":45,"startMs":3961.196,"weight":87.646,"sharePct":2.086},{"index":46,"startMs":4049.223,"weight":87.809,"sharePct":2.09},{"index":47,"startMs":4137.249,"weight":87.853,"sharePct":2.091}]},"files":[{"path":"file:///C:/demo/test/helpers/fixtures.mjs","label":"helpers/fixtures.mjs","self":1298.956,"sharePct":30.921,"frames":1,"criticalFrames":1},{"path":"file:///C:/demo/test/helpers/assert.mjs","label":"helpers/assert.mjs","self":999.3,"sharePct":23.788,"frames":1,"criticalFrames":1},{"path":"file:///C:/demo/test/helpers/snapshot.mjs","label":"helpers/snapshot.mjs","self":721.953,"sharePct":17.185,"frames":1,"criticalFrames":1},{"path":"file:///C:/demo/src/render/markup.mjs","label":"render/markup.mjs","self":496.711,"sharePct":11.824,"frames":1,"criticalFrames":1},{"path":"node:internal/bootstrap/realm","label":"node:internal/bootstrap/realm","self":122.433,"sharePct":2.914,"frames":1,"criticalFrames":0},{"path":"file:///C:/demo/test/helpers/fixtureParse-29.mjs","label":"helpers/fixtureParse-29.mjs","self":8.523,"sharePct":0.203,"frames":1,"criticalFrames":0},{"path":"file:///C:/demo/test/helpers/fixtureParse-2.mjs","label":"helpers/fixtureParse-2.mjs","self":8.411,"sharePct":0.2,"frames":1,"criticalFrames":0},{"path":"file:///C:/demo/test/helpers/fixtureParse-13.mjs","label":"helpers/fixtureParse-13.mjs","self":8.383,"sharePct":0.2,"frames":1,"criticalFrames":0},{"path":"file:///C:/demo/test/helpers/fixtureParse-20.mjs","label":"helpers/fixtureParse-20.mjs","self":8.36,"sharePct":0.199,"frames":1,"criticalFrames":0},{"path":"file:///C:/demo/test/helpers/fixtureParse-28.mjs","label":"helpers/fixtureParse-28.mjs","self":8.353,"sharePct":0.199,"frames":1,"criticalFrames":0},{"path":"file:///C:/demo/test/helpers/fixtureParse-39.mjs","label":"helpers/fixtureParse-39.mjs","self":8.339,"sharePct":0.199,"frames":1,"criticalFrames":0},{"path":"file:///C:/demo/test/helpers/fixtureParse-11.mjs","label":"helpers/fixtureParse-11.mjs","self":8.277,"sharePct":0.197,"frames":1,"criticalFrames":0}],"directories":[{"name":"test/helpers","kind":"project","self":3581.8,"sharePct":85.262,"frames":123},{"name":"src/render","kind":"project","self":496.711,"sharePct":11.824,"frames":1},{"name":"node:internal/bootstrap","kind":"runtime","self":122.433,"sharePct":2.914,"frames":1}],"hotSites":[{"frame":"normalizeFixtures","site":"fixtures.mjs:118","path":"file:///C:/demo/test/helpers/fixtures.mjs","line":117,"self":1298.956,"sharePct":30.921,"critical":true},{"frame":"deepEqual","site":"assert.mjs:64","path":"file:///C:/demo/test/helpers/assert.mjs","line":63,"self":999.3,"sharePct":23.788,"critical":true},{"frame":"parseSnapshot","site":"snapshot.mjs:203","path":"file:///C:/demo/test/helpers/snapshot.mjs","line":202,"self":721.953,"sharePct":17.185,"critical":true},{"frame":"renderMarkup","site":"markup.mjs:51","path":"file:///C:/demo/src/render/markup.mjs","line":50,"self":496.711,"sharePct":11.824,"critical":true},{"frame":"(node internals)","site":"node:internal/bootstrap/realm:424","path":"node:internal/bootstrap/realm","line":423,"self":122.433,"sharePct":2.914,"critical":false},{"frame":"fixtureParse29","site":"fixtureParse-29.mjs:12","path":"file:///C:/demo/test/helpers/fixtureParse-29.mjs","line":11,"self":8.523,"sharePct":0.203,"critical":false},{"frame":"fixtureParse2","site":"fixtureParse-2.mjs:12","path":"file:///C:/demo/test/helpers/fixtureParse-2.mjs","line":11,"self":8.411,"sharePct":0.2,"critical":false},{"frame":"fixtureParse13","site":"fixtureParse-13.mjs:12","path":"file:///C:/demo/test/helpers/fixtureParse-13.mjs","line":11,"self":8.383,"sharePct":0.2,"critical":false},{"frame":"fixtureParse20","site":"fixtureParse-20.mjs:12","path":"file:///C:/demo/test/helpers/fixtureParse-20.mjs","line":11,"self":8.36,"sharePct":0.199,"critical":false},{"frame":"fixtureParse28","site":"fixtureParse-28.mjs:12","path":"file:///C:/demo/test/helpers/fixtureParse-28.mjs","line":11,"self":8.353,"sharePct":0.199,"critical":false},{"frame":"fixtureParse39","site":"fixtureParse-39.mjs:12","path":"file:///C:/demo/test/helpers/fixtureParse-39.mjs","line":11,"self":8.339,"sharePct":0.199,"critical":false},{"frame":"fixtureParse11","site":"fixtureParse-11.mjs:12","path":"file:///C:/demo/test/helpers/fixtureParse-11.mjs","line":11,"self":8.277,"sharePct":0.197,"critical":false},{"frame":"fixtureParse1","site":"fixtureParse-1.mjs:12","path":"file:///C:/demo/test/helpers/fixtureParse-1.mjs","line":11,"self":8.272,"sharePct":0.197,"critical":false},{"frame":"fixtureParse18","site":"fixtureParse-18.mjs:12","path":"file:///C:/demo/test/helpers/fixtureParse-18.mjs","line":11,"self":8.234,"sharePct":0.196,"critical":false},{"frame":"fixtureParse14","site":"fixtureParse-14.mjs:12","path":"file:///C:/demo/test/helpers/fixtureParse-14.mjs","line":11,"self":8.219,"sharePct":0.196,"critical":false},{"frame":"fixtureParse38","site":"fixtureParse-38.mjs:12","path":"file:///C:/demo/test/helpers/fixtureParse-38.mjs","line":11,"self":8.196,"sharePct":0.195,"critical":false},{"frame":"fixtureParse15","site":"fixtureParse-15.mjs:12","path":"file:///C:/demo/test/helpers/fixtureParse-15.mjs","line":11,"self":8.186,"sharePct":0.195,"critical":false},{"frame":"fixtureParse8","site":"fixtureParse-8.mjs:12","path":"file:///C:/demo/test/helpers/fixtureParse-8.mjs","line":11,"self":8.126,"sharePct":0.193,"critical":false},{"frame":"fixtureParse0","site":"fixtureParse-0.mjs:12","path":"file:///C:/demo/test/helpers/fixtureParse-0.mjs","line":11,"self":8.112,"sharePct":0.193,"critical":false},{"frame":"fixtureParse26","site":"fixtureParse-26.mjs:12","path":"file:///C:/demo/test/helpers/fixtureParse-26.mjs","line":11,"self":8.11,"sharePct":0.193,"critical":false}],"inclusive":[{"name":"runTests","total":4200.944,"sharePct":100,"self":0,"occurrences":1},{"name":"normalizeFixtures","total":1298.956,"sharePct":30.921,"self":1298.956,"occurrences":1},{"name":"suite: snapshot fixtures","total":1298.956,"sharePct":30.921,"self":0,"occurrences":1},{"name":"deepEqual","total":999.3,"sharePct":23.788,"self":999.3,"occurrences":1},{"name":"suite: snapshot diffs","total":999.3,"sharePct":23.788,"self":0,"occurrences":1},{"name":"parseSnapshot","total":721.953,"sharePct":17.185,"self":721.953,"occurrences":1},{"name":"suite: snapshot parse","total":721.953,"sharePct":17.185,"self":0,"occurrences":1},{"name":"renderMarkup","total":496.711,"sharePct":11.824,"self":496.711,"occurrences":1},{"name":"suite: render","total":496.711,"sharePct":11.824,"self":0,"occurrences":1},{"name":"suite: fixtures","total":320.509,"sharePct":7.629,"self":0,"occurrences":1},{"name":"suite: sorting","total":160.949,"sharePct":3.831,"self":0,"occurrences":1},{"name":"(node internals)","total":122.433,"sharePct":2.914,"self":122.433,"occurrences":1},{"name":"suite: diffs","total":80.133,"sharePct":1.907,"self":0,"occurrences":1},{"name":"fixtureParse29","total":8.523,"sharePct":0.203,"self":8.523,"occurrences":1},{"name":"fixtureParse2","total":8.411,"sharePct":0.2,"self":8.411,"occurrences":1},{"name":"fixtureParse13","total":8.383,"sharePct":0.2,"self":8.383,"occurrences":1},{"name":"fixtureParse20","total":8.36,"sharePct":0.199,"self":8.36,"occurrences":1},{"name":"fixtureParse28","total":8.353,"sharePct":0.199,"self":8.353,"occurrences":1},{"name":"fixtureParse39","total":8.339,"sharePct":0.199,"self":8.339,"occurrences":1},{"name":"fixtureParse11","total":8.277,"sharePct":0.197,"self":8.277,"occurrences":1}],"depth":{"mean":2.971,"median":3,"p90":3,"max":3,"histogram":[{"depth":1,"capped":false,"stacks":0,"weight":0,"sharePct":0},{"depth":2,"capped":false,"stacks":120,"weight":122.433,"sharePct":2.914},{"depth":3,"capped":false,"stacks":4080,"weight":4078.511,"sharePct":97.086}]},"tree":{"nodes":133,"leaves":125,"branches":8,"maxChildren":40,"meanChildren":16.5,"widest":{"name":"suite: diffs","children":40,"total":80.133}},"recursion":{"stacks":0,"repeatedFrames":0,"maxRepeat":0}},"artifacts":{"directory":".","svg":"flamegraph.svg","html":"report.html","markdown":"report.md","json":"report.json","folded":"flamegraph.folded","speedscope":"speedscope.json","bundle":"knuth-eye-profile.zip"}}</script>
+<script>
+(function () {
+  'use strict';
+  var payload = JSON.parse(document.getElementById('knuth-data').textContent);
+  var names = payload.tree.names;
+  var root = payload.tree.root;
+  var meta = payload.meta || {};
+  var critical = Object.create(null);
+  (payload.critical || []).forEach(function (name) { critical[name] = true; });
+  var graph = document.getElementById('graph');
+  var svg = document.getElementById('fg');
+  var tip = document.getElementById('tip');
+  var crumb = document.getElementById('crumb');
+  var hits = document.getElementById('hits');
+  var input = document.getElementById('q');
+  var reset = document.getElementById('reset');
+  var focus = root;
+  var path = [root];
+  var rows = [];
+  var query = '';
+  var ROW = 22;
+
+  function nameOf(node) { return names[node[0]] || '(anonymous)'; }
+  function esc(value) {
+    return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function pct(value) {
+    if (!isFinite(value)) return 'n/a';
+    if (value === 0) return '0%';
+    if (value < 0.01) return '<0.01%';
+    return (value >= 10 ? value.toFixed(1) : value.toFixed(2)) + '%';
+  }
+  function ms(value) {
+    if (payload.unit !== 'ms') return Math.round(value).toLocaleString('en-US') + ' samples';
+    if (value >= 1000) return (value / 1000).toFixed(value >= 10000 ? 1 : 2) + ' s';
+    if (value >= 100) return Math.round(value) + ' ms';
+    return value.toFixed(value >= 10 ? 1 : 2) + ' ms';
+  }
+  function hue(name) {
+    var kind = meta[name] ? meta[name][0] : 'unknown';
+    if (kind === 'runtime') return 205;
+    if (kind === 'unknown') return 40;
+    var hash = 0;
+    for (var i = 0; i < name.length; i += 1) hash = (Math.imul(hash, 31) + name.charCodeAt(i)) >>> 0;
+    return 14 + (hash % 34);
+  }
+  function glyphWidth(code) {
+    return ((code >= 0x1100 && code <= 0x115f) || (code >= 0x2e80 && code <= 0xa4cf) ||
+      (code >= 0xac00 && code <= 0xd7a3) || (code >= 0xf900 && code <= 0xfaff) ||
+      (code >= 0xfe10 && code <= 0xfe19) || (code >= 0xfe30 && code <= 0xfe6f) ||
+      (code >= 0xff00 && code <= 0xff60) || (code >= 0xffe0 && code <= 0xffe6) ||
+      (code >= 0x1f300 && code <= 0x1f64f) || (code >= 0x1f900 && code <= 0x1f9ff) ||
+      (code >= 0x20000 && code <= 0x3fffd)) ? 2 : 1;
+  }
+  function clip(text, width) {
+    var columns = Math.floor((width - 8) / 6.6);
+    if (columns < 3) return '';
+    var used = 0;
+    for (var index = 0; index < text.length; index += 1) {
+      var code = text.codePointAt(index);
+      used += glyphWidth(code);
+      if (code > 0xffff) index += 1;
+    }
+    if (used <= columns) return text;
+    var budget = columns - 1;
+    var output = '';
+    used = 0;
+    for (var position = 0; position < text.length; position += 1) {
+      var point = text.codePointAt(position);
+      var size = glyphWidth(point);
+      if (used + size > budget) break;
+      output += String.fromCodePoint(point);
+      used += size;
+      if (point > 0xffff) position += 1;
+    }
+    return output ? output + '…' : '';
+  }
+  function visibleWidth() { return Math.max(graph.clientWidth - 2, 320); }
+
+  function render() {
+    var width = visibleWidth();
+    var scale = width / (focus[2] || 1);
+    rows = [];
+    var maxDepth = 0;
+    function walk(node, x, depth, trail) {
+      var w = node[2] * scale;
+      if (w < 0.6) return;
+      if (depth > maxDepth) maxDepth = depth;
+      rows.push({ n: node, x: x, w: w, depth: depth, trail: trail });
+      var cursor = x;
+      var kids = node[3];
+      for (var i = 0; i < kids.length; i += 1) {
+        var cw = kids[i][2] * scale;
+        if (kids[i][2] > 0 && cw >= 0.6) walk(kids[i], cursor, depth + 1, trail.concat([kids[i]]));
+        cursor += cw;
+      }
+    }
+    walk(focus, 0, 0, path);
+    var height = (maxDepth + 1) * ROW + 2;
+    svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+    svg.setAttribute('width', width);
+    svg.setAttribute('height', height);
+    var markup = [];
+    for (var index = 0; index < rows.length; index += 1) {
+      var row = rows[index];
+      var name = nameOf(row.n);
+      var isCrit = !!critical[name];
+      var y = row.depth * ROW + 1;
+      var label = clip(name, row.w);
+      markup.push(
+        '<g class="cell' + (isCrit ? ' crit' : '') + '" data-i="' + index + '" style="--h:' + hue(name) + '">' +
+          '<rect x="' + row.x.toFixed(2) + '" y="' + y + '" width="' + Math.max(0, row.w - 1).toFixed(2) + '" height="' + (ROW - 3) + '" rx="2"><title>' + esc(name) + '</title></rect>' +
+          (label ? '<text x="' + (row.x + 4).toFixed(2) + '" y="' + (y + 13) + '">' + esc(label) + '</text>' : '') +
+        '</g>',
+      );
+    }
+    svg.innerHTML = markup.join('');
+    applySearch();
+    drawCrumb();
+  }
+
+  function applySearch() {
+    var needle = query.trim().toLowerCase();
+    var cells = svg.querySelectorAll('.cell');
+    var count = 0;
+    for (var i = 0; i < cells.length; i += 1) {
+      var match = !needle || nameOf(rows[i].n).toLowerCase().indexOf(needle) !== -1;
+      cells[i].classList.toggle('hit', !!needle && match);
+      cells[i].classList.toggle('dim', !!needle && !match);
+      if (match) count += 1;
+    }
+    hits.textContent = needle ? count + ' of ' + rows.length + ' match' : rows.length + ' in view';
+  }
+
+  function drawCrumb() {
+    crumb.innerHTML = '';
+    path.forEach(function (node, index) {
+      if (index > 0) {
+        var separator = document.createElement('span');
+        separator.className = 'sep';
+        separator.textContent = '/';
+        crumb.appendChild(separator);
+      }
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = index === 0 ? 'all' : nameOf(node);
+      if (index === path.length - 1) button.className = 'current';
+      button.addEventListener('click', function () {
+        focus = node;
+        path = path.slice(0, index + 1);
+        render();
+      });
+      crumb.appendChild(button);
+    });
+    var total = document.createElement('span');
+    total.className = 'hint';
+    total.textContent = pct((focus[2] / (payload.total || 1)) * 100) + ' of profile';
+    crumb.appendChild(total);
+  }
+
+  function hideTip() { tip.classList.remove('on'); }
+
+  function showTip(row, event) {
+    var name = nameOf(row.n);
+    var info = meta[name] || (name.indexOf('smaller frames)') !== -1 ? ['grouped', '', 0] : ['unknown', '', 0]);
+    var selfShare = payload.total > 0 ? (row.n[1] / payload.total) * 100 : 0;
+    var totalShare = focus[2] > 0 ? (row.n[2] / focus[2]) * 100 : 0;
+    tip.innerHTML = '<b>' + esc(name) + '</b>' +
+      '<span>self <strong>' + ms(row.n[1]) + '</strong> · ' + pct(selfShare) + ' of profile</span>' +
+      '<span>total <strong>' + ms(row.n[2]) + '</strong> · ' + pct(totalShare) + ' of this view</span>' +
+      '<span class="muted">' + esc(info[0]) + (info[1] ? ' · ' + esc(info[1]) : '') + '</span>' +
+      (critical[name] ? '<span class="crit">critical frame</span>' : '');
+    tip.classList.add('on');
+    var box = tip.getBoundingClientRect();
+    var left = event.clientX + 16;
+    var top = event.clientY + 16;
+    if (left + box.width > window.innerWidth - 12) left = event.clientX - box.width - 16;
+    if (top + box.height > window.innerHeight - 12) top = event.clientY - box.height - 12;
+    tip.style.left = Math.max(8, left) + 'px';
+    tip.style.top = Math.max(8, top) + 'px';
+  }
+
+  function zoomTo(node, trail) {
+    if (!node || node === focus) return;
+    focus = node;
+    path = trail;
+    hideTip();
+    render();
+  }
+
+  svg.addEventListener('mousemove', function (event) {
+    var cell = event.target.closest ? event.target.closest('.cell') : null;
+    if (!cell) { hideTip(); return; }
+    var row = rows[Number(cell.getAttribute('data-i'))];
+    if (row) showTip(row, event);
+  });
+  svg.addEventListener('mouseleave', hideTip);
+  svg.addEventListener('click', function (event) {
+    var cell = event.target.closest ? event.target.closest('.cell') : null;
+    if (!cell) return;
+    var row = rows[Number(cell.getAttribute('data-i'))];
+    if (!row || row.n === focus || !row.n[3].length) return;
+    zoomTo(row.n, row.trail);
+  });
+
+  input.addEventListener('input', function () {
+    query = input.value;
+    applySearch();
+  });
+  input.addEventListener('keydown', function (event) {
+    if (event.key !== 'Enter') return;
+    var needle = query.trim().toLowerCase();
+    if (!needle) return;
+    for (var i = 0; i < rows.length; i += 1) {
+      if (nameOf(rows[i].n).toLowerCase().indexOf(needle) === -1) continue;
+      var row = rows[i];
+      if (row.n[3].length) zoomTo(row.n, row.trail);
+      break;
+    }
+  });
+  reset.addEventListener('click', function () {
+    if (focus === root) return;
+    focus = root;
+    path = [root];
+    render();
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && focus !== root) {
+      focus = root;
+      path = [root];
+      render();
+    }
+    if (event.key === '/' && document.activeElement !== input) {
+      event.preventDefault();
+      input.focus();
+    }
+  });
+  var resizeTimer = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(render, 120);
+  });
+
+  var download = document.getElementById('download-json');
+  if (download) {
+    download.addEventListener('click', function () {
+      var blob = new Blob([document.getElementById('report-data').textContent], { type: 'application/json' });
+      var link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'report.json';
+      link.click();
+      setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
+    });
+  }
+
+  var copy = document.getElementById('copy-summary');
+  if (copy) {
+    copy.addEventListener('click', function () {
+      var lines = ['# knuth-eye report', '', '**' + payload.headline + '**', '', '| self | share | frame | site |', '| ---: | ---: | --- | --- |'];
+      payload.summaryRows.forEach(function (row) {
+        lines.push('| ' + row[0] + ' | ' + row[1] + ' | ' + row[2] + ' | ' + row[3] + ' |');
+      });
+      lines.push('', payload.model + '.');
+      var text = lines.join('\n');
+      function done() {
+        var old = copy.textContent;
+        copy.textContent = 'Copied';
+        setTimeout(function () { copy.textContent = old; }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () {});
+      } else {
+        var area = document.createElement('textarea');
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand('copy'); done(); } catch (error) { /* clipboard is best effort */ }
+        area.remove();
+      }
+    });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

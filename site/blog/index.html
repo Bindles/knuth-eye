@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your flamegraph shows where. knuth-eye shows what to change.</title>
+<meta name="description" content="The launch note for knuth-eye 0.2.0: how to turn a CPU profile into a judgment about what to optimize, what the demo really says, and the limits worth knowing.">
+<meta name="author" content="Bindlez">
+<meta name="theme-color" content="#f4f1e9">
+<link rel="canonical" href="https://knuth-eye-x8hmgc.freebuff.site/blog/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%2314212a'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23f4f1e9' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%238fd0ad'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="knuth-eye">
+<meta property="og:title" content="Your flamegraph shows where. knuth-eye shows what to change.">
+<meta property="og:description" content="The launch note for knuth-eye 0.2.0: the critical set, the coverage set, the verdict, and the honest limits of function-level profiling.">
+<meta property="og:url" content="https://knuth-eye-x8hmgc.freebuff.site/blog/">
+<meta property="og:image" content="https://knuth-eye-x8hmgc.freebuff.site/assets/atlas.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="676">
+<meta property="og:image:alt" content="The knuth-eye profile atlas with a verdict and a zoomable flamegraph.">
+<meta property="article:published_time" content="2026-12-11T00:00:00Z">
+<meta property="article:author" content="Bindlez">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Your flamegraph shows where. knuth-eye shows what to change.">
+<meta name="twitter:description" content="How to turn a CPU profile into a judgment about what to optimize — and when not to trust the numbers.">
+<meta name="twitter:image" content="https://knuth-eye-x8hmgc.freebuff.site/assets/atlas.png">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Your flamegraph shows where. knuth-eye shows what to change.",
+  "description": "The launch note for knuth-eye 0.2.0: how to turn a CPU profile into a judgment about what to optimize, what the demo really says, and the limits worth knowing.",
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "author": {
+    "@type": "Person",
+    "name": "Bindlez",
+    "url": "https://github.com/bindlez"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Bindlez",
+    "url": "https://github.com/bindlez"
+  },
+  "mainEntityOfPage": "https://knuth-eye-x8hmgc.freebuff.site/blog/",
+  "image": "https://knuth-eye-x8hmgc.freebuff.site/assets/atlas.png",
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "knuth-eye",
+    "softwareVersion": "0.2.0"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#article">Skip to the article</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="knuth-eye home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      knuth-eye <small>v0.2.0</small>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../#why">Why</a>
+      <a href="../#atlas">The atlas</a>
+      <a href="../#report">The report</a>
+      <a href="../#install">Install</a>
+      <a href="./" aria-current="page">Launch note</a>
+      <a class="header-cta" href="../demo/">Open the demo <span>→</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="article">
+  <article>
+    <header class="wrap article-head">
+      <p class="kicker">Launch note · 11 December 2026 · 6 min read</p>
+      <h1>Your flamegraph shows where the time went. It does not show what to change.</h1>
+      <p class="article-deck">A profile is not a decision. knuth-eye 0.2.0 turns the same samples into a critical set, a coverage set and a verdict — then gives you an atlas to check the evidence.</p>
+      <p class="article-meta"><strong>Bindlez</strong><span class="sep">/</span><span>knuth-eye 0.2.0</span><span class="sep">/</span><span>Node, Bun, speedscope, folded</span></p>
+    </header>
+
+    <div class="wrap">
+      <figure class="prose" style="max-width:900px;margin-top:0;margin-bottom:0;padding-bottom:0">
+        <img src="../assets/atlas.png" width="1280" height="676" alt="The knuth-eye report: a verdict, a critical-frames table and an interactive flamegraph.">
+        <figcaption>The demo atlas. One offline HTML file, with the graph, timeline, rollups and the full profile in the same page.</figcaption>
+      </figure>
+    </div>
+
+    <div class="wrap prose">
+      <p class="lede">A flamegraph is a beautiful answer to <em>where did the time go?</em> It is a poor answer to <em>what should I optimize?</em> The gap between those two questions is the reason this tool exists.</p>
+
+      <h2>The picture is not the decision</h2>
+      <p>Every bar in a flamegraph is inclusive time: all the samples that passed through that frame. That is the right unit for a call path. It is the wrong unit for choosing work. A wide frame may be wide because one child is hot, or because a thousand tiny leaves are spread under it. Hovering every box is not a method.</p>
+      <p>The optimizable part is <strong>self time</strong>: the samples that landed in the frame itself. In a real profile, the frames with the most self time are a small set scattered across a canvas of hundreds. The eye sees width. The optimizer needs a ranking.</p>
+
+      <blockquote>
+        <p>“We should forget about small efficiencies, say about 97% of the time: premature optimization is the root of all evil. Yet we should not pass up our opportunities in that critical 3%.”</p>
+        <cite>Donald E. Knuth · Structured Programming with go to Statements · 1974</cite>
+      </blockquote>
+
+      <h2>Knuth's claim is a hypothesis</h2>
+      <p>The 97/3 rule is usually repeated as advice. It is more useful as a test. On <em>your</em> profile, does the critical 3% of code frames actually carry 97% of the time? If it does, you have a hot core. If it does not, you have a fat tail, a sampling problem, or time that is not in your code at all.</p>
+      <p>knuth-eye computes three numbers before it gives advice:</p>
+      <ol>
+        <li><strong>The critical set.</strong> The slowest <code>ceil(critical% × code frames)</code> frames by self time. At the default 3%, a 125-frame profile gets four frames. The count scales with the program, not the clock.</li>
+        <li><strong>The coverage set.</strong> Walk the ranking by self time until it reaches 97% of measured time. The number of frames it takes is the real, function-level answer to Knuth's prediction.</li>
+        <li><strong>The verdict.</strong> <code>confirmed</code> when the critical set reaches the coverage target, <code>mostly</code> at 80% or more, <code>split</code> at 55%, and <code>diffuse</code> below that. Every label is derived from the same analysis object, so the console, Markdown, HTML and JSON cannot drift.</li>
+      </ol>
+
+      <h2>What the demo actually says</h2>
+      <p>The demo is a deterministic synthetic test suite: 4,200 samples, 4.2 seconds of code time, 125 code frames. Four critical frames carry 83.7% of the time. That is a real hot core. But covering 97% takes 74 frames — 59.2% of the code. The verdict is <code>mostly</code>, not <code>confirmed</code>.</p>
+      <p>That is the honest result at function granularity. Knuth's 3% was about statements. A function-level profile will always need more frames. The point is not to make the number pretty. The point is to show where the claim holds and where it does not, then point at the four rows worth changing first.</p>
+
+      <div class="callout">
+        <b>Read the caveat, not just the verdict</b>
+        Under ten code frames, the critical 3% is one frame. The report marks the verdict as indicative instead of pretending the sample is a measurement. Folded profiles have no source sites, so attribution stays <code>unknown</code> — never silently “100% your code”.
+      </div>
+
+      <h2>What 0.2.0 adds</h2>
+      <p>The first release stopped at the verdict. The new release adds the evidence layer and a report built to be read, not just rendered.</p>
+      <ul>
+        <li><strong>An interactive atlas.</strong> Click a frame to zoom into its subtree. The breadcrumb keeps the path, <kbd>Esc</kbd> resets, <kbd>/</kbd> searches, and hover gives this node's self time, inclusive time, kind and hottest site. Search dims non-matches but keeps the call-tree context visible.</li>
+        <li><strong>A run timeline.</strong> Forty-eight buckets over the sampled span, with the busiest 10% highlighted. It answers <em>when</em>, and it is omitted rather than faked when the format has no timestamps.</li>
+        <li><strong>File, directory and hot-line rollups.</strong> The same self time grouped three ways. The exact <code>file:line</code> table is usually the fastest path from a percentage to a change.</li>
+        <li><strong>The whole shape.</strong> Inclusive time per frame, stack-depth mean/median/p90, a depth histogram, call-tree size, recursion and a data-quality grade with reasons — few samples, coarse intervals, missing sites, runtime overhead or a diffuse profile.</li>
+        <li><strong>A reproducible evidence pack.</strong> <code>--bundle</code> writes a deterministic zip of all seven artifacts plus a manifest with byte counts and SHA-256 for each file. The HTML already embeds its own JSON and can download it.</li>
+      </ul>
+
+      <h2>Why the atlas is one file</h2>
+      <p>A report you have to host is a report you will lose. The HTML is self-contained: inline CSS, inline data, inline script, no fonts to fetch, no analytics, no network at any point. It opens from a folder, an email attachment or a CI artifact. Dark mode follows the OS; print styles drop the controls.</p>
+      <p>Huge profiles are handled honestly. The graph groups call-tree subtrees below 0.005% into labelled <code>(N smaller frames)</code> bars, and never folds a critical path. The ranked tables, percentages and insights still describe the whole profile. A 60,000-stack stress profile writes a 581 KB page instead of a 9 MB one.</p>
+
+      <h2>The limits worth knowing</h2>
+      <ul>
+        <li><strong>Function-level, not statement-level.</strong> That is why the coverage set sits next to Knuth's prediction instead of pretending they are the same measurement.</li>
+        <li><strong>Sampling is statistical.</strong> Default intervals are 1 ms; short runs are coarse. <code>--repeat</code> and <code>--interval-us</code> help.</li>
+        <li><strong>Folded input has no sites or wall time.</strong> The timeline is omitted; the totals are counts; attribution is unknown.</li>
+        <li><strong>On-CPU only.</strong> A <code>diffuse</code> verdict with little code time often means the bottleneck is waiting, I/O or another process. The slowest stacks and runtime share point you there.</li>
+      </ul>
+
+      <h2>Try it</h2>
+      <p>The demo needs no profile and no network:</p>
+      <pre><code>git clone https://github.com/bindlez/knuth-eye.git
+cd knuth-eye
+node bin/knuth-eye.mjs demo
+open knuth-eye-out/report.html</code></pre>
+      <p>Then point it at something real:</p>
+      <pre><code>node bin/knuth-eye.mjs run -- node --test
+node bin/knuth-eye.mjs analyze app.cpuprofile --bundle</code></pre>
+      <p>It reads V8 <code>.cpuprofile</code> files (Node, Bun, Chrome DevTools), speedscope sampled and evented exports, and folded stacks from <code>perf</code>, <code>pprof</code> or <code>py-spy</code>. Zero dependencies, Node 22+, MIT.</p>
+
+      <div class="post-cta">
+        <h2>Open the atlas before you read another table.</h2>
+        <p>The demo is the actual report: zoom the graph, search a frame, hover the critical rows, then download the JSON or the bundle.</p>
+        <div class="actions" style="margin-top:0">
+          <a class="button" href="../demo/">Open the live demo <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="button button--ghost" href="https://github.com/bindlez/knuth-eye">View the source</a>
+        </div>
+      </div>
+
+      <div class="post-share">
+        <span>Share</span>
+        <a href="https://twitter.com/intent/tweet?text=Your%20flamegraph%20shows%20where%20the%20time%20went.%20knuth-eye%20shows%20what%20to%20change.&amp;url=https%3A%2F%2Fknuth-eye-x8hmgc.freebuff.site%2Fblog%2F" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fknuth-eye-x8hmgc.freebuff.site%2Fblog%2F" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fknuth-eye-x8hmgc.freebuff.site%2Fblog%2F&amp;t=Your%20flamegraph%20shows%20where.%20knuth-eye%20shows%20what%20to%20change." target="_blank" rel="noopener noreferrer">Hacker News</a>
+        <a href="https://www.reddit.com/submit?url=https%3A%2F%2Fknuth-eye-x8hmgc.freebuff.site%2Fblog%2F&amp;title=Your%20flamegraph%20shows%20where.%20knuth-eye%20shows%20what%20to%20change." target="_blank" rel="noopener noreferrer">Reddit</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>knuth-eye</a>
+        <p>A zero-dependency CPU profile atlas. Built for the question a flamegraph leaves you with: what is the small part actually worth optimizing?</p>
+      </div>
+      <div class="footer-col">
+        <h3>Project</h3>
+        <a href="../demo/">Live demo</a>
+        <a href="./">Launch note</a>
+        <a href="https://github.com/bindlez/knuth-eye">GitHub</a>
+        <a href="https://github.com/bindlez/knuth-eye/releases/tag/v0.2.0">Release 0.2.0</a>
+      </div>
+      <div class="footer-col">
+        <h3>Read</h3>
+        <a href="https://github.com/bindlez/knuth-eye#readme">README</a>
+        <a href="https://github.com/bindlez/knuth-eye/blob/main/SPEC.md">Specification</a>
+        <a href="https://github.com/bindlez/knuth-eye/blob/main/LICENSE">MIT license</a>
+        <a href="https://bindlez.github.io/knuth-eye.html">Project map</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Built by <a href="https://github.com/bindlez">Bindlez</a> · v0.2.0 · MIT</span>
+      <span>No telemetry. No uploads. No network at runtime.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -7,6 +7,9 @@
 ![Tests](https://img.shields.io/badge/tests-54%20passing-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
+**[Open the live profile atlas](https://knuth-eye-x8hmgc.freebuff.site/demo/)** ·
+**[Read the launch note](https://knuth-eye-x8hmgc.freebuff.site/blog/)**
+
 > "Programmers waste enormous amounts of time thinking about, or worrying about, the
 > speed of noncritical parts of their programs... We should forget about small
 > efficiencies, say about 97% of the time: premature optimization is the root of all
@@ -409,7 +412,7 @@ Six artifacts per run, all in `--out`; add `--bundle` for a seventh:
 | `flamegraph.svg` | standalone flamegraph: kind colours, hover for self/inclusive time and site, critical frames outlined, timeline strip and quality footer |
 | `report.html` | the interactive profile atlas: zoomable flamegraph, search, timeline, file/directory/hot-line rollups, critical and coverage tables, stacks and the full profile panel |
 | `report.md` | the same report as Markdown, including the new profile detail, quality and inclusive-time sections |
-| `report.json` | machine-readable report: profile, Knuth model, frames, stacks, `insights`, artifact names |
+| `report.json` | machine-readable report: profile, Knuth model, frames, stacks, `insights`, artifact names. The demo records `.` as the artifact directory, so it is portable. |
 | `flamegraph.folded` | collapsed stacks for inferno / pprof / any flamegraph tool (1 unit = 1 µs for time, 1 sample otherwise) |
 | `speedscope.json` | drag onto <https://www.speedscope.app> |
 | `knuth-eye-profile.zip` | `--bundle`: all of the above plus `manifest.json` (versions, verdict, byte counts, SHA-256), deflated and reproducible |
@@ -473,7 +476,7 @@ Six artifacts per run, all in `--out`; add `--bundle` for a seventh:
     "recursion": { "stacks": 0, "repeatedFrames": 0, "maxRepeat": 0 }
   },
   "artifacts": {
-    "directory": "/abs/path/knuth-eye-out",
+    "directory": ".",
     "svg": "flamegraph.svg", "html": "report.html", "markdown": "report.md",
     "json": "report.json", "folded": "flamegraph.folded", "speedscope": "speedscope.json",
     "bundle": null
@@ -540,8 +543,9 @@ Measured on this machine (Node 26, Windows):
 Determinism: frame ordering breaks ties by name, the demo profile is generated from fixed
 data, artifact file names are stable, the JSON contains no timestamps, and zip entries use a
 fixed DOS timestamp. The same profile and options produce the same numbers, the same SVG
-bytes and the same zip bytes; only the absolute output directory recorded in `report.json`
-changes when you write somewhere else.
+bytes and the same zip bytes; for `analyze` and `run`, only the absolute output directory
+recorded in `report.json` changes when you write somewhere else. The demo records `.` and
+`demo.cpuprofile`, so its report is portable and free of local paths.
 
 ---
 

@@ -88,12 +88,13 @@ test('demo writes every artifact and a sane analysis', (t) => {
   assert.equal(report.knuth.verdict, 'mostly');
   assert.equal(report.profile.excluded.idleSamples, 25);
   assert.ok(report.coverage.length >= report.knuth.criticalFrames);
-  assert.equal(report.artifacts.directory, out);
   assert.equal(report.artifacts.svg, 'flamegraph.svg');
   assert.equal(report.artifacts.html, 'report.html');
   assert.equal(report.artifacts.json, 'report.json');
   assert.equal(report.artifacts.bundle, null);
-  assert.ok(fs.existsSync(path.join(report.artifacts.directory, report.artifacts.speedscope)));
+  assert.equal(report.artifacts.directory, '.');
+  assert.deepEqual(report.meta.files, ['demo.cpuprofile']);
+  assert.ok(fs.existsSync(path.join(out, report.artifacts.speedscope)));
 
   assert.equal(report.insights.counts.files, 125);
   assert.equal(report.insights.files[0].label, 'helpers/fixtures.mjs');

@@ -113,6 +113,7 @@ function writeBundle(target, names, outDir, meta, analysis, insights) {
 
 export function writeArtifacts(analysis, meta, options = {}) {
   const outDir = path.resolve(options.outDir ?? 'knuth-eye-out');
+  const directory = options.directory ?? outDir;
   const insights = options.insights;
   if (!insights) throw new Error('writeArtifacts needs insights');
   const names = artifactNames(Boolean(options.bundle));
@@ -127,7 +128,7 @@ export function writeArtifacts(analysis, meta, options = {}) {
     note: meta.note,
     insights,
   });
-  const json = jsonReport(analysis, meta, { directory: outDir, names }, insights);
+  const json = jsonReport(analysis, meta, { directory, names }, insights);
   const markdown = markdownReport(analysis, meta, { top: options.top, insights });
   const html = htmlReport(analysis, meta, {
     top: options.top,

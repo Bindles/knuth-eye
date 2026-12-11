@@ -1,0 +1,3743 @@
+{
+  "schema": "knuth-eye/report/1",
+  "tool": {
+    "name": "knuth-eye",
+    "version": "0.2.0"
+  },
+  "meta": {
+    "source": "demo: synthetic test-suite profile",
+    "format": "V8 cpuprofile (synthetic, deterministic)",
+    "files": [
+      "demo.cpuprofile"
+    ],
+    "note": "synthetic data: generated to exercise knuth-eye, not measured from your code"
+  },
+  "profile": {
+    "unit": "ms",
+    "codeTime": 4200.944,
+    "samples": 4200,
+    "rawSamples": 4225,
+    "codeFrames": 125,
+    "maxDepth": 3,
+    "excluded": {
+      "idleSamples": 25,
+      "idleWeight": 24.332,
+      "emptySamples": 0,
+      "zeroWeightSamples": 0
+    }
+  },
+  "knuth": {
+    "model": "97% of the time lives in 3% of the code",
+    "criticalPct": 3,
+    "coveragePct": 97,
+    "criticalFrames": 4,
+    "criticalTimePct": 83.717,
+    "criticalAttributablePct": 100,
+    "criticalUnknownPct": 0,
+    "coverageFrames": 74,
+    "coverageFramePct": 59.2,
+    "coverageTimePct": 97.093,
+    "verdict": "mostly",
+    "headline": "the critical 3% carries 83.7% - the time is concentrated in a handful of frames.",
+    "advice": "Optimize the 4 critical frames first. Reaching 97% takes 74 frames (59.2% of the code), but each one is individually cold.",
+    "caveat": null
+  },
+  "critical": [
+    {
+      "rank": 1,
+      "name": "normalizeFixtures",
+      "kind": "code",
+      "self": 1298.956,
+      "selfPct": 30.921,
+      "cumulativePct": 30.921,
+      "site": "fixtures.mjs:118",
+      "url": "file:///C:/demo/test/helpers/fixtures.mjs",
+      "line": 117,
+      "critical": true,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 2,
+      "name": "deepEqual",
+      "kind": "code",
+      "self": 999.3,
+      "selfPct": 23.788,
+      "cumulativePct": 54.708,
+      "site": "assert.mjs:64",
+      "url": "file:///C:/demo/test/helpers/assert.mjs",
+      "line": 63,
+      "critical": true,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 3,
+      "name": "parseSnapshot",
+      "kind": "code",
+      "self": 721.953,
+      "selfPct": 17.185,
+      "cumulativePct": 71.894,
+      "site": "snapshot.mjs:203",
+      "url": "file:///C:/demo/test/helpers/snapshot.mjs",
+      "line": 202,
+      "critical": true,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 4,
+      "name": "renderMarkup",
+      "kind": "code",
+      "self": 496.711,
+      "selfPct": 11.824,
+      "cumulativePct": 83.717,
+      "site": "markup.mjs:51",
+      "url": "file:///C:/demo/src/render/markup.mjs",
+      "line": 50,
+      "critical": true,
+      "inCoverageSet": true
+    }
+  ],
+  "coverage": [
+    {
+      "rank": 1,
+      "name": "normalizeFixtures",
+      "kind": "code",
+      "self": 1298.956,
+      "selfPct": 30.921,
+      "cumulativePct": 30.921,
+      "site": "fixtures.mjs:118",
+      "url": "file:///C:/demo/test/helpers/fixtures.mjs",
+      "line": 117,
+      "critical": true,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 2,
+      "name": "deepEqual",
+      "kind": "code",
+      "self": 999.3,
+      "selfPct": 23.788,
+      "cumulativePct": 54.708,
+      "site": "assert.mjs:64",
+      "url": "file:///C:/demo/test/helpers/assert.mjs",
+      "line": 63,
+      "critical": true,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 3,
+      "name": "parseSnapshot",
+      "kind": "code",
+      "self": 721.953,
+      "selfPct": 17.185,
+      "cumulativePct": 71.894,
+      "site": "snapshot.mjs:203",
+      "url": "file:///C:/demo/test/helpers/snapshot.mjs",
+      "line": 202,
+      "critical": true,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 4,
+      "name": "renderMarkup",
+      "kind": "code",
+      "self": 496.711,
+      "selfPct": 11.824,
+      "cumulativePct": 83.717,
+      "site": "markup.mjs:51",
+      "url": "file:///C:/demo/src/render/markup.mjs",
+      "line": 50,
+      "critical": true,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 5,
+      "name": "(node internals)",
+      "kind": "runtime",
+      "self": 122.433,
+      "selfPct": 2.914,
+      "cumulativePct": 86.632,
+      "site": "node:internal/bootstrap/realm:424",
+      "url": "node:internal/bootstrap/realm",
+      "line": 423,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 6,
+      "name": "fixtureParse29",
+      "kind": "code",
+      "self": 8.523,
+      "selfPct": 0.203,
+      "cumulativePct": 86.835,
+      "site": "fixtureParse-29.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-29.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 7,
+      "name": "fixtureParse2",
+      "kind": "code",
+      "self": 8.411,
+      "selfPct": 0.2,
+      "cumulativePct": 87.035,
+      "site": "fixtureParse-2.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-2.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 8,
+      "name": "fixtureParse13",
+      "kind": "code",
+      "self": 8.383,
+      "selfPct": 0.2,
+      "cumulativePct": 87.234,
+      "site": "fixtureParse-13.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-13.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 9,
+      "name": "fixtureParse20",
+      "kind": "code",
+      "self": 8.36,
+      "selfPct": 0.199,
+      "cumulativePct": 87.433,
+      "site": "fixtureParse-20.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-20.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 10,
+      "name": "fixtureParse28",
+      "kind": "code",
+      "self": 8.353,
+      "selfPct": 0.199,
+      "cumulativePct": 87.632,
+      "site": "fixtureParse-28.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-28.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 11,
+      "name": "fixtureParse39",
+      "kind": "code",
+      "self": 8.339,
+      "selfPct": 0.199,
+      "cumulativePct": 87.831,
+      "site": "fixtureParse-39.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-39.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 12,
+      "name": "fixtureParse11",
+      "kind": "code",
+      "self": 8.277,
+      "selfPct": 0.197,
+      "cumulativePct": 88.028,
+      "site": "fixtureParse-11.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-11.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 13,
+      "name": "fixtureParse1",
+      "kind": "code",
+      "self": 8.272,
+      "selfPct": 0.197,
+      "cumulativePct": 88.225,
+      "site": "fixtureParse-1.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-1.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 14,
+      "name": "fixtureParse18",
+      "kind": "code",
+      "self": 8.234,
+      "selfPct": 0.196,
+      "cumulativePct": 88.421,
+      "site": "fixtureParse-18.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-18.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 15,
+      "name": "fixtureParse14",
+      "kind": "code",
+      "self": 8.219,
+      "selfPct": 0.196,
+      "cumulativePct": 88.616,
+      "site": "fixtureParse-14.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-14.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 16,
+      "name": "fixtureParse38",
+      "kind": "code",
+      "self": 8.196,
+      "selfPct": 0.195,
+      "cumulativePct": 88.811,
+      "site": "fixtureParse-38.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-38.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 17,
+      "name": "fixtureParse15",
+      "kind": "code",
+      "self": 8.186,
+      "selfPct": 0.195,
+      "cumulativePct": 89.006,
+      "site": "fixtureParse-15.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-15.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 18,
+      "name": "fixtureParse8",
+      "kind": "code",
+      "self": 8.126,
+      "selfPct": 0.193,
+      "cumulativePct": 89.2,
+      "site": "fixtureParse-8.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-8.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 19,
+      "name": "fixtureParse0",
+      "kind": "code",
+      "self": 8.112,
+      "selfPct": 0.193,
+      "cumulativePct": 89.393,
+      "site": "fixtureParse-0.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-0.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 20,
+      "name": "fixtureParse26",
+      "kind": "code",
+      "self": 8.11,
+      "selfPct": 0.193,
+      "cumulativePct": 89.586,
+      "site": "fixtureParse-26.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-26.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 21,
+      "name": "fixtureParse27",
+      "kind": "code",
+      "self": 8.099,
+      "selfPct": 0.193,
+      "cumulativePct": 89.779,
+      "site": "fixtureParse-27.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-27.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 22,
+      "name": "fixtureParse32",
+      "kind": "code",
+      "self": 8.084,
+      "selfPct": 0.192,
+      "cumulativePct": 89.971,
+      "site": "fixtureParse-32.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-32.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 23,
+      "name": "fixtureParse6",
+      "kind": "code",
+      "self": 8.072,
+      "selfPct": 0.192,
+      "cumulativePct": 90.163,
+      "site": "fixtureParse-6.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-6.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 24,
+      "name": "fixtureParse19",
+      "kind": "code",
+      "self": 8.033,
+      "selfPct": 0.191,
+      "cumulativePct": 90.355,
+      "site": "fixtureParse-19.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-19.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 25,
+      "name": "fixtureParse23",
+      "kind": "code",
+      "self": 8.014,
+      "selfPct": 0.191,
+      "cumulativePct": 90.545,
+      "site": "fixtureParse-23.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-23.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 26,
+      "name": "fixtureParse9",
+      "kind": "code",
+      "self": 7.958,
+      "selfPct": 0.189,
+      "cumulativePct": 90.735,
+      "site": "fixtureParse-9.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-9.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 27,
+      "name": "fixtureParse4",
+      "kind": "code",
+      "self": 7.954,
+      "selfPct": 0.189,
+      "cumulativePct": 90.924,
+      "site": "fixtureParse-4.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-4.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 28,
+      "name": "fixtureParse24",
+      "kind": "code",
+      "self": 7.915,
+      "selfPct": 0.188,
+      "cumulativePct": 91.112,
+      "site": "fixtureParse-24.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-24.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 29,
+      "name": "fixtureParse30",
+      "kind": "code",
+      "self": 7.88,
+      "selfPct": 0.188,
+      "cumulativePct": 91.3,
+      "site": "fixtureParse-30.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-30.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 30,
+      "name": "fixtureParse21",
+      "kind": "code",
+      "self": 7.876,
+      "selfPct": 0.187,
+      "cumulativePct": 91.488,
+      "site": "fixtureParse-21.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-21.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 31,
+      "name": "fixtureParse10",
+      "kind": "code",
+      "self": 7.849,
+      "selfPct": 0.187,
+      "cumulativePct": 91.674,
+      "site": "fixtureParse-10.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-10.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 32,
+      "name": "fixtureParse7",
+      "kind": "code",
+      "self": 7.849,
+      "selfPct": 0.187,
+      "cumulativePct": 91.861,
+      "site": "fixtureParse-7.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-7.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 33,
+      "name": "fixtureParse3",
+      "kind": "code",
+      "self": 7.846,
+      "selfPct": 0.187,
+      "cumulativePct": 92.048,
+      "site": "fixtureParse-3.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-3.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 34,
+      "name": "fixtureParse37",
+      "kind": "code",
+      "self": 7.845,
+      "selfPct": 0.187,
+      "cumulativePct": 92.235,
+      "site": "fixtureParse-37.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-37.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 35,
+      "name": "fixtureParse35",
+      "kind": "code",
+      "self": 7.838,
+      "selfPct": 0.187,
+      "cumulativePct": 92.421,
+      "site": "fixtureParse-35.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-35.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 36,
+      "name": "fixtureParse16",
+      "kind": "code",
+      "self": 7.828,
+      "selfPct": 0.186,
+      "cumulativePct": 92.608,
+      "site": "fixtureParse-16.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-16.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 37,
+      "name": "fixtureParse12",
+      "kind": "code",
+      "self": 7.825,
+      "selfPct": 0.186,
+      "cumulativePct": 92.794,
+      "site": "fixtureParse-12.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-12.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 38,
+      "name": "fixtureParse31",
+      "kind": "code",
+      "self": 7.808,
+      "selfPct": 0.186,
+      "cumulativePct": 92.98,
+      "site": "fixtureParse-31.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-31.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 39,
+      "name": "fixtureParse25",
+      "kind": "code",
+      "self": 7.749,
+      "selfPct": 0.184,
+      "cumulativePct": 93.164,
+      "site": "fixtureParse-25.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-25.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 40,
+      "name": "fixtureParse17",
+      "kind": "code",
+      "self": 7.746,
+      "selfPct": 0.184,
+      "cumulativePct": 93.349,
+      "site": "fixtureParse-17.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-17.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 41,
+      "name": "fixtureParse5",
+      "kind": "code",
+      "self": 7.717,
+      "selfPct": 0.184,
+      "cumulativePct": 93.532,
+      "site": "fixtureParse-5.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-5.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 42,
+      "name": "fixtureParse22",
+      "kind": "code",
+      "self": 7.705,
+      "selfPct": 0.183,
+      "cumulativePct": 93.716,
+      "site": "fixtureParse-22.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-22.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 43,
+      "name": "fixtureParse36",
+      "kind": "code",
+      "self": 7.7,
+      "selfPct": 0.183,
+      "cumulativePct": 93.899,
+      "site": "fixtureParse-36.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-36.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 44,
+      "name": "fixtureParse34",
+      "kind": "code",
+      "self": 7.623,
+      "selfPct": 0.181,
+      "cumulativePct": 94.08,
+      "site": "fixtureParse-34.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-34.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 45,
+      "name": "fixtureParse33",
+      "kind": "code",
+      "self": 7.595,
+      "selfPct": 0.181,
+      "cumulativePct": 94.261,
+      "site": "fixtureParse-33.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-33.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 46,
+      "name": "fixtureSort35",
+      "kind": "code",
+      "self": 4.361,
+      "selfPct": 0.104,
+      "cumulativePct": 94.365,
+      "site": "fixtureSort-35.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-35.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 47,
+      "name": "fixtureSort2",
+      "kind": "code",
+      "self": 4.332,
+      "selfPct": 0.103,
+      "cumulativePct": 94.468,
+      "site": "fixtureSort-2.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-2.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 48,
+      "name": "fixtureSort36",
+      "kind": "code",
+      "self": 4.275,
+      "selfPct": 0.102,
+      "cumulativePct": 94.57,
+      "site": "fixtureSort-36.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-36.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 49,
+      "name": "fixtureSort9",
+      "kind": "code",
+      "self": 4.26,
+      "selfPct": 0.101,
+      "cumulativePct": 94.671,
+      "site": "fixtureSort-9.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-9.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 50,
+      "name": "fixtureSort13",
+      "kind": "code",
+      "self": 4.244,
+      "selfPct": 0.101,
+      "cumulativePct": 94.772,
+      "site": "fixtureSort-13.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-13.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 51,
+      "name": "fixtureSort28",
+      "kind": "code",
+      "self": 4.227,
+      "selfPct": 0.101,
+      "cumulativePct": 94.873,
+      "site": "fixtureSort-28.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-28.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 52,
+      "name": "fixtureSort24",
+      "kind": "code",
+      "self": 4.222,
+      "selfPct": 0.101,
+      "cumulativePct": 94.973,
+      "site": "fixtureSort-24.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-24.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 53,
+      "name": "fixtureSort20",
+      "kind": "code",
+      "self": 4.202,
+      "selfPct": 0.1,
+      "cumulativePct": 95.074,
+      "site": "fixtureSort-20.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-20.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 54,
+      "name": "fixtureSort0",
+      "kind": "code",
+      "self": 4.186,
+      "selfPct": 0.1,
+      "cumulativePct": 95.173,
+      "site": "fixtureSort-0.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-0.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 55,
+      "name": "fixtureSort21",
+      "kind": "code",
+      "self": 4.161,
+      "selfPct": 0.099,
+      "cumulativePct": 95.272,
+      "site": "fixtureSort-21.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-21.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 56,
+      "name": "fixtureSort17",
+      "kind": "code",
+      "self": 4.146,
+      "selfPct": 0.099,
+      "cumulativePct": 95.371,
+      "site": "fixtureSort-17.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-17.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 57,
+      "name": "fixtureSort8",
+      "kind": "code",
+      "self": 4.144,
+      "selfPct": 0.099,
+      "cumulativePct": 95.47,
+      "site": "fixtureSort-8.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-8.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 58,
+      "name": "fixtureSort23",
+      "kind": "code",
+      "self": 4.114,
+      "selfPct": 0.098,
+      "cumulativePct": 95.567,
+      "site": "fixtureSort-23.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-23.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 59,
+      "name": "fixtureSort18",
+      "kind": "code",
+      "self": 4.109,
+      "selfPct": 0.098,
+      "cumulativePct": 95.665,
+      "site": "fixtureSort-18.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-18.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 60,
+      "name": "fixtureSort4",
+      "kind": "code",
+      "self": 4.079,
+      "selfPct": 0.097,
+      "cumulativePct": 95.762,
+      "site": "fixtureSort-4.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-4.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 61,
+      "name": "fixtureSort11",
+      "kind": "code",
+      "self": 4.076,
+      "selfPct": 0.097,
+      "cumulativePct": 95.859,
+      "site": "fixtureSort-11.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-11.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 62,
+      "name": "fixtureSort7",
+      "kind": "code",
+      "self": 4.075,
+      "selfPct": 0.097,
+      "cumulativePct": 95.956,
+      "site": "fixtureSort-7.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-7.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 63,
+      "name": "fixtureSort25",
+      "kind": "code",
+      "self": 4.037,
+      "selfPct": 0.096,
+      "cumulativePct": 96.053,
+      "site": "fixtureSort-25.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-25.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 64,
+      "name": "fixtureSort22",
+      "kind": "code",
+      "self": 4.029,
+      "selfPct": 0.096,
+      "cumulativePct": 96.148,
+      "site": "fixtureSort-22.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-22.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 65,
+      "name": "fixtureSort26",
+      "kind": "code",
+      "self": 4.003,
+      "selfPct": 0.095,
+      "cumulativePct": 96.244,
+      "site": "fixtureSort-26.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-26.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 66,
+      "name": "fixtureSort33",
+      "kind": "code",
+      "self": 4.001,
+      "selfPct": 0.095,
+      "cumulativePct": 96.339,
+      "site": "fixtureSort-33.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-33.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 67,
+      "name": "fixtureSort10",
+      "kind": "code",
+      "self": 3.996,
+      "selfPct": 0.095,
+      "cumulativePct": 96.434,
+      "site": "fixtureSort-10.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-10.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 68,
+      "name": "fixtureSort3",
+      "kind": "code",
+      "self": 3.973,
+      "selfPct": 0.095,
+      "cumulativePct": 96.529,
+      "site": "fixtureSort-3.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-3.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 69,
+      "name": "fixtureSort32",
+      "kind": "code",
+      "self": 3.97,
+      "selfPct": 0.095,
+      "cumulativePct": 96.623,
+      "site": "fixtureSort-32.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-32.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 70,
+      "name": "fixtureSort38",
+      "kind": "code",
+      "self": 3.965,
+      "selfPct": 0.094,
+      "cumulativePct": 96.718,
+      "site": "fixtureSort-38.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-38.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 71,
+      "name": "fixtureSort15",
+      "kind": "code",
+      "self": 3.962,
+      "selfPct": 0.094,
+      "cumulativePct": 96.812,
+      "site": "fixtureSort-15.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-15.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 72,
+      "name": "fixtureSort1",
+      "kind": "code",
+      "self": 3.953,
+      "selfPct": 0.094,
+      "cumulativePct": 96.906,
+      "site": "fixtureSort-1.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-1.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 73,
+      "name": "fixtureSort5",
+      "kind": "code",
+      "self": 3.947,
+      "selfPct": 0.094,
+      "cumulativePct": 97,
+      "site": "fixtureSort-5.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-5.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 74,
+      "name": "fixtureSort30",
+      "kind": "code",
+      "self": 3.918,
+      "selfPct": 0.093,
+      "cumulativePct": 97.093,
+      "site": "fixtureSort-30.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-30.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    }
+  ],
+  "top": [
+    {
+      "rank": 1,
+      "name": "normalizeFixtures",
+      "kind": "code",
+      "self": 1298.956,
+      "selfPct": 30.921,
+      "cumulativePct": 30.921,
+      "site": "fixtures.mjs:118",
+      "url": "file:///C:/demo/test/helpers/fixtures.mjs",
+      "line": 117,
+      "critical": true,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 2,
+      "name": "deepEqual",
+      "kind": "code",
+      "self": 999.3,
+      "selfPct": 23.788,
+      "cumulativePct": 54.708,
+      "site": "assert.mjs:64",
+      "url": "file:///C:/demo/test/helpers/assert.mjs",
+      "line": 63,
+      "critical": true,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 3,
+      "name": "parseSnapshot",
+      "kind": "code",
+      "self": 721.953,
+      "selfPct": 17.185,
+      "cumulativePct": 71.894,
+      "site": "snapshot.mjs:203",
+      "url": "file:///C:/demo/test/helpers/snapshot.mjs",
+      "line": 202,
+      "critical": true,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 4,
+      "name": "renderMarkup",
+      "kind": "code",
+      "self": 496.711,
+      "selfPct": 11.824,
+      "cumulativePct": 83.717,
+      "site": "markup.mjs:51",
+      "url": "file:///C:/demo/src/render/markup.mjs",
+      "line": 50,
+      "critical": true,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 5,
+      "name": "(node internals)",
+      "kind": "runtime",
+      "self": 122.433,
+      "selfPct": 2.914,
+      "cumulativePct": 86.632,
+      "site": "node:internal/bootstrap/realm:424",
+      "url": "node:internal/bootstrap/realm",
+      "line": 423,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 6,
+      "name": "fixtureParse29",
+      "kind": "code",
+      "self": 8.523,
+      "selfPct": 0.203,
+      "cumulativePct": 86.835,
+      "site": "fixtureParse-29.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-29.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 7,
+      "name": "fixtureParse2",
+      "kind": "code",
+      "self": 8.411,
+      "selfPct": 0.2,
+      "cumulativePct": 87.035,
+      "site": "fixtureParse-2.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-2.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 8,
+      "name": "fixtureParse13",
+      "kind": "code",
+      "self": 8.383,
+      "selfPct": 0.2,
+      "cumulativePct": 87.234,
+      "site": "fixtureParse-13.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-13.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 9,
+      "name": "fixtureParse20",
+      "kind": "code",
+      "self": 8.36,
+      "selfPct": 0.199,
+      "cumulativePct": 87.433,
+      "site": "fixtureParse-20.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-20.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 10,
+      "name": "fixtureParse28",
+      "kind": "code",
+      "self": 8.353,
+      "selfPct": 0.199,
+      "cumulativePct": 87.632,
+      "site": "fixtureParse-28.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-28.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 11,
+      "name": "fixtureParse39",
+      "kind": "code",
+      "self": 8.339,
+      "selfPct": 0.199,
+      "cumulativePct": 87.831,
+      "site": "fixtureParse-39.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-39.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 12,
+      "name": "fixtureParse11",
+      "kind": "code",
+      "self": 8.277,
+      "selfPct": 0.197,
+      "cumulativePct": 88.028,
+      "site": "fixtureParse-11.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-11.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 13,
+      "name": "fixtureParse1",
+      "kind": "code",
+      "self": 8.272,
+      "selfPct": 0.197,
+      "cumulativePct": 88.225,
+      "site": "fixtureParse-1.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-1.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 14,
+      "name": "fixtureParse18",
+      "kind": "code",
+      "self": 8.234,
+      "selfPct": 0.196,
+      "cumulativePct": 88.421,
+      "site": "fixtureParse-18.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-18.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 15,
+      "name": "fixtureParse14",
+      "kind": "code",
+      "self": 8.219,
+      "selfPct": 0.196,
+      "cumulativePct": 88.616,
+      "site": "fixtureParse-14.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-14.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 16,
+      "name": "fixtureParse38",
+      "kind": "code",
+      "self": 8.196,
+      "selfPct": 0.195,
+      "cumulativePct": 88.811,
+      "site": "fixtureParse-38.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-38.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 17,
+      "name": "fixtureParse15",
+      "kind": "code",
+      "self": 8.186,
+      "selfPct": 0.195,
+      "cumulativePct": 89.006,
+      "site": "fixtureParse-15.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-15.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 18,
+      "name": "fixtureParse8",
+      "kind": "code",
+      "self": 8.126,
+      "selfPct": 0.193,
+      "cumulativePct": 89.2,
+      "site": "fixtureParse-8.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-8.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 19,
+      "name": "fixtureParse0",
+      "kind": "code",
+      "self": 8.112,
+      "selfPct": 0.193,
+      "cumulativePct": 89.393,
+      "site": "fixtureParse-0.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-0.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 20,
+      "name": "fixtureParse26",
+      "kind": "code",
+      "self": 8.11,
+      "selfPct": 0.193,
+      "cumulativePct": 89.586,
+      "site": "fixtureParse-26.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-26.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 21,
+      "name": "fixtureParse27",
+      "kind": "code",
+      "self": 8.099,
+      "selfPct": 0.193,
+      "cumulativePct": 89.779,
+      "site": "fixtureParse-27.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-27.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 22,
+      "name": "fixtureParse32",
+      "kind": "code",
+      "self": 8.084,
+      "selfPct": 0.192,
+      "cumulativePct": 89.971,
+      "site": "fixtureParse-32.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-32.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 23,
+      "name": "fixtureParse6",
+      "kind": "code",
+      "self": 8.072,
+      "selfPct": 0.192,
+      "cumulativePct": 90.163,
+      "site": "fixtureParse-6.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-6.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 24,
+      "name": "fixtureParse19",
+      "kind": "code",
+      "self": 8.033,
+      "selfPct": 0.191,
+      "cumulativePct": 90.355,
+      "site": "fixtureParse-19.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-19.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 25,
+      "name": "fixtureParse23",
+      "kind": "code",
+      "self": 8.014,
+      "selfPct": 0.191,
+      "cumulativePct": 90.545,
+      "site": "fixtureParse-23.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-23.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 26,
+      "name": "fixtureParse9",
+      "kind": "code",
+      "self": 7.958,
+      "selfPct": 0.189,
+      "cumulativePct": 90.735,
+      "site": "fixtureParse-9.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-9.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 27,
+      "name": "fixtureParse4",
+      "kind": "code",
+      "self": 7.954,
+      "selfPct": 0.189,
+      "cumulativePct": 90.924,
+      "site": "fixtureParse-4.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-4.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 28,
+      "name": "fixtureParse24",
+      "kind": "code",
+      "self": 7.915,
+      "selfPct": 0.188,
+      "cumulativePct": 91.112,
+      "site": "fixtureParse-24.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-24.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 29,
+      "name": "fixtureParse30",
+      "kind": "code",
+      "self": 7.88,
+      "selfPct": 0.188,
+      "cumulativePct": 91.3,
+      "site": "fixtureParse-30.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-30.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 30,
+      "name": "fixtureParse21",
+      "kind": "code",
+      "self": 7.876,
+      "selfPct": 0.187,
+      "cumulativePct": 91.488,
+      "site": "fixtureParse-21.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-21.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 31,
+      "name": "fixtureParse10",
+      "kind": "code",
+      "self": 7.849,
+      "selfPct": 0.187,
+      "cumulativePct": 91.674,
+      "site": "fixtureParse-10.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-10.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 32,
+      "name": "fixtureParse7",
+      "kind": "code",
+      "self": 7.849,
+      "selfPct": 0.187,
+      "cumulativePct": 91.861,
+      "site": "fixtureParse-7.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-7.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 33,
+      "name": "fixtureParse3",
+      "kind": "code",
+      "self": 7.846,
+      "selfPct": 0.187,
+      "cumulativePct": 92.048,
+      "site": "fixtureParse-3.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-3.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 34,
+      "name": "fixtureParse37",
+      "kind": "code",
+      "self": 7.845,
+      "selfPct": 0.187,
+      "cumulativePct": 92.235,
+      "site": "fixtureParse-37.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-37.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 35,
+      "name": "fixtureParse35",
+      "kind": "code",
+      "self": 7.838,
+      "selfPct": 0.187,
+      "cumulativePct": 92.421,
+      "site": "fixtureParse-35.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-35.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 36,
+      "name": "fixtureParse16",
+      "kind": "code",
+      "self": 7.828,
+      "selfPct": 0.186,
+      "cumulativePct": 92.608,
+      "site": "fixtureParse-16.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-16.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 37,
+      "name": "fixtureParse12",
+      "kind": "code",
+      "self": 7.825,
+      "selfPct": 0.186,
+      "cumulativePct": 92.794,
+      "site": "fixtureParse-12.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-12.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 38,
+      "name": "fixtureParse31",
+      "kind": "code",
+      "self": 7.808,
+      "selfPct": 0.186,
+      "cumulativePct": 92.98,
+      "site": "fixtureParse-31.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-31.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 39,
+      "name": "fixtureParse25",
+      "kind": "code",
+      "self": 7.749,
+      "selfPct": 0.184,
+      "cumulativePct": 93.164,
+      "site": "fixtureParse-25.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-25.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 40,
+      "name": "fixtureParse17",
+      "kind": "code",
+      "self": 7.746,
+      "selfPct": 0.184,
+      "cumulativePct": 93.349,
+      "site": "fixtureParse-17.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-17.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 41,
+      "name": "fixtureParse5",
+      "kind": "code",
+      "self": 7.717,
+      "selfPct": 0.184,
+      "cumulativePct": 93.532,
+      "site": "fixtureParse-5.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-5.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 42,
+      "name": "fixtureParse22",
+      "kind": "code",
+      "self": 7.705,
+      "selfPct": 0.183,
+      "cumulativePct": 93.716,
+      "site": "fixtureParse-22.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-22.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 43,
+      "name": "fixtureParse36",
+      "kind": "code",
+      "self": 7.7,
+      "selfPct": 0.183,
+      "cumulativePct": 93.899,
+      "site": "fixtureParse-36.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-36.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 44,
+      "name": "fixtureParse34",
+      "kind": "code",
+      "self": 7.623,
+      "selfPct": 0.181,
+      "cumulativePct": 94.08,
+      "site": "fixtureParse-34.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-34.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 45,
+      "name": "fixtureParse33",
+      "kind": "code",
+      "self": 7.595,
+      "selfPct": 0.181,
+      "cumulativePct": 94.261,
+      "site": "fixtureParse-33.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureParse-33.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 46,
+      "name": "fixtureSort35",
+      "kind": "code",
+      "self": 4.361,
+      "selfPct": 0.104,
+      "cumulativePct": 94.365,
+      "site": "fixtureSort-35.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-35.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 47,
+      "name": "fixtureSort2",
+      "kind": "code",
+      "self": 4.332,
+      "selfPct": 0.103,
+      "cumulativePct": 94.468,
+      "site": "fixtureSort-2.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-2.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 48,
+      "name": "fixtureSort36",
+      "kind": "code",
+      "self": 4.275,
+      "selfPct": 0.102,
+      "cumulativePct": 94.57,
+      "site": "fixtureSort-36.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-36.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 49,
+      "name": "fixtureSort9",
+      "kind": "code",
+      "self": 4.26,
+      "selfPct": 0.101,
+      "cumulativePct": 94.671,
+      "site": "fixtureSort-9.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-9.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 50,
+      "name": "fixtureSort13",
+      "kind": "code",
+      "self": 4.244,
+      "selfPct": 0.101,
+      "cumulativePct": 94.772,
+      "site": "fixtureSort-13.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-13.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 51,
+      "name": "fixtureSort28",
+      "kind": "code",
+      "self": 4.227,
+      "selfPct": 0.101,
+      "cumulativePct": 94.873,
+      "site": "fixtureSort-28.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-28.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 52,
+      "name": "fixtureSort24",
+      "kind": "code",
+      "self": 4.222,
+      "selfPct": 0.101,
+      "cumulativePct": 94.973,
+      "site": "fixtureSort-24.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-24.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 53,
+      "name": "fixtureSort20",
+      "kind": "code",
+      "self": 4.202,
+      "selfPct": 0.1,
+      "cumulativePct": 95.074,
+      "site": "fixtureSort-20.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-20.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 54,
+      "name": "fixtureSort0",
+      "kind": "code",
+      "self": 4.186,
+      "selfPct": 0.1,
+      "cumulativePct": 95.173,
+      "site": "fixtureSort-0.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-0.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 55,
+      "name": "fixtureSort21",
+      "kind": "code",
+      "self": 4.161,
+      "selfPct": 0.099,
+      "cumulativePct": 95.272,
+      "site": "fixtureSort-21.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-21.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 56,
+      "name": "fixtureSort17",
+      "kind": "code",
+      "self": 4.146,
+      "selfPct": 0.099,
+      "cumulativePct": 95.371,
+      "site": "fixtureSort-17.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-17.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 57,
+      "name": "fixtureSort8",
+      "kind": "code",
+      "self": 4.144,
+      "selfPct": 0.099,
+      "cumulativePct": 95.47,
+      "site": "fixtureSort-8.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-8.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 58,
+      "name": "fixtureSort23",
+      "kind": "code",
+      "self": 4.114,
+      "selfPct": 0.098,
+      "cumulativePct": 95.567,
+      "site": "fixtureSort-23.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-23.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 59,
+      "name": "fixtureSort18",
+      "kind": "code",
+      "self": 4.109,
+      "selfPct": 0.098,
+      "cumulativePct": 95.665,
+      "site": "fixtureSort-18.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-18.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 60,
+      "name": "fixtureSort4",
+      "kind": "code",
+      "self": 4.079,
+      "selfPct": 0.097,
+      "cumulativePct": 95.762,
+      "site": "fixtureSort-4.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-4.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 61,
+      "name": "fixtureSort11",
+      "kind": "code",
+      "self": 4.076,
+      "selfPct": 0.097,
+      "cumulativePct": 95.859,
+      "site": "fixtureSort-11.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-11.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 62,
+      "name": "fixtureSort7",
+      "kind": "code",
+      "self": 4.075,
+      "selfPct": 0.097,
+      "cumulativePct": 95.956,
+      "site": "fixtureSort-7.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-7.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 63,
+      "name": "fixtureSort25",
+      "kind": "code",
+      "self": 4.037,
+      "selfPct": 0.096,
+      "cumulativePct": 96.053,
+      "site": "fixtureSort-25.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-25.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 64,
+      "name": "fixtureSort22",
+      "kind": "code",
+      "self": 4.029,
+      "selfPct": 0.096,
+      "cumulativePct": 96.148,
+      "site": "fixtureSort-22.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-22.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 65,
+      "name": "fixtureSort26",
+      "kind": "code",
+      "self": 4.003,
+      "selfPct": 0.095,
+      "cumulativePct": 96.244,
+      "site": "fixtureSort-26.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-26.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 66,
+      "name": "fixtureSort33",
+      "kind": "code",
+      "self": 4.001,
+      "selfPct": 0.095,
+      "cumulativePct": 96.339,
+      "site": "fixtureSort-33.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-33.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 67,
+      "name": "fixtureSort10",
+      "kind": "code",
+      "self": 3.996,
+      "selfPct": 0.095,
+      "cumulativePct": 96.434,
+      "site": "fixtureSort-10.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-10.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 68,
+      "name": "fixtureSort3",
+      "kind": "code",
+      "self": 3.973,
+      "selfPct": 0.095,
+      "cumulativePct": 96.529,
+      "site": "fixtureSort-3.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-3.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 69,
+      "name": "fixtureSort32",
+      "kind": "code",
+      "self": 3.97,
+      "selfPct": 0.095,
+      "cumulativePct": 96.623,
+      "site": "fixtureSort-32.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-32.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 70,
+      "name": "fixtureSort38",
+      "kind": "code",
+      "self": 3.965,
+      "selfPct": 0.094,
+      "cumulativePct": 96.718,
+      "site": "fixtureSort-38.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-38.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 71,
+      "name": "fixtureSort15",
+      "kind": "code",
+      "self": 3.962,
+      "selfPct": 0.094,
+      "cumulativePct": 96.812,
+      "site": "fixtureSort-15.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-15.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 72,
+      "name": "fixtureSort1",
+      "kind": "code",
+      "self": 3.953,
+      "selfPct": 0.094,
+      "cumulativePct": 96.906,
+      "site": "fixtureSort-1.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-1.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 73,
+      "name": "fixtureSort5",
+      "kind": "code",
+      "self": 3.947,
+      "selfPct": 0.094,
+      "cumulativePct": 97,
+      "site": "fixtureSort-5.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-5.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 74,
+      "name": "fixtureSort30",
+      "kind": "code",
+      "self": 3.918,
+      "selfPct": 0.093,
+      "cumulativePct": 97.093,
+      "site": "fixtureSort-30.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-30.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": true
+    },
+    {
+      "rank": 75,
+      "name": "fixtureSort37",
+      "kind": "code",
+      "self": 3.903,
+      "selfPct": 0.093,
+      "cumulativePct": 97.186,
+      "site": "fixtureSort-37.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-37.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 76,
+      "name": "fixtureSort31",
+      "kind": "code",
+      "self": 3.895,
+      "selfPct": 0.093,
+      "cumulativePct": 97.279,
+      "site": "fixtureSort-31.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-31.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 77,
+      "name": "fixtureSort19",
+      "kind": "code",
+      "self": 3.888,
+      "selfPct": 0.093,
+      "cumulativePct": 97.371,
+      "site": "fixtureSort-19.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-19.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 78,
+      "name": "fixtureSort12",
+      "kind": "code",
+      "self": 3.856,
+      "selfPct": 0.092,
+      "cumulativePct": 97.463,
+      "site": "fixtureSort-12.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-12.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 79,
+      "name": "fixtureSort6",
+      "kind": "code",
+      "self": 3.854,
+      "selfPct": 0.092,
+      "cumulativePct": 97.555,
+      "site": "fixtureSort-6.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-6.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 80,
+      "name": "fixtureSort34",
+      "kind": "code",
+      "self": 3.841,
+      "selfPct": 0.091,
+      "cumulativePct": 97.646,
+      "site": "fixtureSort-34.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-34.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 81,
+      "name": "fixtureSort27",
+      "kind": "code",
+      "self": 3.809,
+      "selfPct": 0.091,
+      "cumulativePct": 97.737,
+      "site": "fixtureSort-27.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-27.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 82,
+      "name": "fixtureSort29",
+      "kind": "code",
+      "self": 3.802,
+      "selfPct": 0.091,
+      "cumulativePct": 97.827,
+      "site": "fixtureSort-29.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-29.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 83,
+      "name": "fixtureSort16",
+      "kind": "code",
+      "self": 3.723,
+      "selfPct": 0.089,
+      "cumulativePct": 97.916,
+      "site": "fixtureSort-16.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-16.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 84,
+      "name": "fixtureSort14",
+      "kind": "code",
+      "self": 3.722,
+      "selfPct": 0.089,
+      "cumulativePct": 98.005,
+      "site": "fixtureSort-14.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-14.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 85,
+      "name": "fixtureSort39",
+      "kind": "code",
+      "self": 3.689,
+      "selfPct": 0.088,
+      "cumulativePct": 98.093,
+      "site": "fixtureSort-39.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureSort-39.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 86,
+      "name": "fixtureDiff35",
+      "kind": "code",
+      "self": 2.252,
+      "selfPct": 0.054,
+      "cumulativePct": 98.146,
+      "site": "fixtureDiff-35.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-35.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 87,
+      "name": "fixtureDiff36",
+      "kind": "code",
+      "self": 2.234,
+      "selfPct": 0.053,
+      "cumulativePct": 98.199,
+      "site": "fixtureDiff-36.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-36.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 88,
+      "name": "fixtureDiff12",
+      "kind": "code",
+      "self": 2.205,
+      "selfPct": 0.052,
+      "cumulativePct": 98.252,
+      "site": "fixtureDiff-12.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-12.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 89,
+      "name": "fixtureDiff25",
+      "kind": "code",
+      "self": 2.205,
+      "selfPct": 0.052,
+      "cumulativePct": 98.304,
+      "site": "fixtureDiff-25.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-25.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 90,
+      "name": "fixtureDiff13",
+      "kind": "code",
+      "self": 2.178,
+      "selfPct": 0.052,
+      "cumulativePct": 98.356,
+      "site": "fixtureDiff-13.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-13.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 91,
+      "name": "fixtureDiff7",
+      "kind": "code",
+      "self": 2.164,
+      "selfPct": 0.052,
+      "cumulativePct": 98.408,
+      "site": "fixtureDiff-7.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-7.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 92,
+      "name": "fixtureDiff28",
+      "kind": "code",
+      "self": 2.157,
+      "selfPct": 0.051,
+      "cumulativePct": 98.459,
+      "site": "fixtureDiff-28.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-28.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 93,
+      "name": "fixtureDiff17",
+      "kind": "code",
+      "self": 2.127,
+      "selfPct": 0.051,
+      "cumulativePct": 98.51,
+      "site": "fixtureDiff-17.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-17.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 94,
+      "name": "fixtureDiff6",
+      "kind": "code",
+      "self": 2.126,
+      "selfPct": 0.051,
+      "cumulativePct": 98.56,
+      "site": "fixtureDiff-6.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-6.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 95,
+      "name": "fixtureDiff9",
+      "kind": "code",
+      "self": 2.114,
+      "selfPct": 0.05,
+      "cumulativePct": 98.611,
+      "site": "fixtureDiff-9.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-9.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 96,
+      "name": "fixtureDiff18",
+      "kind": "code",
+      "self": 2.104,
+      "selfPct": 0.05,
+      "cumulativePct": 98.661,
+      "site": "fixtureDiff-18.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-18.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 97,
+      "name": "fixtureDiff34",
+      "kind": "code",
+      "self": 2.097,
+      "selfPct": 0.05,
+      "cumulativePct": 98.711,
+      "site": "fixtureDiff-34.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-34.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 98,
+      "name": "fixtureDiff24",
+      "kind": "code",
+      "self": 2.082,
+      "selfPct": 0.05,
+      "cumulativePct": 98.76,
+      "site": "fixtureDiff-24.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-24.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 99,
+      "name": "fixtureDiff26",
+      "kind": "code",
+      "self": 2.076,
+      "selfPct": 0.049,
+      "cumulativePct": 98.81,
+      "site": "fixtureDiff-26.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-26.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 100,
+      "name": "fixtureDiff37",
+      "kind": "code",
+      "self": 2.064,
+      "selfPct": 0.049,
+      "cumulativePct": 98.859,
+      "site": "fixtureDiff-37.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-37.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 101,
+      "name": "fixtureDiff27",
+      "kind": "code",
+      "self": 2.06,
+      "selfPct": 0.049,
+      "cumulativePct": 98.908,
+      "site": "fixtureDiff-27.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-27.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 102,
+      "name": "fixtureDiff21",
+      "kind": "code",
+      "self": 2.034,
+      "selfPct": 0.048,
+      "cumulativePct": 98.956,
+      "site": "fixtureDiff-21.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-21.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 103,
+      "name": "fixtureDiff1",
+      "kind": "code",
+      "self": 2.023,
+      "selfPct": 0.048,
+      "cumulativePct": 99.004,
+      "site": "fixtureDiff-1.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-1.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 104,
+      "name": "fixtureDiff38",
+      "kind": "code",
+      "self": 2.021,
+      "selfPct": 0.048,
+      "cumulativePct": 99.052,
+      "site": "fixtureDiff-38.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-38.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 105,
+      "name": "fixtureDiff20",
+      "kind": "code",
+      "self": 2.015,
+      "selfPct": 0.048,
+      "cumulativePct": 99.1,
+      "site": "fixtureDiff-20.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-20.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 106,
+      "name": "fixtureDiff0",
+      "kind": "code",
+      "self": 2.007,
+      "selfPct": 0.048,
+      "cumulativePct": 99.148,
+      "site": "fixtureDiff-0.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-0.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 107,
+      "name": "fixtureDiff22",
+      "kind": "code",
+      "self": 1.967,
+      "selfPct": 0.047,
+      "cumulativePct": 99.195,
+      "site": "fixtureDiff-22.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-22.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 108,
+      "name": "fixtureDiff19",
+      "kind": "code",
+      "self": 1.961,
+      "selfPct": 0.047,
+      "cumulativePct": 99.242,
+      "site": "fixtureDiff-19.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-19.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 109,
+      "name": "fixtureDiff29",
+      "kind": "code",
+      "self": 1.952,
+      "selfPct": 0.046,
+      "cumulativePct": 99.288,
+      "site": "fixtureDiff-29.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-29.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 110,
+      "name": "fixtureDiff31",
+      "kind": "code",
+      "self": 1.949,
+      "selfPct": 0.046,
+      "cumulativePct": 99.334,
+      "site": "fixtureDiff-31.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-31.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 111,
+      "name": "fixtureDiff3",
+      "kind": "code",
+      "self": 1.935,
+      "selfPct": 0.046,
+      "cumulativePct": 99.381,
+      "site": "fixtureDiff-3.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-3.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 112,
+      "name": "fixtureDiff23",
+      "kind": "code",
+      "self": 1.92,
+      "selfPct": 0.046,
+      "cumulativePct": 99.426,
+      "site": "fixtureDiff-23.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-23.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 113,
+      "name": "fixtureDiff8",
+      "kind": "code",
+      "self": 1.912,
+      "selfPct": 0.046,
+      "cumulativePct": 99.472,
+      "site": "fixtureDiff-8.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-8.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 114,
+      "name": "fixtureDiff15",
+      "kind": "code",
+      "self": 1.908,
+      "selfPct": 0.045,
+      "cumulativePct": 99.517,
+      "site": "fixtureDiff-15.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-15.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 115,
+      "name": "fixtureDiff5",
+      "kind": "code",
+      "self": 1.908,
+      "selfPct": 0.045,
+      "cumulativePct": 99.563,
+      "site": "fixtureDiff-5.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-5.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 116,
+      "name": "fixtureDiff14",
+      "kind": "code",
+      "self": 1.905,
+      "selfPct": 0.045,
+      "cumulativePct": 99.608,
+      "site": "fixtureDiff-14.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-14.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 117,
+      "name": "fixtureDiff2",
+      "kind": "code",
+      "self": 1.9,
+      "selfPct": 0.045,
+      "cumulativePct": 99.653,
+      "site": "fixtureDiff-2.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-2.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 118,
+      "name": "fixtureDiff11",
+      "kind": "code",
+      "self": 1.892,
+      "selfPct": 0.045,
+      "cumulativePct": 99.698,
+      "site": "fixtureDiff-11.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-11.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 119,
+      "name": "fixtureDiff32",
+      "kind": "code",
+      "self": 1.879,
+      "selfPct": 0.045,
+      "cumulativePct": 99.743,
+      "site": "fixtureDiff-32.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-32.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 120,
+      "name": "fixtureDiff30",
+      "kind": "code",
+      "self": 1.874,
+      "selfPct": 0.045,
+      "cumulativePct": 99.788,
+      "site": "fixtureDiff-30.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-30.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 121,
+      "name": "fixtureDiff10",
+      "kind": "code",
+      "self": 1.823,
+      "selfPct": 0.043,
+      "cumulativePct": 99.831,
+      "site": "fixtureDiff-10.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-10.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 122,
+      "name": "fixtureDiff4",
+      "kind": "code",
+      "self": 1.806,
+      "selfPct": 0.043,
+      "cumulativePct": 99.874,
+      "site": "fixtureDiff-4.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-4.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 123,
+      "name": "fixtureDiff33",
+      "kind": "code",
+      "self": 1.793,
+      "selfPct": 0.043,
+      "cumulativePct": 99.917,
+      "site": "fixtureDiff-33.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-33.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 124,
+      "name": "fixtureDiff16",
+      "kind": "code",
+      "self": 1.761,
+      "selfPct": 0.042,
+      "cumulativePct": 99.959,
+      "site": "fixtureDiff-16.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-16.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    },
+    {
+      "rank": 125,
+      "name": "fixtureDiff39",
+      "kind": "code",
+      "self": 1.743,
+      "selfPct": 0.041,
+      "cumulativePct": 100,
+      "site": "fixtureDiff-39.mjs:12",
+      "url": "file:///C:/demo/test/helpers/fixtureDiff-39.mjs",
+      "line": 11,
+      "critical": false,
+      "inCoverageSet": false
+    }
+  ],
+  "warmStacks": [
+    {
+      "frames": [
+        "runTests",
+        "suite: snapshot fixtures",
+        "normalizeFixtures"
+      ],
+      "weight": 1.15,
+      "sharePct": 0.027
+    },
+    {
+      "frames": [
+        "runTests",
+        "suite: snapshot diffs",
+        "deepEqual"
+      ],
+      "weight": 1.15,
+      "sharePct": 0.027
+    },
+    {
+      "frames": [
+        "runTests",
+        "suite: snapshot parse",
+        "parseSnapshot"
+      ],
+      "weight": 1.15,
+      "sharePct": 0.027
+    },
+    {
+      "frames": [
+        "runTests",
+        "suite: render",
+        "renderMarkup"
+      ],
+      "weight": 1.15,
+      "sharePct": 0.027
+    },
+    {
+      "frames": [
+        "runTests",
+        "suite: fixtures",
+        "fixtureParse18"
+      ],
+      "weight": 1.15,
+      "sharePct": 0.027
+    },
+    {
+      "frames": [
+        "runTests",
+        "suite: fixtures",
+        "fixtureParse20"
+      ],
+      "weight": 1.15,
+      "sharePct": 0.027
+    },
+    {
+      "frames": [
+        "runTests",
+        "suite: diffs",
+        "fixtureDiff0"
+      ],
+      "weight": 1.15,
+      "sharePct": 0.027
+    },
+    {
+      "frames": [
+        "runTests",
+        "suite: fixtures",
+        "fixtureParse1"
+      ],
+      "weight": 1.149,
+      "sharePct": 0.027
+    },
+    {
+      "frames": [
+        "runTests",
+        "suite: sorting",
+        "fixtureSort2"
+      ],
+      "weight": 1.149,
+      "sharePct": 0.027
+    },
+    {
+      "frames": [
+        "runTests",
+        "(node internals)"
+      ],
+      "weight": 1.149,
+      "sharePct": 0.027
+    },
+    {
+      "frames": [
+        "runTests",
+        "suite: sorting",
+        "fixtureSort36"
+      ],
+      "weight": 1.148,
+      "sharePct": 0.027
+    },
+    {
+      "frames": [
+        "runTests",
+        "suite: fixtures",
+        "fixtureParse2"
+      ],
+      "weight": 1.147,
+      "sharePct": 0.027
+    },
+    {
+      "frames": [
+        "runTests",
+        "suite: fixtures",
+        "fixtureParse14"
+      ],
+      "weight": 1.147,
+      "sharePct": 0.027
+    },
+    {
+      "frames": [
+        "runTests",
+        "suite: fixtures",
+        "fixtureParse15"
+      ],
+      "weight": 1.147,
+      "sharePct": 0.027
+    },
+    {
+      "frames": [
+        "runTests",
+        "suite: sorting",
+        "fixtureSort32"
+      ],
+      "weight": 1.147,
+      "sharePct": 0.027
+    },
+    {
+      "frames": [
+        "runTests",
+        "suite: fixtures",
+        "fixtureParse0"
+      ],
+      "weight": 1.146,
+      "sharePct": 0.027
+    },
+    {
+      "frames": [
+        "runTests",
+        "suite: sorting",
+        "fixtureSort35"
+      ],
+      "weight": 1.146,
+      "sharePct": 0.027
+    },
+    {
+      "frames": [
+        "runTests",
+        "suite: fixtures",
+        "fixtureParse28"
+      ],
+      "weight": 1.145,
+      "sharePct": 0.027
+    },
+    {
+      "frames": [
+        "runTests",
+        "suite: fixtures",
+        "fixtureParse29"
+      ],
+      "weight": 1.144,
+      "sharePct": 0.027
+    },
+    {
+      "frames": [
+        "runTests",
+        "suite: fixtures",
+        "fixtureParse17"
+      ],
+      "weight": 1.143,
+      "sharePct": 0.027
+    },
+    {
+      "frames": [
+        "runTests",
+        "suite: fixtures",
+        "fixtureParse4"
+      ],
+      "weight": 1.142,
+      "sharePct": 0.027
+    },
+    {
+      "frames": [
+        "runTests",
+        "suite: fixtures",
+        "fixtureParse21"
+      ],
+      "weight": 1.142,
+      "sharePct": 0.027
+    },
+    {
+      "frames": [
+        "runTests",
+        "suite: fixtures",
+        "fixtureParse38"
+      ],
+      "weight": 1.142,
+      "sharePct": 0.027
+    },
+    {
+      "frames": [
+        "runTests",
+        "suite: sorting",
+        "fixtureSort28"
+      ],
+      "weight": 1.142,
+      "sharePct": 0.027
+    },
+    {
+      "frames": [
+        "runTests",
+        "suite: diffs",
+        "fixtureDiff12"
+      ],
+      "weight": 1.142,
+      "sharePct": 0.027
+    }
+  ],
+  "insights": {
+    "counts": {
+      "files": 125,
+      "directories": 3,
+      "sites": 125,
+      "unknownFiles": 0,
+      "unknownSelf": 0
+    },
+    "quality": {
+      "score": 100,
+      "grade": "excellent",
+      "metadataPct": 100,
+      "codePct": 97.086,
+      "runtimePct": 2.914,
+      "unknownPct": 0,
+      "samplingIntervalMs": 1,
+      "samplingHz": 1000,
+      "notes": [
+        {
+          "level": "info",
+          "text": "25 idle samples (24.3 ms) were excluded; shares describe active code."
+        }
+      ]
+    },
+    "wallMs": 4225.276,
+    "timeline": {
+      "bucketMs": 88.027,
+      "durationMs": 4225.276,
+      "hot": {
+        "startPct": 4.167,
+        "endPct": 14.583,
+        "sharePct": 10.496
+      },
+      "partial": false,
+      "buckets": [
+        {
+          "index": 0,
+          "startMs": 0,
+          "weight": 63.865,
+          "sharePct": 1.52
+        },
+        {
+          "index": 1,
+          "startMs": 88.027,
+          "weight": 88.014,
+          "sharePct": 2.095
+        },
+        {
+          "index": 2,
+          "startMs": 176.053,
+          "weight": 88.19,
+          "sharePct": 2.099
+        },
+        {
+          "index": 3,
+          "startMs": 264.08,
+          "weight": 88.421,
+          "sharePct": 2.105
+        },
+        {
+          "index": 4,
+          "startMs": 352.106,
+          "weight": 87.592,
+          "sharePct": 2.085
+        },
+        {
+          "index": 5,
+          "startMs": 440.133,
+          "weight": 87.796,
+          "sharePct": 2.09
+        },
+        {
+          "index": 6,
+          "startMs": 528.16,
+          "weight": 88.953,
+          "sharePct": 2.117
+        },
+        {
+          "index": 7,
+          "startMs": 616.186,
+          "weight": 87.891,
+          "sharePct": 2.092
+        },
+        {
+          "index": 8,
+          "startMs": 704.213,
+          "weight": 87.304,
+          "sharePct": 2.078
+        },
+        {
+          "index": 9,
+          "startMs": 792.239,
+          "weight": 88.516,
+          "sharePct": 2.107
+        },
+        {
+          "index": 10,
+          "startMs": 880.266,
+          "weight": 87.447,
+          "sharePct": 2.082
+        },
+        {
+          "index": 11,
+          "startMs": 968.292,
+          "weight": 88.665,
+          "sharePct": 2.111
+        },
+        {
+          "index": 12,
+          "startMs": 1056.319,
+          "weight": 87.519,
+          "sharePct": 2.083
+        },
+        {
+          "index": 13,
+          "startMs": 1144.346,
+          "weight": 88.712,
+          "sharePct": 2.112
+        },
+        {
+          "index": 14,
+          "startMs": 1232.372,
+          "weight": 87.927,
+          "sharePct": 2.093
+        },
+        {
+          "index": 15,
+          "startMs": 1320.399,
+          "weight": 87.918,
+          "sharePct": 2.093
+        },
+        {
+          "index": 16,
+          "startMs": 1408.425,
+          "weight": 88.037,
+          "sharePct": 2.096
+        },
+        {
+          "index": 17,
+          "startMs": 1496.452,
+          "weight": 87.745,
+          "sharePct": 2.089
+        },
+        {
+          "index": 18,
+          "startMs": 1584.479,
+          "weight": 88.321,
+          "sharePct": 2.102
+        },
+        {
+          "index": 19,
+          "startMs": 1672.505,
+          "weight": 87.391,
+          "sharePct": 2.08
+        },
+        {
+          "index": 20,
+          "startMs": 1760.532,
+          "weight": 88.682,
+          "sharePct": 2.111
+        },
+        {
+          "index": 21,
+          "startMs": 1848.558,
+          "weight": 88.199,
+          "sharePct": 2.1
+        },
+        {
+          "index": 22,
+          "startMs": 1936.585,
+          "weight": 87.583,
+          "sharePct": 2.085
+        },
+        {
+          "index": 23,
+          "startMs": 2024.611,
+          "weight": 88.378,
+          "sharePct": 2.104
+        },
+        {
+          "index": 24,
+          "startMs": 2112.638,
+          "weight": 87.884,
+          "sharePct": 2.092
+        },
+        {
+          "index": 25,
+          "startMs": 2200.665,
+          "weight": 87.496,
+          "sharePct": 2.083
+        },
+        {
+          "index": 26,
+          "startMs": 2288.691,
+          "weight": 88.211,
+          "sharePct": 2.1
+        },
+        {
+          "index": 27,
+          "startMs": 2376.718,
+          "weight": 88.246,
+          "sharePct": 2.101
+        },
+        {
+          "index": 28,
+          "startMs": 2464.744,
+          "weight": 87.748,
+          "sharePct": 2.089
+        },
+        {
+          "index": 29,
+          "startMs": 2552.771,
+          "weight": 88.432,
+          "sharePct": 2.105
+        },
+        {
+          "index": 30,
+          "startMs": 2640.797,
+          "weight": 88.039,
+          "sharePct": 2.096
+        },
+        {
+          "index": 31,
+          "startMs": 2728.824,
+          "weight": 87.659,
+          "sharePct": 2.087
+        },
+        {
+          "index": 32,
+          "startMs": 2816.851,
+          "weight": 87.996,
+          "sharePct": 2.095
+        },
+        {
+          "index": 33,
+          "startMs": 2904.877,
+          "weight": 87.887,
+          "sharePct": 2.092
+        },
+        {
+          "index": 34,
+          "startMs": 2992.904,
+          "weight": 88.083,
+          "sharePct": 2.097
+        },
+        {
+          "index": 35,
+          "startMs": 3080.93,
+          "weight": 87.979,
+          "sharePct": 2.094
+        },
+        {
+          "index": 36,
+          "startMs": 3168.957,
+          "weight": 88.322,
+          "sharePct": 2.102
+        },
+        {
+          "index": 37,
+          "startMs": 3256.984,
+          "weight": 88.204,
+          "sharePct": 2.1
+        },
+        {
+          "index": 38,
+          "startMs": 3345.01,
+          "weight": 87.671,
+          "sharePct": 2.087
+        },
+        {
+          "index": 39,
+          "startMs": 3433.037,
+          "weight": 88.359,
+          "sharePct": 2.103
+        },
+        {
+          "index": 40,
+          "startMs": 3521.063,
+          "weight": 87.849,
+          "sharePct": 2.091
+        },
+        {
+          "index": 41,
+          "startMs": 3609.09,
+          "weight": 88.496,
+          "sharePct": 2.107
+        },
+        {
+          "index": 42,
+          "startMs": 3697.117,
+          "weight": 87.996,
+          "sharePct": 2.095
+        },
+        {
+          "index": 43,
+          "startMs": 3785.143,
+          "weight": 87.216,
+          "sharePct": 2.076
+        },
+        {
+          "index": 44,
+          "startMs": 3873.17,
+          "weight": 88.797,
+          "sharePct": 2.114
+        },
+        {
+          "index": 45,
+          "startMs": 3961.196,
+          "weight": 87.646,
+          "sharePct": 2.086
+        },
+        {
+          "index": 46,
+          "startMs": 4049.223,
+          "weight": 87.809,
+          "sharePct": 2.09
+        },
+        {
+          "index": 47,
+          "startMs": 4137.249,
+          "weight": 87.853,
+          "sharePct": 2.091
+        }
+      ]
+    },
+    "files": [
+      {
+        "path": "file:///C:/demo/test/helpers/fixtures.mjs",
+        "label": "helpers/fixtures.mjs",
+        "self": 1298.956,
+        "sharePct": 30.921,
+        "frames": 1,
+        "criticalFrames": 1
+      },
+      {
+        "path": "file:///C:/demo/test/helpers/assert.mjs",
+        "label": "helpers/assert.mjs",
+        "self": 999.3,
+        "sharePct": 23.788,
+        "frames": 1,
+        "criticalFrames": 1
+      },
+      {
+        "path": "file:///C:/demo/test/helpers/snapshot.mjs",
+        "label": "helpers/snapshot.mjs",
+        "self": 721.953,
+        "sharePct": 17.185,
+        "frames": 1,
+        "criticalFrames": 1
+      },
+      {
+        "path": "file:///C:/demo/src/render/markup.mjs",
+        "label": "render/markup.mjs",
+        "self": 496.711,
+        "sharePct": 11.824,
+        "frames": 1,
+        "criticalFrames": 1
+      },
+      {
+        "path": "node:internal/bootstrap/realm",
+        "label": "node:internal/bootstrap/realm",
+        "self": 122.433,
+        "sharePct": 2.914,
+        "frames": 1,
+        "criticalFrames": 0
+      },
+      {
+        "path": "file:///C:/demo/test/helpers/fixtureParse-29.mjs",
+        "label": "helpers/fixtureParse-29.mjs",
+        "self": 8.523,
+        "sharePct": 0.203,
+        "frames": 1,
+        "criticalFrames": 0
+      },
+      {
+        "path": "file:///C:/demo/test/helpers/fixtureParse-2.mjs",
+        "label": "helpers/fixtureParse-2.mjs",
+        "self": 8.411,
+        "sharePct": 0.2,
+        "frames": 1,
+        "criticalFrames": 0
+      },
+      {
+        "path": "file:///C:/demo/test/helpers/fixtureParse-13.mjs",
+        "label": "helpers/fixtureParse-13.mjs",
+        "self": 8.383,
+        "sharePct": 0.2,
+        "frames": 1,
+        "criticalFrames": 0
+      },
+      {
+        "path": "file:///C:/demo/test/helpers/fixtureParse-20.mjs",
+        "label": "helpers/fixtureParse-20.mjs",
+        "self": 8.36,
+        "sharePct": 0.199,
+        "frames": 1,
+        "criticalFrames": 0
+      },
+      {
+        "path": "file:///C:/demo/test/helpers/fixtureParse-28.mjs",
+        "label": "helpers/fixtureParse-28.mjs",
+        "self": 8.353,
+        "sharePct": 0.199,
+        "frames": 1,
+        "criticalFrames": 0
+      },
+      {
+        "path": "file:///C:/demo/test/helpers/fixtureParse-39.mjs",
+        "label": "helpers/fixtureParse-39.mjs",
+        "self": 8.339,
+        "sharePct": 0.199,
+        "frames": 1,
+        "criticalFrames": 0
+      },
+      {
+        "path": "file:///C:/demo/test/helpers/fixtureParse-11.mjs",
+        "label": "helpers/fixtureParse-11.mjs",
+        "self": 8.277,
+        "sharePct": 0.197,
+        "frames": 1,
+        "criticalFrames": 0
+      }
+    ],
+    "directories": [
+      {
+        "name": "test/helpers",
+        "kind": "project",
+        "self": 3581.8,
+        "sharePct": 85.262,
+        "frames": 123
+      },
+      {
+        "name": "src/render",
+        "kind": "project",
+        "self": 496.711,
+        "sharePct": 11.824,
+        "frames": 1
+      },
+      {
+        "name": "node:internal/bootstrap",
+        "kind": "runtime",
+        "self": 122.433,
+        "sharePct": 2.914,
+        "frames": 1
+      }
+    ],
+    "hotSites": [
+      {
+        "frame": "normalizeFixtures",
+        "site": "fixtures.mjs:118",
+        "path": "file:///C:/demo/test/helpers/fixtures.mjs",
+        "line": 117,
+        "self": 1298.956,
+        "sharePct": 30.921,
+        "critical": true
+      },
+      {
+        "frame": "deepEqual",
+        "site": "assert.mjs:64",
+        "path": "file:///C:/demo/test/helpers/assert.mjs",
+        "line": 63,
+        "self": 999.3,
+        "sharePct": 23.788,
+        "critical": true
+      },
+      {
+        "frame": "parseSnapshot",
+        "site": "snapshot.mjs:203",
+        "path": "file:///C:/demo/test/helpers/snapshot.mjs",
+        "line": 202,
+        "self": 721.953,
+        "sharePct": 17.185,
+        "critical": true
+      },
+      {
+        "frame": "renderMarkup",
+        "site": "markup.mjs:51",
+        "path": "file:///C:/demo/src/render/markup.mjs",
+        "line": 50,
+        "self": 496.711,
+        "sharePct": 11.824,
+        "critical": true
+      },
+      {
+        "frame": "(node internals)",
+        "site": "node:internal/bootstrap/realm:424",
+        "path": "node:internal/bootstrap/realm",
+        "line": 423,
+        "self": 122.433,
+        "sharePct": 2.914,
+        "critical": false
+      },
+      {
+        "frame": "fixtureParse29",
+        "site": "fixtureParse-29.mjs:12",
+        "path": "file:///C:/demo/test/helpers/fixtureParse-29.mjs",
+        "line": 11,
+        "self": 8.523,
+        "sharePct": 0.203,
+        "critical": false
+      },
+      {
+        "frame": "fixtureParse2",
+        "site": "fixtureParse-2.mjs:12",
+        "path": "file:///C:/demo/test/helpers/fixtureParse-2.mjs",
+        "line": 11,
+        "self": 8.411,
+        "sharePct": 0.2,
+        "critical": false
+      },
+      {
+        "frame": "fixtureParse13",
+        "site": "fixtureParse-13.mjs:12",
+        "path": "file:///C:/demo/test/helpers/fixtureParse-13.mjs",
+        "line": 11,
+        "self": 8.383,
+        "sharePct": 0.2,
+        "critical": false
+      },
+      {
+        "frame": "fixtureParse20",
+        "site": "fixtureParse-20.mjs:12",
+        "path": "file:///C:/demo/test/helpers/fixtureParse-20.mjs",
+        "line": 11,
+        "self": 8.36,
+        "sharePct": 0.199,
+        "critical": false
+      },
+      {
+        "frame": "fixtureParse28",
+        "site": "fixtureParse-28.mjs:12",
+        "path": "file:///C:/demo/test/helpers/fixtureParse-28.mjs",
+        "line": 11,
+        "self": 8.353,
+        "sharePct": 0.199,
+        "critical": false
+      },
+      {
+        "frame": "fixtureParse39",
+        "site": "fixtureParse-39.mjs:12",
+        "path": "file:///C:/demo/test/helpers/fixtureParse-39.mjs",
+        "line": 11,
+        "self": 8.339,
+        "sharePct": 0.199,
+        "critical": false
+      },
+      {
+        "frame": "fixtureParse11",
+        "site": "fixtureParse-11.mjs:12",
+        "path": "file:///C:/demo/test/helpers/fixtureParse-11.mjs",
+        "line": 11,
+        "self": 8.277,
+        "sharePct": 0.197,
+        "critical": false
+      },
+      {
+        "frame": "fixtureParse1",
+        "site": "fixtureParse-1.mjs:12",
+        "path": "file:///C:/demo/test/helpers/fixtureParse-1.mjs",
+        "line": 11,
+        "self": 8.272,
+        "sharePct": 0.197,
+        "critical": false
+      },
+      {
+        "frame": "fixtureParse18",
+        "site": "fixtureParse-18.mjs:12",
+        "path": "file:///C:/demo/test/helpers/fixtureParse-18.mjs",
+        "line": 11,
+        "self": 8.234,
+        "sharePct": 0.196,
+        "critical": false
+      },
+      {
+        "frame": "fixtureParse14",
+        "site": "fixtureParse-14.mjs:12",
+        "path": "file:///C:/demo/test/helpers/fixtureParse-14.mjs",
+        "line": 11,
+        "self": 8.219,
+        "sharePct": 0.196,
+        "critical": false
+      },
+      {
+        "frame": "fixtureParse38",
+        "site": "fixtureParse-38.mjs:12",
+        "path": "file:///C:/demo/test/helpers/fixtureParse-38.mjs",
+        "line": 11,
+        "self": 8.196,
+        "sharePct": 0.195,
+        "critical": false
+      },
+      {
+        "frame": "fixtureParse15",
+        "site": "fixtureParse-15.mjs:12",
+        "path": "file:///C:/demo/test/helpers/fixtureParse-15.mjs",
+        "line": 11,
+        "self": 8.186,
+        "sharePct": 0.195,
+        "critical": false
+      },
+      {
+        "frame": "fixtureParse8",
+        "site": "fixtureParse-8.mjs:12",
+        "path": "file:///C:/demo/test/helpers/fixtureParse-8.mjs",
+        "line": 11,
+        "self": 8.126,
+        "sharePct": 0.193,
+        "critical": false
+      },
+      {
+        "frame": "fixtureParse0",
+        "site": "fixtureParse-0.mjs:12",
+        "path": "file:///C:/demo/test/helpers/fixtureParse-0.mjs",
+        "line": 11,
+        "self": 8.112,
+        "sharePct": 0.193,
+        "critical": false
+      },
+      {
+        "frame": "fixtureParse26",
+        "site": "fixtureParse-26.mjs:12",
+        "path": "file:///C:/demo/test/helpers/fixtureParse-26.mjs",
+        "line": 11,
+        "self": 8.11,
+        "sharePct": 0.193,
+        "critical": false
+      }
+    ],
+    "inclusive": [
+      {
+        "name": "runTests",
+        "total": 4200.944,
+        "sharePct": 100,
+        "self": 0,
+        "occurrences": 1
+      },
+      {
+        "name": "normalizeFixtures",
+        "total": 1298.956,
+        "sharePct": 30.921,
+        "self": 1298.956,
+        "occurrences": 1
+      },
+      {
+        "name": "suite: snapshot fixtures",
+        "total": 1298.956,
+        "sharePct": 30.921,
+        "self": 0,
+        "occurrences": 1
+      },
+      {
+        "name": "deepEqual",
+        "total": 999.3,
+        "sharePct": 23.788,
+        "self": 999.3,
+        "occurrences": 1
+      },
+      {
+        "name": "suite: snapshot diffs",
+        "total": 999.3,
+        "sharePct": 23.788,
+        "self": 0,
+        "occurrences": 1
+      },
+      {
+        "name": "parseSnapshot",
+        "total": 721.953,
+        "sharePct": 17.185,
+        "self": 721.953,
+        "occurrences": 1
+      },
+      {
+        "name": "suite: snapshot parse",
+        "total": 721.953,
+        "sharePct": 17.185,
+        "self": 0,
+        "occurrences": 1
+      },
+      {
+        "name": "renderMarkup",
+        "total": 496.711,
+        "sharePct": 11.824,
+        "self": 496.711,
+        "occurrences": 1
+      },
+      {
+        "name": "suite: render",
+        "total": 496.711,
+        "sharePct": 11.824,
+        "self": 0,
+        "occurrences": 1
+      },
+      {
+        "name": "suite: fixtures",
+        "total": 320.509,
+        "sharePct": 7.629,
+        "self": 0,
+        "occurrences": 1
+      },
+      {
+        "name": "suite: sorting",
+        "total": 160.949,
+        "sharePct": 3.831,
+        "self": 0,
+        "occurrences": 1
+      },
+      {
+        "name": "(node internals)",
+        "total": 122.433,
+        "sharePct": 2.914,
+        "self": 122.433,
+        "occurrences": 1
+      },
+      {
+        "name": "suite: diffs",
+        "total": 80.133,
+        "sharePct": 1.907,
+        "self": 0,
+        "occurrences": 1
+      },
+      {
+        "name": "fixtureParse29",
+        "total": 8.523,
+        "sharePct": 0.203,
+        "self": 8.523,
+        "occurrences": 1
+      },
+      {
+        "name": "fixtureParse2",
+        "total": 8.411,
+        "sharePct": 0.2,
+        "self": 8.411,
+        "occurrences": 1
+      },
+      {
+        "name": "fixtureParse13",
+        "total": 8.383,
+        "sharePct": 0.2,
+        "self": 8.383,
+        "occurrences": 1
+      },
+      {
+        "name": "fixtureParse20",
+        "total": 8.36,
+        "sharePct": 0.199,
+        "self": 8.36,
+        "occurrences": 1
+      },
+      {
+        "name": "fixtureParse28",
+        "total": 8.353,
+        "sharePct": 0.199,
+        "self": 8.353,
+        "occurrences": 1
+      },
+      {
+        "name": "fixtureParse39",
+        "total": 8.339,
+        "sharePct": 0.199,
+        "self": 8.339,
+        "occurrences": 1
+      },
+      {
+        "name": "fixtureParse11",
+        "total": 8.277,
+        "sharePct": 0.197,
+        "self": 8.277,
+        "occurrences": 1
+      }
+    ],
+    "depth": {
+      "mean": 2.971,
+      "median": 3,
+      "p90": 3,
+      "max": 3,
+      "histogram": [
+        {
+          "depth": 1,
+          "capped": false,
+          "stacks": 0,
+          "weight": 0,
+          "sharePct": 0
+        },
+        {
+          "depth": 2,
+          "capped": false,
+          "stacks": 120,
+          "weight": 122.433,
+          "sharePct": 2.914
+        },
+        {
+          "depth": 3,
+          "capped": false,
+          "stacks": 4080,
+          "weight": 4078.511,
+          "sharePct": 97.086
+        }
+      ]
+    },
+    "tree": {
+      "nodes": 133,
+      "leaves": 125,
+      "branches": 8,
+      "maxChildren": 40,
+      "meanChildren": 16.5,
+      "widest": {
+        "name": "suite: diffs",
+        "children": 40,
+        "total": 80.133
+      }
+    },
+    "recursion": {
+      "stacks": 0,
+      "repeatedFrames": 0,
+      "maxRepeat": 0
+    }
+  },
+  "artifacts": {
+    "directory": ".",
+    "svg": "flamegraph.svg",
+    "html": "report.html",
+    "markdown": "report.md",
+    "json": "report.json",
+    "folded": "flamegraph.folded",
+    "speedscope": "speedscope.json",
+    "bundle": "knuth-eye-profile.zip"
+  }
+}

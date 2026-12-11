@@ -574,7 +574,7 @@ Top-level shape:
 | `top` | frame[] | first 200 ranked frames |
 | `warmStacks` | stack[] | up to 25 stacks: `frames[]`, `weight`, `sharePct` |
 | `insights` | object \| null | detailed profile facts, section 7.4.1 |
-| `artifacts` | object | `directory` (absolute) plus stable file names: `svg`, `html`, `markdown`, `json`, `folded`, `speedscope`, and `bundle` (name or null) |
+| `artifacts` | object | `directory` (`.` for the portable demo, absolute for `analyze`/`run`) plus stable file names: `svg`, `html`, `markdown`, `json`, `folded`, `speedscope`, and `bundle` (name or null) |
 
 `knuth` fields:
 

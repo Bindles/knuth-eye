@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://knuth-eye-x8hmgc.freebuff.site/sitemap.xml

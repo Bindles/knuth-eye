@@ -258,9 +258,10 @@ function printArtifacts(written) {
   process.stdout.write(dim('  report.html is a self-contained atlas; --bundle adds knuth-eye-profile.zip\n'));
 }
 
-function finish(analysis, meta, options, insights) {
+function finish(analysis, meta, options, insights, artifactDirectory = null) {
   const written = writeArtifacts(analysis, meta, {
     outDir: options.out,
+    directory: artifactDirectory ?? undefined,
     width: options.width,
     title: options.title,
     top: options.top,
@@ -312,11 +313,12 @@ async function demoCommand(rest) {
   const { analysis, insights, meta } = analyzeFiles([profile], options);
   const demoMeta = {
     ...meta,
+    files: ['demo.cpuprofile'],
     sourceLabel: 'demo: synthetic test-suite profile',
     formatLabel: 'V8 cpuprofile (synthetic, deterministic)',
     note: 'synthetic data: generated to exercise knuth-eye, not measured from your code',
   };
-  finish(analysis, demoMeta, options, insights);
+  finish(analysis, demoMeta, options, insights, '.');
   return 0;
 }
 
