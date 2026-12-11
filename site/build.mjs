@@ -21,7 +21,7 @@ for (const name of ['demo.cpuprofile', 'flamegraph.svg', 'report.md', 'report.js
 }
 
 const meta = `<meta name="description" content="The live knuth-eye demo report: four critical frames carry 83.7% of the time, with a zoomable flamegraph, run timeline, hot lines and quality notes.">
-<meta name="author" content="Bindlez">
+<meta name="author" content="Bindles">
 <meta name="theme-color" content="#faf6f0">
 <link rel="canonical" href="${site}/demo/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%2314212a'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23f4f1e9' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%238fd0ad'/%3E%3C/svg%3E">
@@ -41,7 +41,7 @@ const meta = `<meta name="description" content="The live knuth-eye demo report: 
 const returnBar = `<nav class="ke-return" aria-label="knuth-eye site">
   <a class="ke-return-home" href="/">← knuth-eye project</a>
   <a href="/blog/">Launch note</a>
-  <a href="https://github.com/bindlez/knuth-eye">GitHub</a>
+  <a href="https://github.com/Bindles/knuth-eye">GitHub</a>
   <span>live demo · v0.2.0</span>
 </nav>
 <style>

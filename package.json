@@ -18,11 +18,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/bindlez/knuth-eye.git"
+    "url": "git+https://github.com/Bindles/knuth-eye.git"
   },
   "homepage": "https://knuth-eye-x8hmgc.freebuff.site/",
   "bugs": {
-    "url": "https://github.com/bindlez/knuth-eye/issues"
+    "url": "https://github.com/Bindles/knuth-eye/issues"
   },
   "files": [
     "bin",

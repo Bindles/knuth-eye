@@ -88,7 +88,7 @@ A flamegraph is a beautiful answer to *where did the time go?* It is a terrible 
 ## Quickstart
 
 ```bash
-git clone https://github.com/bindlez/knuth-eye.git
+git clone https://github.com/Bindles/knuth-eye.git
 cd knuth-eye
 
 # 1. See it end to end on a deterministic synthetic test-suite profile.
