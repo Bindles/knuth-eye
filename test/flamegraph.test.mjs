@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { analyze } from '../src/analysis.mjs';
 import { renderFlamegraph } from '../src/flamegraph.mjs';
+import { buildInsights } from '../src/insights.mjs';
 import { columnWidth } from '../src/util.mjs';
 
 const ref = (name, url = '', line = -1) => ({ name, url, line });
@@ -102,6 +103,19 @@ test('width is clamped to a usable range', () => {
   const wide = renderFlamegraph(analysis, { width: 99999 });
   assert.equal(/<svg[^>]* width="(\d+)"/.exec(narrow)[1], '480');
   assert.equal(/<svg[^>]* width="(\d+)"/.exec(wide)[1], '8000');
+});
+
+test('the static graph adds a timeline strip and kind data', () => {
+  const entries = [stack(['main', 'hot'], 80), stack(['main', 'cold'], 20)];
+  entries[0].at = 0;
+  entries[1].at = 80;
+  const analysis = profileOf(entries);
+  const insights = buildInsights(analysis, { wallMs: 100 });
+  const svg = renderFlamegraph(analysis, { width: 1200, insights });
+  assert.ok(svg.includes('timeline  -  48 buckets'));
+  assert.ok(svg.includes('data-kind="unknown"'));
+  assert.ok(svg.includes('hot lines'));
+  assertWellFormed(svg);
 });
 
 test('the graph mentions idle exclusions, the coverage set and the quote', () => {

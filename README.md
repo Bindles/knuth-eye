@@ -4,7 +4,7 @@
 
 ![Node 22+](https://img.shields.io/badge/node-%E2%89%A522-339933)
 ![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
-![Tests](https://img.shields.io/badge/tests-40%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-54%20passing-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
 > "Programmers waste enormous amounts of time thinking about, or worrying about, the
@@ -21,16 +21,22 @@ then answers the question a flamegraph leaves you with:
 
 It ranks frames by **self time** (where samples actually landed), takes the slowest
 `ceil(3% × code frames)` as the **critical set**, and checks Knuth's claim that this tiny
-slice carries **97%** of the time. You get a verdict, a browser report, six artifacts and
-a CI gate.
+slice carries **97%** of the time. You get a verdict, an interactive profile atlas, six
+artifacts, an optional one-file archive and a CI gate.
 
 - **Zero dependencies.** Node 22+, no install step, no build, no lockfile.
 - **Honest by construction.** Runtime overhead, source-less frames and tiny profiles are
   reported as what they are — never silently counted as your code.
-- **Fast and deterministic.** 60,000 stacks × 15 frames: ~120 ms to parse, ~85 ms to
-  analyze, ~69 MB of heap. Same profile in, same report out.
+- **Fast and deterministic.** 60,000 stacks × 15 frames: ~115 ms to parse, ~150 ms to
+  analyze, ~135 ms for insights. Same profile in, same report out;
+  `--bundle` produces byte-identical archives.
 - **Works on real workloads.** `node --test` children, Bun profiles, speedscope exports,
   folded stacks from `perf`/`pprof`/`py-spy`.
+- **A profile atlas, not just a picture.** The report is a self-contained page with a
+  zoomable flamegraph, a run timeline, file/directory/hot-line rollups, inclusive time,
+  stack-depth distribution, recursion and a data-quality assessment. No network, no build.
+- **Built to be kept.** `report.html` embeds its own JSON (and can download it); `--bundle`
+  packs every artifact plus a hashed manifest into one deterministic zip.
 
 ---
 
@@ -66,9 +72,12 @@ A flamegraph is a beautiful answer to *where did the time go?* It is a terrible 
           ├── classify frames ───────────► code / runtime / unknown
           └── dedupe stacks ─────────────► slowest single samples
                         │
+                        ├── detail ──► timeline · files · directories · hot lines
+                        │              inclusive time · depth · quality notes
                         ▼
-     flamegraph.svg · report.html · report.md · report.json
-     flamegraph.folded · speedscope.json
+     report.html (the interactive atlas) · report.json (+ insights) · report.md
+     flamegraph.svg · flamegraph.folded · speedscope.json
+     knuth-eye-profile.zip (--bundle)
 ```
 
 ---
@@ -118,6 +127,7 @@ profile  knuth-eye-out\demo.cpuprofile
          V8 cpuprofile
 measure  4,200 samples  -  4.20 s of code time  -  125 code frames  -  max depth 3
 excluded 25 idle samples = 24.3 ms - not counted
+detail   125 files  -  3 directories  -  ~1.00 ms sampling  -  quality excellent 100/100
 
 THE CRITICAL 3%   the slowest 4 of 125 code frames, ranked by self time
 
@@ -170,6 +180,39 @@ KNOTH CHECK   "97% of the time lives in 3% of the code"
 
 Eight frames is a toy profile, and the tool says so — that is the point. On a real
 workload the same pipeline runs over thousands of frames.
+
+---
+
+## The profile atlas
+
+![knuth-eye profile atlas](docs/atlas.png)
+
+The HTML report is not a rendered SVG with a table bolted on. It is a small interactive
+atlas over the same analysis object, built to answer the next five questions a flamegraph
+after the first one:
+
+- **Where exactly?** Click any frame to zoom into its subtree; the breadcrumb keeps the
+  path, `Esc` resets it, and `/` jumps to the search box. Hover gives self time, inclusive
+  time, kind and the hot source site.
+- **When?** A 48-bucket timeline shows how the sampled time moved across the run, with the
+  busiest 10% highlighted. Profiles that carry no timestamps simply omit the section.
+- **Which files and directories?** Self time is rolled up by source file, by directory
+  (project, dependency, runtime) and by exact `file:line` leaf — the fastest route from a
+  percentage to a line of code.
+- **What is the whole shape?** The full-profile panel lists sampling rate, wall clock,
+  stack-depth mean/median/p90, recursion, call-tree size, a data-quality grade with notes,
+  a depth histogram, and inclusive time per frame.
+- **Can I keep it?** Yes. The page is one offline file, embeds its own report JSON, can
+  download that JSON or copy a Markdown summary, and never phones home. `--bundle` adds a
+  deterministic `knuth-eye-profile.zip` with a manifest and SHA-256 for every artifact.
+
+The page is deliberately dense but progressive: the verdict and flamegraph first, then
+tables, then the full profile. Dark mode follows the OS; print styles drop the controls.
+
+The graph never drops data silently. Call-tree subtrees below 0.005% of the profile are
+folded into labelled `(N smaller frames)` bars (critical frames are never folded), so a
+60,000-stack profile still writes a 581 KB page instead of a 9 MB one. Every percentage,
+table and insight still describes the whole profile.
 
 ---
 
@@ -318,6 +361,7 @@ for CI of the tool itself and for seeing the report shape immediately.
 | `--quiet` | off | write artifacts without printing the report |
 | `--open` | off | open `report.html` in the default browser |
 | `--title <text>` | auto | flamegraph title |
+| `--bundle` | off | also write `knuth-eye-profile.zip` with a manifest |
 | `--repeat <n>` | `1` | `run`: profile n times and merge |
 | `--interval-us <n>` | `1000` | `run`: sampling interval in microseconds |
 | `--save-profile` | off | `run`: copy collected cpuprofiles into `<out>/raw` |
@@ -358,22 +402,24 @@ knuth-eye analyze out.folded
 
 ## What it writes
 
-Six artifacts per run, all in `--out`:
+Six artifacts per run, all in `--out`; add `--bundle` for a seventh:
 
 | file | what it is |
 | --- | --- |
-| `flamegraph.svg` | standalone flamegraph: hover for self time, share, kind and site; critical frames outlined |
-| `report.html` | the flamegraph plus a frame filter, the critical table, the coverage set and the slowest stacks |
-| `report.md` | the same report as Markdown |
-| `report.json` | machine-readable report: profile, Knuth model, frames, stacks, artifact names |
+| `flamegraph.svg` | standalone flamegraph: kind colours, hover for self/inclusive time and site, critical frames outlined, timeline strip and quality footer |
+| `report.html` | the interactive profile atlas: zoomable flamegraph, search, timeline, file/directory/hot-line rollups, critical and coverage tables, stacks and the full profile panel |
+| `report.md` | the same report as Markdown, including the new profile detail, quality and inclusive-time sections |
+| `report.json` | machine-readable report: profile, Knuth model, frames, stacks, `insights`, artifact names |
 | `flamegraph.folded` | collapsed stacks for inferno / pprof / any flamegraph tool (1 unit = 1 µs for time, 1 sample otherwise) |
 | `speedscope.json` | drag onto <https://www.speedscope.app> |
+| `knuth-eye-profile.zip` | `--bundle`: all of the above plus `manifest.json` (versions, verdict, byte counts, SHA-256), deflated and reproducible |
 
 `report.json` is the contract for dashboards and bots:
 
 ```json
 {
-  "tool": { "name": "knuth-eye", "version": "0.1.0" },
+  "schema": "knuth-eye/report/1",
+  "tool": { "name": "knuth-eye", "version": "0.2.0" },
   "profile": {
     "unit": "ms",
     "codeTime": 4200.944,
@@ -407,29 +453,59 @@ Six artifacts per run, all in `--out`:
   "warmStacks": [
     { "frames": ["runTests", "normalizeFixtures"], "weight": 1.15, "sharePct": 0.027 }
   ],
+  "insights": {
+    "counts": { "files": 125, "directories": 3, "sites": 125, "unknownFiles": 0, "unknownSelf": 0 },
+    "quality": {
+      "score": 100, "grade": "excellent", "metadataPct": 100, "codePct": 97.086,
+      "runtimePct": 2.914, "unknownPct": 0, "samplingIntervalMs": 1, "samplingHz": 1000,
+      "notes": [{ "level": "info", "text": "25 idle samples (24.3 ms) were excluded; shares describe active code." }]
+    },
+    "timeline": {
+      "durationMs": 4225.276, "bucketMs": 88.027,
+      "hot": { "startPct": 4.167, "endPct": 14.583, "sharePct": 10.496 }
+    },
+    "files": [{ "label": "helpers/fixtures.mjs", "self": 1298.956, "sharePct": 30.921, "frames": 1, "criticalFrames": 1 }],
+    "directories": [{ "name": "test/helpers", "kind": "project", "self": 3581.8, "sharePct": 85.262, "frames": 123 }],
+    "hotSites": [{ "frame": "normalizeFixtures", "site": "fixtures.mjs:118", "self": 1298.956, "sharePct": 30.921, "critical": true }],
+    "inclusive": [{ "name": "runTests", "total": 4200.944, "sharePct": 100, "self": 0, "occurrences": 1 }],
+    "depth": { "mean": 2.971, "median": 3, "p90": 3, "max": 3 },
+    "tree": { "nodes": 133, "leaves": 125, "branches": 8, "maxChildren": 40 },
+    "recursion": { "stacks": 0, "repeatedFrames": 0, "maxRepeat": 0 }
+  },
   "artifacts": {
     "directory": "/abs/path/knuth-eye-out",
     "svg": "flamegraph.svg", "html": "report.html", "markdown": "report.md",
-    "json": "report.json", "folded": "flamegraph.folded", "speedscope": "speedscope.json"
+    "json": "report.json", "folded": "flamegraph.folded", "speedscope": "speedscope.json",
+    "bundle": null
   }
 }
 ```
 
-Frame rows are abbreviated here; the full field-by-field contract, including every frame
-row field and the SVG geometry, is in **[SPEC.md](SPEC.md)**.
+Frame rows and the `insights` arrays are abbreviated here; the full field-by-field contract,
+including every insight field, the zip manifest and the SVG geometry, is in
+**[SPEC.md](SPEC.md)**.
 
 ---
 
-## Reading the flamegraph
+## Reading the atlas
 
-- **Width is inclusive time.** A frame is as wide as all samples that passed through it.
-- **The critical set is outlined in blue** and dimmed labels are still hoverable; the
-  tooltip says self time, share, kind and source site.
-- **Search filters frames by name** in `report.html`; non-matches fade to 15% opacity.
+- **Width is still inclusive time.** A frame is as wide as all samples that passed through
+  it. Click to zoom into a subtree; `Esc` resets; `/` focuses search; `Enter` zooms to the
+  first match.
+- **The critical set is outlined in blue.** Hover reports this frame's self time, its
+  inclusive time, its kind and its hottest source site.
+- **Search dims non-matches but keeps the context visible** (28% opacity), so you can see
+  where a frame sits in the call tree.
+- **The timeline** answers *when*: 48 buckets across the sampled span, with the busiest 10%
+  shaded. V8 and time-based speedscope profiles have timestamps; folded stacks do not.
+- **Files, directories and hot lines** are the same self time grouped three ways. The hot
+  lines table is usually the fastest path from "30.9%" to a specific line.
 - **The tables rank by self time**, because that is the optimizable part. Inclusive time is
-  in the tooltip.
+  in the tooltip, in the full-profile table, and aggregated per frame name in JSON.
 - **The coverage table** answers "how much code do I need for 97%?" — sort-free, already
   in order.
+- **The data-quality panel** tells you when to distrust the percentages: few samples, a
+  coarse interval, missing source metadata, heavy runtime overhead or a diffuse profile.
 
 ---
 
@@ -455,14 +531,17 @@ Measured on this machine (Node 26, Windows):
 
 | workload | result |
 | --- | --- |
-| folded profile, 60,000 stacks × 15 frames | 120 ms parse, 84 ms analyze, 69 MB heap |
+| folded profile, 60,000 stacks × 15 frames | 115 ms parse, 150 ms analyze, 136 ms insights |
+| the same 60k profile, full atlas + bundle | ~4 s, 581 KB HTML, 2.8 MB zip |
 | demo profile (4,200 samples, 125 frames) | ~0.1 s end to end, artifacts included |
-| test suite | 40 tests in ~2 s, including real `run` end-to-end profiles |
+| demo atlas | 127 KB HTML, 55 KB SVG, 48 KB zip with all seven artifacts |
+| test suite | 54 tests in ~2.6 s, including real `run` end-to-end profiles |
 
 Determinism: frame ordering breaks ties by name, the demo profile is generated from fixed
-data, artifact file names are stable, and the JSON contains no timestamps. The same profile
-and options produce the same numbers and the same SVG bytes; only the absolute output
-directory recorded in `report.json` changes when you write somewhere else.
+data, artifact file names are stable, the JSON contains no timestamps, and zip entries use a
+fixed DOS timestamp. The same profile and options produce the same numbers, the same SVG
+bytes and the same zip bytes; only the absolute output directory recorded in `report.json`
+changes when you write somewhere else.
 
 ---
 
@@ -475,7 +554,9 @@ directory recorded in `report.json` changes when you write somewhere else.
 4. **Zero dependencies.** A profiler wrapper should not need a package manager. No
    telemetry, no network, no background processes.
 5. **One analysis object, many renderers.** Console, Markdown, HTML and JSON all read the
-   same numbers, so they cannot drift.
+   same numbers, so they cannot drift. The atlas adds detail, never a second calculation.
+6. **Progressive disclosure.** The verdict is one screen; evidence is one click away. Every
+   chart has a table, every percentage has a site, and every caveat sits next to its claim.
 
 ---
 
@@ -491,6 +572,11 @@ directory recorded in `report.json` changes when you write somewhere else.
   counts.
 - **Tiny profiles are caveated**, not overclaimed: under 10 code frames the verdict is
   indicative.
+- **Timeline needs timestamps.** V8 and time-based speedscope profiles have them; folded
+  stacks do not, so the timeline section is omitted rather than faked.
+- **The atlas is a big HTML file by design**, because it embeds the report, the call tree
+  and the frame metadata. Sub-0.005% subtrees are grouped for the graph, and `--bundle`
+  deflates everything into one small archive.
 - **No server, no storage, no telemetry.** Static files only.
 
 ---
@@ -511,6 +597,15 @@ Yes: Bun writes V8-format cpuprofiles, and `run -- bun ...` collects them like N
 **Can I use it on a profile from another machine?**
 Yes — `analyze` is offline and deterministic. Paths and sites come from the profile.
 
+**How do I share a profile with a teammate?**
+Send `report.html`: it is self-contained and opens offline. For a complete evidence pack,
+run with `--bundle` and send the zip (artifacts plus a manifest with SHA-256 for each file).
+
+**What is the timeline actually measuring?**
+Sample weights placed at their timestamp from the profile timebase, binned into 48 buckets.
+It shows when code time was spent, not wall-clock latency; the busiest 10% window is
+highlighted.
+
 **What about async, I/O and waiting?**
 Samples only cover on-CPU time. A `diffuse` verdict with little code time often means the
 bottleneck is off-CPU; the slowest stacks and the runtime share point you there.
@@ -523,7 +618,7 @@ bottleneck is off-CPU; the slowest stacks and the runtime share point you there.
 ## Tests and layout
 
 ```bash
-npm test          # node --test test/   (40 tests)
+npm test          # node --test test/   (54 tests)
 npm run demo
 npm run profile:bench
 ```
@@ -534,10 +629,13 @@ src/
   args.mjs            option parser (long/short, typed, strict)
   formats.mjs         V8 / speedscope / folded parsers + merge
   analysis.mjs        normalization, trie, ranking, critical/coverage, verdict
-  flamegraph.mjs      standalone SVG renderer
-  report.mjs          console, Markdown, HTML, JSON renderers
+  insights.mjs        timeline, files/directories/hot lines, inclusive, depth, quality
+  flamegraph.mjs      standalone SVG renderer with timeline strip
+  html.mjs            the self-contained interactive profile atlas
+  report.mjs          console, Markdown and JSON renderers
   compare.mjs         baseline diff and PASS/FAIL formatting
-  artifacts.mjs       artifact writing (SVG, HTML, MD, JSON, folded, speedscope)
+  zip.mjs             deterministic deflate zip writer for --bundle
+  artifacts.mjs       artifact writing (SVG, HTML, MD, JSON, folded, speedscope, zip)
   run.mjs             V8 --cpu-prof wrapper for node/bun
   demo.mjs            deterministic synthetic profile
   util.mjs            formatting, display-column widths, escaping
@@ -545,10 +643,13 @@ test/                 analysis, formats, flamegraph, compare, CLI end-to-end
 bench/                small workloads used by the demo/tests
 ```
 
-Tests cover: all three input formats, merging rules, ordering and tie-breaks, critical and
-coverage math, attribution, verdicts and caveats, SVG geometry and escaping (including
-CJK labels), the JSON contract, `--top`, compare semantics, save-profile safety, cross-unit
-refusal, and real `run` end-to-end profiles of node and `node --test` children.
+Tests cover: all three input formats and their timelines, merging rules, ordering and
+tie-breaks, critical and coverage math, attribution, verdicts and caveats, file/directory/
+hot-line rollups, inclusive time, depth and recursion, quality diagnostics, SVG geometry and
+escaping (including CJK labels), the HTML shell (embedded data, no external requests), the
+JSON contract, zip round-trip and reproducibility, `--top`, compare semantics, save-profile
+safety, cross-unit refusal, and real `run` end-to-end profiles of node and `node --test`
+children.
 
 ---
 

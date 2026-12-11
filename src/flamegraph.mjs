@@ -10,11 +10,24 @@ function fix(value) {
   return String(rounded);
 }
 
-function frameFill(name, depth) {
+function hashHue(name) {
   let hash = 0;
   for (const character of name) {
     hash = (Math.imul(hash, 31) + character.codePointAt(0)) >>> 0;
   }
+  return hash;
+}
+
+function frameFill(name, depth, kind) {
+  if (kind === 'runtime') {
+    const lightness = Math.max(72, 92 - depth * 3);
+    return `hsl(205, 32%, ${lightness}%)`;
+  }
+  if (kind === 'unknown') {
+    const lightness = Math.max(72, 92 - depth * 3);
+    return `hsl(38, 16%, ${lightness}%)`;
+  }
+  const hash = hashHue(name);
   const hue = 8 + (hash % 44);
   const saturation = 58 + (hash % 22);
   const lightness = Math.max(70, 93 - depth * 4);
@@ -38,16 +51,53 @@ function tooltipFor(node, analysis, aggregatesByName) {
   }
   const aggregate = aggregatesByName.get(node.name);
   const lines = [node.name];
-  if (aggregate) {
-    lines.push(`self ${fmtDuration(aggregate.self, analysis.unit)} (${fmtPct(aggregate.sharePct)} of code time)`);
-    lines.push(`kind ${aggregate.kind}`);
-    if (aggregate.site && aggregate.site.label) lines.push(`site ${aggregate.site.label}`);
-  }
-  lines.push(`this frame and below ${fmtDuration(node.total, analysis.unit)}`);
+  lines.push(`self ${fmtDuration(node.self, analysis.unit)} (${fmtPct((node.self / analysis.total) * 100)} of code time)`);
+  if (aggregate && aggregate.kind) lines.push(`kind ${aggregate.kind}`);
+  if (aggregate && aggregate.site && aggregate.site.label) lines.push(`site (hottest) ${aggregate.site.label}`);
+  lines.push(`this frame and below ${fmtDuration(node.total, analysis.unit)} (${fmtPct((node.total / analysis.total) * 100)})`);
   return lines.join('\n');
 }
 
+function timelineMarkup(insights, analysis, usable) {
+  if (!insights || !insights.timeline) return { top: null, markup: [] };
+  const timeline = insights.timeline;
+  const top = HEADER_H + (Math.max(analysis.maxDepth, 1) + 1) * ROW_H + 12;
+  const barsTop = top + 16;
+  const maxBar = 26;
+  const peak = Math.max(...timeline.buckets.map((bucket) => bucket.sharePct), 0.0001);
+  const barWidth = usable / timeline.buckets.length;
+  const markup = [];
+  markup.push(
+    `<text class="small" x="${PAD_X}" y="${top + 9}">${escapeXml(
+      truncateColumns(
+        `timeline  -  ${timeline.buckets.length} buckets over ${fmtDuration(timeline.durationMs, 'ms')} of sampled code  -  the busiest ${fmtPctOption(
+          Math.round((timeline.hot.endPct - timeline.hot.startPct) * 10) / 10,
+        )}% of the run holds ${fmtPct(timeline.hot.sharePct)} of the samples`,
+        Math.floor((usable - 4) / 6.6),
+      ),
+    )}</text>`,
+  );
+  const hotX = PAD_X + usable * (timeline.hot.startPct / 100);
+  const hotWidth = usable * ((timeline.hot.endPct - timeline.hot.startPct) / 100);
+  markup.push(
+    `<rect x="${fix(hotX)}" y="${barsTop - 3}" width="${fix(hotWidth)}" height="${maxBar + 6}" fill="#0b5cad" fill-opacity="0.08"/>`,
+  );
+  for (const bucket of timeline.buckets) {
+    const height = Math.max(1, (bucket.sharePct / peak) * maxBar);
+    markup.push(
+      `<rect x="${fix(PAD_X + bucket.index * barWidth)}" y="${fix(barsTop + maxBar - height)}" width="${fix(Math.max(0.8, barWidth - 1))}" height="${fix(height)}" fill="#c2410c" fill-opacity="0.78"><title>${escapeXml(
+        `${fmtDuration(bucket.startMs, 'ms')}  -  ${fmtPct(bucket.sharePct)} of samples`,
+      )}</title></rect>`,
+    );
+  }
+  markup.push(
+    `<line x1="${PAD_X}" y1="${barsTop + maxBar + 1}" x2="${PAD_X + usable}" y2="${barsTop + maxBar + 1}" stroke="#e0d3c3" stroke-width="1"/>`,
+  );
+  return { top, height: 52, markup };
+}
+
 export function renderFlamegraph(analysis, options = {}) {
+  const insights = options.insights ?? null;
   const width = Math.round(clamp(Number(options.width) || 1200, 480, 8000));
   const title = options.title || 'Flamegraph - where the time went';
   const subtitle = options.subtitle || '';
@@ -73,8 +123,10 @@ export function renderFlamegraph(analysis, options = {}) {
 
   const maxDepth = Math.max(analysis.maxDepth, 1);
   const bodyHeight = (maxDepth + 1) * ROW_H;
-  const footerTop = HEADER_H + bodyHeight + 16;
-  const height = footerTop + 66;
+  const timeline = timelineMarkup(insights, analysis, usable);
+  const graphBottom = HEADER_H + bodyHeight;
+  const footerTop = graphBottom + (timeline.top !== null ? timeline.height + 12 : 16);
+  const height = footerTop + 86;
 
   const criticalNames = new Set(analysis.critical.map((frame) => frame.name));
   const aggregatesByName = new Map(analysis.frames.map((frame) => [frame.name, frame]));
@@ -83,16 +135,18 @@ export function renderFlamegraph(analysis, options = {}) {
   const walk = (node) => {
     const isRoot = node === root;
     const critical = !isRoot && criticalNames.has(node.name);
+    const aggregate = isRoot ? null : aggregatesByName.get(node.name);
+    const kind = aggregate ? aggregate.kind : 'unknown';
     const y = HEADER_H + node.depth * ROW_H + 1;
     if (node.width >= 0.5) {
-      const fill = isRoot ? '#ded4c8' : frameFill(node.name, node.depth);
+      const fill = isRoot ? '#ded4c8' : frameFill(node.name, node.depth, kind);
       const stroke = critical ? '#0b5cad' : '#4b3a2c';
       const strokeWidth = critical ? '1.5' : '0.6';
       const strokeOpacity = critical ? '1' : '0.45';
       const label = labelText(node.name, node.width);
       const labelY = HEADER_H + node.depth * ROW_H + 13;
       markup.push(
-        `<g class="frame" data-name="${escapeXml(node.name)}"${critical ? ' data-critical="1"' : ''}>` +
+        `<g class="frame" data-name="${escapeXml(node.name)}" data-kind="${escapeXml(kind)}"${critical ? ' data-critical="1"' : ''}>` +
           `<rect x="${fix(node.x)}" y="${y}" width="${fix(node.width)}" height="${ROW_H - 2}" rx="1" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}" stroke-opacity="${strokeOpacity}">` +
           `<title>${escapeXml(tooltipFor(node, analysis, aggregatesByName))}</title>` +
           '</rect>' +
@@ -121,6 +175,14 @@ export function renderFlamegraph(analysis, options = {}) {
     `hover a frame for self time, share and site  -  blue outline = the critical ${fmtPctOption(analysis.criticalPct)}%${analysis.excluded.idleCount ? `  -  ${fmtCount(analysis.excluded.idleCount)} idle samples excluded` : ''}${note ? `  -  ${note}` : ''}`,
     maxColumnsSmall,
   );
+  const qualityLine = insights
+    ? truncateColumns(
+        `${fmtCount(insights.counts.files)} files  -  ${
+          insights.sampling.intervalMs === null ? 'sampling unknown' : `~${insights.sampling.intervalMs.toFixed(2)} ms sampling`
+        }  -  quality ${insights.quality.grade} ${insights.quality.score}/100  -  ${fmtCount(insights.counts.sites)} hot lines`,
+        maxColumnsSmall,
+      )
+    : '';
 
   const quote = truncateColumns(
     '"We should forget about small efficiencies, say about 97% of the time: premature optimization is the root of all evil." - Donald E. Knuth, 1974',
@@ -152,11 +214,15 @@ export function renderFlamegraph(analysis, options = {}) {
     `<text class="h2" x="${PAD_X}" y="76">${escapeXml(criticalLine)}</text>`,
     `<text class="small" x="${PAD_X}" y="94">${escapeXml(noteLine)}</text>`,
     ...markup,
+    ...timeline.markup,
     `<rect x="${PAD_X}" y="${footerTop + 4}" width="12" height="12" rx="1" fill="#f2b071" stroke="#4b3a2c" stroke-width="0.6"/>`,
     `<text class="small" x="${PAD_X + 20}" y="${footerTop + 14}">frame  -  width is time; hover for self time and site; leaf = where the samples landed</text>`,
     `<rect x="${PAD_X}" y="${footerTop + 24}" width="12" height="12" rx="1" fill="#fffaf4" stroke="#0b5cad" stroke-width="1.5"/>`,
     `<text class="small" x="${PAD_X + 20}" y="${footerTop + 34}">${escapeXml(legendCritical)}</text>`,
-    `<text class="quote" x="${PAD_X}" y="${footerTop + 54}">${escapeXml(quote)}</text>`,
+    qualityLine ? `<text class="small" x="${PAD_X}" y="${footerTop + 52}">${escapeXml(qualityLine)}</text>` : '',
+    `<text class="quote" x="${PAD_X}" y="${footerTop + (qualityLine ? 72 : 56)}">${escapeXml(quote)}</text>`,
     '</svg>',
-  ].join('\n');
+  ]
+    .filter(Boolean)
+    .join('\n');
 }

@@ -1,6 +1,6 @@
 {
   "name": "knuth-eye",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Find the critical 3% of slow code - in the eye of Knuth - from a flamegraph.",
   "type": "module",
@@ -26,6 +26,7 @@
   "files": [
     "bin",
     "src",
+    "docs",
     "README.md",
     "SPEC.md",
     "LICENSE"

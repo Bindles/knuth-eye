@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { inflateRawSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -29,6 +30,40 @@ function readJson(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
 
+function readZipEntries(buffer) {
+  let end = -1;
+  for (let index = buffer.length - 22; index >= 0; index -= 1) {
+    if (buffer.readUInt32LE(index) === 0x06054b50) {
+      end = index;
+      break;
+    }
+  }
+  assert.ok(end >= 0, 'zip has an end-of-central-directory record');
+  const count = buffer.readUInt16LE(end + 10);
+  let cursor = buffer.readUInt32LE(end + 16);
+  const entries = [];
+  for (let index = 0; index < count; index += 1) {
+    assert.equal(buffer.readUInt32LE(cursor), 0x02014b50);
+    const method = buffer.readUInt16LE(cursor + 10);
+    const compressedSize = buffer.readUInt32LE(cursor + 20);
+    const size = buffer.readUInt32LE(cursor + 24);
+    const nameLength = buffer.readUInt16LE(cursor + 28);
+    const extraLength = buffer.readUInt16LE(cursor + 30);
+    const commentLength = buffer.readUInt16LE(cursor + 32);
+    const localOffset = buffer.readUInt32LE(cursor + 42);
+    const name = buffer.toString('utf8', cursor + 46, cursor + 46 + nameLength);
+    const localNameLength = buffer.readUInt16LE(localOffset + 26);
+    const localExtraLength = buffer.readUInt16LE(localOffset + 28);
+    const start = localOffset + 30 + localNameLength + localExtraLength;
+    const payload = buffer.subarray(start, start + compressedSize);
+    const data = method === 8 ? inflateRawSync(payload) : payload;
+    assert.equal(data.length, size, `${name} unpacks to its recorded size`);
+    entries.push({ name, data });
+    cursor += 46 + nameLength + extraLength + commentLength;
+  }
+  return entries;
+}
+
 test('demo writes every artifact and a sane analysis', (t) => {
   const out = path.join(tempDir(t), 'demo-out');
   const result = runCli(['demo', '-o', out, '--quiet']);
@@ -39,6 +74,7 @@ test('demo writes every artifact and a sane analysis', (t) => {
   }
 
   const report = readJson(path.join(out, 'report.json'));
+  assert.equal(report.schema, 'knuth-eye/report/1');
   assert.equal(report.tool.name, 'knuth-eye');
   assert.equal(report.profile.unit, 'ms');
   assert.equal(report.profile.codeFrames, 125);
@@ -56,7 +92,32 @@ test('demo writes every artifact and a sane analysis', (t) => {
   assert.equal(report.artifacts.svg, 'flamegraph.svg');
   assert.equal(report.artifacts.html, 'report.html');
   assert.equal(report.artifacts.json, 'report.json');
+  assert.equal(report.artifacts.bundle, null);
   assert.ok(fs.existsSync(path.join(report.artifacts.directory, report.artifacts.speedscope)));
+
+  assert.equal(report.insights.counts.files, 125);
+  assert.equal(report.insights.files[0].label, 'helpers/fixtures.mjs');
+  assert.equal(report.insights.files[0].sharePct, 30.921);
+  assert.equal(report.insights.directories[0].name, 'test/helpers');
+  assert.equal(report.insights.hotSites[0].frame, 'normalizeFixtures');
+  assert.equal(report.insights.hotSites[0].site, 'fixtures.mjs:118');
+  assert.equal(report.insights.inclusive[0].sharePct, 100);
+  assert.equal(report.insights.depth.median, 3);
+  assert.equal(report.insights.tree.nodes, 133);
+  assert.equal(report.insights.recursion.stacks, 0);
+  assert.equal(report.insights.quality.grade, 'excellent');
+  assert.equal(report.insights.timeline.buckets.length, 48);
+  assert.equal(report.insights.timeline.durationMs > 4000, true);
+
+  const html = fs.readFileSync(path.join(out, 'report.html'), 'utf8');
+  assert.ok(html.includes('id="knuth-data"'));
+  assert.ok(html.includes('id="report-data"'));
+  assert.ok(html.includes('Where the time went'));
+  assert.ok(html.includes('Full profile'));
+  assert.ok(html.includes('Timeline'));
+  assert.ok(html.includes('Download JSON'));
+  assert.equal(html.includes('<script src='), false, 'the report loads no external scripts');
+  assert.equal(html.includes('<link rel="stylesheet"'), false, 'the report loads no external styles');
 
   const svg = fs.readFileSync(path.join(out, 'flamegraph.svg'), 'utf8');
   assert.ok(svg.includes('<svg '));
@@ -71,6 +132,35 @@ test('demo writes every artifact and a sane analysis', (t) => {
   assert.equal(speedscope.profiles[0].samples.length, speedscope.profiles[0].weights.length);
   assert.ok(speedscope.profiles[0].frames === undefined);
   assert.ok(speedscope.shared.frames.length > 0);
+});
+
+test('--bundle packs every artifact into a deterministic archive', (t) => {
+  const out = path.join(tempDir(t), 'bundle-out');
+  const first = runCli(['demo', '-o', out, '--quiet', '--bundle']);
+  assert.equal(first.status, 0, first.stderr);
+
+  const report = readJson(path.join(out, 'report.json'));
+  assert.equal(report.artifacts.bundle, 'knuth-eye-profile.zip');
+  const zipFile = path.join(out, 'knuth-eye-profile.zip');
+  const bytes = fs.readFileSync(zipFile);
+  const entries = readZipEntries(bytes);
+  assert.deepEqual(
+    entries.map((entry) => entry.name),
+    ['flamegraph.svg', 'report.html', 'report.md', 'report.json', 'flamegraph.folded', 'speedscope.json', 'manifest.json'],
+  );
+  const manifest = JSON.parse(entries.find((entry) => entry.name === 'manifest.json').data.toString('utf8'));
+  assert.equal(manifest.schema, 'knuth-eye/bundle/1');
+  assert.equal(manifest.tool.version, '0.2.0');
+  assert.equal(manifest.knuth.verdict, 'mostly');
+  assert.equal(manifest.files.length, 6);
+  assert.equal(manifest.files.every((file) => /^[0-9a-f]{64}$/.test(file.sha256)), true);
+
+  const reportEntry = entries.find((entry) => entry.name === 'report.json').data.toString('utf8');
+  assert.equal(reportEntry, fs.readFileSync(path.join(out, 'report.json'), 'utf8'));
+
+  const second = runCli(['demo', '-o', out, '--quiet', '--bundle']);
+  assert.equal(second.status, 0, second.stderr);
+  assert.deepEqual(fs.readFileSync(zipFile), bytes, 'the same inputs produce the same zip bytes');
 });
 
 test('analyze emits JSON and expands globs', (t) => {
@@ -134,13 +224,13 @@ test('analyze prints the report and rejects bad usage', (t) => {
   const topMarkdown = fs.readFileSync(path.join(directory, 'top-out', 'report.md'), 'utf8');
   assert.ok(topMarkdown.includes('2 more critical frames are in report.html and report.json'));
   const topHtml = fs.readFileSync(path.join(directory, 'top-out', 'report.html'), 'utf8');
-  assert.ok(topHtml.includes('critical table: showing the top 2, 2 more in report.json'));
+  assert.ok(topHtml.includes('Showing the top 2; all 4 are in report.json'));
 
   assert.equal(runCli(['analyze']).status, 2);
   assert.equal(runCli(['analyze', '--bogus', 'x']).status, 2);
   assert.equal(runCli(['analyze', 'no-such-file.cpuprofile']).status, 2);
-  assert.equal(runCli(['--version']).stdout.trim(), '0.1.0');
-  assert.equal(runCli(['check', '--version']).stdout.trim(), '0.1.0');
+  assert.equal(runCli(['--version']).stdout.trim(), '0.2.0');
+  assert.equal(runCli(['check', '--version']).stdout.trim(), '0.2.0');
   assert.equal(runCli(['help']).status, 0);
 });
 

@@ -1,9 +1,14 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { knuthVerdict } from './analysis.mjs';
 import { renderFlamegraph } from './flamegraph.mjs';
-import { htmlReport, jsonReport, markdownReport } from './report.mjs';
+import { htmlReport } from './html.mjs';
+import { jsonReport, markdownReport } from './report.mjs';
+import { createZip } from './zip.mjs';
+import { VERSION } from './version.mjs';
 
-const FILES = {
+export const FILES = {
   svg: 'flamegraph.svg',
   html: 'report.html',
   md: 'report.md',
@@ -12,11 +17,10 @@ const FILES = {
   speedscope: 'speedscope.json',
 };
 
-function artifactPaths(outDir) {
-  const resolved = path.resolve(outDir);
-  const files = {};
-  for (const [key, name] of Object.entries(FILES)) files[key] = path.join(resolved, name);
-  return { outDir: resolved, files };
+const BUNDLE = 'knuth-eye-profile.zip';
+
+export function artifactNames(bundle = false) {
+  return bundle ? { ...FILES, bundle: BUNDLE } : { ...FILES };
 }
 
 export function foldedText(analysis) {
@@ -69,8 +73,51 @@ export function speedscopeText(analysis) {
   );
 }
 
+function writeBundle(target, names, outDir, meta, analysis, insights) {
+  const entries = [];
+  const files = [];
+  for (const [key, name] of Object.entries(names)) {
+    if (key === 'bundle') continue;
+    const data = fs.readFileSync(path.join(outDir, name));
+    entries.push({ name, data });
+    files.push({ name, bytes: data.length, sha256: crypto.createHash('sha256').update(data).digest('hex') });
+  }
+  const manifest = {
+    schema: 'knuth-eye/bundle/1',
+    tool: { name: 'knuth-eye', version: VERSION },
+    source: meta.sourceLabel,
+    format: meta.formatLabel,
+    note: meta.note ?? null,
+    profile: {
+      unit: analysis.unit,
+      codeTime: analysis.total,
+      samples: analysis.sampleCount,
+      codeFrames: analysis.frameCount,
+      maxDepth: analysis.maxDepth,
+    },
+    knuth: {
+      verdict: knuthVerdict(analysis).code,
+      criticalPct: analysis.criticalPct,
+      criticalFrames: analysis.critical.length,
+      criticalTimePct: analysis.criticalTimePct,
+      coveragePct: analysis.coveragePct,
+      coverageFrames: analysis.knuth.length,
+    },
+    quality: insights ? { grade: insights.quality.grade, score: insights.quality.score } : null,
+    files,
+  };
+  entries.push({ name: 'manifest.json', data: Buffer.from(`${JSON.stringify(manifest, null, 2)}\n`, 'utf8') });
+  fs.writeFileSync(target, createZip(entries));
+  return manifest;
+}
+
 export function writeArtifacts(analysis, meta, options = {}) {
-  const { outDir, files } = artifactPaths(options.outDir ?? 'knuth-eye-out');
+  const outDir = path.resolve(options.outDir ?? 'knuth-eye-out');
+  const insights = options.insights;
+  if (!insights) throw new Error('writeArtifacts needs insights');
+  const names = artifactNames(Boolean(options.bundle));
+  const files = {};
+  for (const [key, name] of Object.entries(names)) files[key] = path.join(outDir, name);
   fs.mkdirSync(outDir, { recursive: true });
 
   const svg = renderFlamegraph(analysis, {
@@ -78,15 +125,25 @@ export function writeArtifacts(analysis, meta, options = {}) {
     title: options.title,
     subtitle: meta.sourceLabel,
     note: meta.note,
+    insights,
   });
-  const json = jsonReport(analysis, meta, { directory: outDir, files: FILES });
+  const json = jsonReport(analysis, meta, { directory: outDir, names }, insights);
+  const markdown = markdownReport(analysis, meta, { top: options.top, insights });
+  const html = htmlReport(analysis, meta, {
+    top: options.top,
+    insights,
+    reportJson: json,
+    bundle: Boolean(options.bundle),
+  });
 
   fs.writeFileSync(files.svg, `${svg}\n`, 'utf8');
-  fs.writeFileSync(files.html, htmlReport(analysis, meta, svg, { top: options.top }), 'utf8');
-  fs.writeFileSync(files.md, markdownReport(analysis, meta, { top: options.top }), 'utf8');
+  fs.writeFileSync(files.html, html, 'utf8');
+  fs.writeFileSync(files.md, markdown, 'utf8');
   fs.writeFileSync(files.json, `${JSON.stringify(json, null, 2)}\n`, 'utf8');
   fs.writeFileSync(files.folded, foldedText(analysis), 'utf8');
   fs.writeFileSync(files.speedscope, `${speedscopeText(analysis)}\n`, 'utf8');
 
-  return { outDir, files, svg, json };
+  if (options.bundle) writeBundle(files.bundle, names, outDir, meta, analysis, insights);
+
+  return { outDir, files, names, svg, json };
 }

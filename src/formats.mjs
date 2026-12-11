@@ -73,14 +73,19 @@ export function parseV8Profile(json, source = '') {
   if (samples.length > 0) {
     const deltas = Array.isArray(json.timeDeltas) && json.timeDeltas.length === samples.length ? json.timeDeltas : null;
     const uniform = spanMs > 0 ? spanMs / samples.length : 1;
+    let clock = 0;
+    let timed = deltas !== null;
     for (let index = 0; index < samples.length; index += 1) {
-      const frames = stackFor(samples[index]);
-      if (!frames.length) continue;
       const weight = deltas && Number.isFinite(deltas[index]) ? deltas[index] / 1000 : uniform;
       if (!(weight > 0)) continue;
-      stacks.push({ frames, weight });
+      const at = deltas ? clock : null;
+      if (deltas) clock += weight;
+      const frames = stackFor(samples[index]);
+      if (!frames.length) continue;
+      stacks.push({ frames, weight, at });
     }
     if (!stacks.length) {
+      timed = false;
       for (let index = 0; index < samples.length; index += 1) {
         const frames = stackFor(samples[index]);
         if (!frames.length) continue;
@@ -92,7 +97,7 @@ export function parseV8Profile(json, source = '') {
       format: 'v8',
       unit: 'ms',
       stacks,
-      meta: { format: 'v8', sources: [source].filter(Boolean), wallMs: spanMs, samples: samples.length },
+      meta: { format: 'v8', sources: [source].filter(Boolean), wallMs: spanMs, samples: samples.length, timed },
     };
   }
 
@@ -110,7 +115,7 @@ export function parseV8Profile(json, source = '') {
     format: 'v8',
     unit: 'ms',
     stacks,
-    meta: { format: 'v8', sources: [source].filter(Boolean), wallMs: spanMs, samples: totalHits, estimated: true },
+    meta: { format: 'v8', sources: [source].filter(Boolean), wallMs: spanMs, samples: totalHits, estimated: true, timed: false },
   };
 }
 
@@ -120,6 +125,8 @@ export function parseSpeedscope(json, source = '') {
   const stacks = [];
   const units = new Set();
   let sampleCount = 0;
+  let timed = false;
+  let wallMs = 0;
 
   for (const profile of profiles) {
     if (!profile || typeof profile !== 'object') continue;
@@ -133,25 +140,30 @@ export function parseSpeedscope(json, source = '') {
       const weights = Array.isArray(profile.weights) ? profile.weights : null;
       const start = Number(profile.startValue ?? 0);
       const end = Number(profile.endValue ?? 0);
+      let clock = 0;
       for (let index = 0; index < samples.length; index += 1) {
         const indexes = samples[index];
-        if (!Array.isArray(indexes)) continue;
+        const raw = weights && Number.isFinite(weights[index]) ? weights[index] : end > start ? (end - start) / samples.length : 1;
+        const weight = factor === null ? raw : raw * factor;
+        const at = factor === null ? null : clock * factor;
+        clock += raw;
+        if (!(weight > 0) || !Array.isArray(indexes)) continue;
         const stackRefs = indexes.map((frameIndex) => refs[frameIndex]).filter(Boolean);
         if (!stackRefs.length) continue;
-        let weight = weights && Number.isFinite(weights[index]) ? weights[index] : end > start ? (end - start) / samples.length : 1;
-        if (factor !== null) weight *= factor;
-        if (!(weight > 0)) continue;
-        stacks.push({ frames: stackRefs, weight });
+        stacks.push({ frames: stackRefs, weight, at });
         sampleCount += 1;
+        if (factor !== null) timed = true;
       }
       units.add(factor === null ? 'samples' : 'ms');
+      if (factor !== null && end > start) wallMs += (end - start) * factor;
       continue;
     }
 
     if (profile.type === 'evented') {
       const events = Array.isArray(profile.events) ? profile.events : [];
       const open = [];
-      let last = events.length ? Number(events[0].at ?? 0) : 0;
+      const base = events.length ? Number(events[0].at ?? 0) : 0;
+      let last = base;
       for (const event of events) {
         if (!event) continue;
         const at = Number(event.at ?? 0);
@@ -159,10 +171,10 @@ export function parseSpeedscope(json, source = '') {
         if (dt > 0 && open.length > 0) {
           const stackRefs = open.map((frameIndex) => refs[frameIndex]).filter(Boolean);
           if (stackRefs.length) {
-            let weight = dt;
-            if (factor !== null) weight *= factor;
-            stacks.push({ frames: stackRefs, weight });
+            const weight = factor === null ? dt : dt * factor;
+            stacks.push({ frames: stackRefs, weight, at: factor === null ? null : (last - base) * factor });
             sampleCount += 1;
+            if (factor !== null) timed = true;
           }
         }
         last = at;
@@ -175,6 +187,10 @@ export function parseSpeedscope(json, source = '') {
         }
       }
       units.add(factor === null ? 'samples' : 'ms');
+      if (factor !== null && events.length) {
+        const finish = Number(events[events.length - 1].at ?? base);
+        wallMs += Math.max(0, (finish - base) * factor);
+      }
       continue;
     }
 
@@ -187,7 +203,7 @@ export function parseSpeedscope(json, source = '') {
     format: 'speedscope',
     unit: units.has('ms') ? 'ms' : 'samples',
     stacks,
-    meta: { format: 'speedscope', sources: [source].filter(Boolean), samples: sampleCount },
+    meta: { format: 'speedscope', sources: [source].filter(Boolean), samples: sampleCount, timed, wallMs },
   };
 }
 
@@ -231,7 +247,7 @@ export function parseFolded(text, source = '') {
     format: 'folded',
     unit: 'samples',
     stacks,
-    meta: { format: 'folded', sources: [source].filter(Boolean), samples: stacks.length, skippedLines: skipped },
+    meta: { format: 'folded', sources: [source].filter(Boolean), samples: stacks.length, skippedLines: skipped, timed: false },
   };
 }
 
@@ -271,8 +287,21 @@ export function loadProfiles(filePaths) {
   if (units.size > 1) {
     throw new UsageError(`cannot merge profiles with different units (${[...units].join(', ')}): pass one kind of profile at a time`);
   }
+  const timed = parts.every((part) => part.meta.timed === true);
   const stacks = [];
-  for (const part of parts) for (const stack of part.stacks) stacks.push(stack);
+  let shift = 0;
+  for (const part of parts) {
+    let partEnd = 0;
+    for (const stack of part.stacks) {
+      if (timed) {
+        stacks.push({ frames: stack.frames, weight: stack.weight, at: stack.at + shift });
+        if (stack.at + stack.weight > partEnd) partEnd = stack.at + stack.weight;
+      } else {
+        stacks.push({ frames: stack.frames, weight: stack.weight });
+      }
+    }
+    shift += partEnd;
+  }
   const wallMs = parts.reduce((total, part) => total + (part.meta.wallMs || 0), 0);
   return {
     format: 'merged',
@@ -282,6 +311,7 @@ export function loadProfiles(filePaths) {
       format: 'merged',
       sources: filePaths.slice(),
       wallMs,
+      timed,
       parts: parts.map((part) => part.meta),
     },
   };

@@ -4,6 +4,7 @@ import { spawn } from 'node:child_process';
 import { parseArgs } from './args.mjs';
 import { UsageError } from './errors.mjs';
 import { analyze } from './analysis.mjs';
+import { buildInsights } from './insights.mjs';
 import { loadProfiles } from './formats.mjs';
 import { writeArtifacts } from './artifacts.mjs';
 import { consoleReport } from './report.mjs';
@@ -46,6 +47,7 @@ options
       --quiet              write artifacts without printing the report
       --open               open report.html when done
       --title <text>       flamegraph title
+      --bundle             pack every artifact into knuth-eye-profile.zip
 
 run options
       --repeat <n>         run the command n times and merge the profiles (default 1)
@@ -92,6 +94,7 @@ const COMMON = {
   json: { type: 'boolean', default: false },
   quiet: { type: 'boolean', default: false },
   open: { type: 'boolean', default: false },
+  bundle: { type: 'boolean', default: false },
   title: { type: 'string' },
   'include-idle': { type: 'boolean', default: false },
   'collapse-internals': { type: 'boolean', default: true },
@@ -185,9 +188,15 @@ function analysisOptions(unit, options) {
 function analyzeFiles(files, options) {
   const loaded = loadProfiles(files);
   const analysis = analyze(loaded.stacks, analysisOptions(loaded.unit, options));
+  const insights = buildInsights(analysis, {
+    wallMs: loaded.meta.wallMs || 0,
+    format: loaded.format,
+    parts: loaded.meta.parts?.length ?? 1,
+  });
   return {
     loaded,
     analysis,
+    insights,
     meta: {
       files,
       fileCount: files.length,
@@ -244,21 +253,24 @@ function printArtifacts(written) {
   const dim = (text) => (color ? `\x1b[2m${text}\x1b[0m` : text);
   const names = Object.values(written.files).map((file) => path.basename(file));
   process.stdout.write(`${bold('artifacts')}  ${displayPath(written.outDir)}\n`);
-  process.stdout.write(`  ${names.join('  ')}\n`);
-  process.stdout.write(dim('  report.html has the flamegraph + tables; drag speedscope.json onto https://www.speedscope.app\n'));
+  process.stdout.write(`  ${names.slice(0, 6).join('  ')}\n`);
+  if (names.length > 6) process.stdout.write(`  ${names.slice(6).join('  ')}\n`);
+  process.stdout.write(dim('  report.html is a self-contained atlas; --bundle adds knuth-eye-profile.zip\n'));
 }
 
-function finish(analysis, meta, options) {
+function finish(analysis, meta, options, insights) {
   const written = writeArtifacts(analysis, meta, {
     outDir: options.out,
     width: options.width,
     title: options.title,
     top: options.top,
+    bundle: options.bundle,
+    insights,
   });
   if (options.json) {
     process.stdout.write(`${JSON.stringify(written.json, null, 2)}\n`);
   } else if (!options.quiet) {
-    process.stdout.write(`${consoleReport(analysis, meta, { color: colorEnabled(), top: options.top })}\n\n`);
+    process.stdout.write(`${consoleReport(analysis, meta, { color: colorEnabled(), top: options.top, insights })}\n\n`);
     printArtifacts(written);
   }
   if (options.open) openInBrowser(written.files.html);
@@ -279,8 +291,8 @@ async function analyzeCommand(rest) {
     throw new UsageError('analyze needs at least one profile: .cpuprofile, speedscope JSON or folded stacks');
   }
   validateCommon(options);
-  const { analysis, meta } = analyzeFiles(inputs, options);
-  finish(analysis, meta, options);
+  const { analysis, insights, meta } = analyzeFiles(inputs, options);
+  finish(analysis, meta, options, insights);
   return 0;
 }
 
@@ -297,14 +309,14 @@ async function demoCommand(rest) {
   validateCommon(options);
   const outDir = path.resolve(options.out ?? 'knuth-eye-out');
   const profile = createDemoProfile(outDir);
-  const { analysis, meta } = analyzeFiles([profile], options);
+  const { analysis, insights, meta } = analyzeFiles([profile], options);
   const demoMeta = {
     ...meta,
     sourceLabel: 'demo: synthetic test-suite profile',
     formatLabel: 'V8 cpuprofile (synthetic, deterministic)',
     note: 'synthetic data: generated to exercise knuth-eye, not measured from your code',
   };
-  finish(analysis, demoMeta, options);
+  finish(analysis, demoMeta, options, insights);
   return 0;
 }
 
@@ -379,7 +391,7 @@ async function runCommand(rest) {
       );
     }
 
-    const { analysis, meta } = analyzeFiles(collected.profiles, options);
+    const { analysis, insights, meta } = analyzeFiles(collected.profiles, options);
     const runMeta = {
       ...meta,
       files: savedFiles,
@@ -387,7 +399,7 @@ async function runCommand(rest) {
       sourceLabel: `run: ${command.join(' ')}`,
       note: options.repeat > 1 ? `${options.repeat} runs merged` : null,
     };
-    finish(analysis, runMeta, options);
+    finish(analysis, runMeta, options, insights);
 
     if (options['save-profile']) {
       const line = `raw profiles  ${displayPath(rawDir)}  (${fmtCount(savedFiles.length)} cpuprofile${savedFiles.length === 1 ? '' : 's'} for check --baseline)`;

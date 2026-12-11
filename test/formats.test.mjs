@@ -42,11 +42,31 @@ test('V8 profiles use samples and timeDeltas, and skip the root frame', () => {
   assert.equal(parsed.stacks.length, 3, 'the zero-weight first sample is skipped');
   assert.deepEqual(parsed.stacks[0].frames.map((frame) => frame.name), ['main', 'hot']);
   assert.equal(parsed.stacks[0].weight, 2);
+  assert.equal(parsed.stacks[0].at, 0);
   assert.equal(parsed.stacks[1].weight, 1);
+  assert.equal(parsed.stacks[1].at, 2);
+  assert.equal(parsed.stacks[2].at, 3);
+  assert.equal(parsed.meta.timed, true);
   assert.deepEqual(parsed.stacks[2].frames, [
     { name: '(idle)', url: '', line: -1 },
   ]);
   assert.equal(parsed.meta.samples, 4);
+});
+
+test('V8 sample times keep advancing across stacks that cannot be resolved', () => {
+  const profile = {
+    startTime: 0,
+    endTime: 2000,
+    nodes: [
+      { id: 1, callFrame: { functionName: '(root)', url: '', lineNumber: -1 }, children: [2] },
+      { id: 2, callFrame: { functionName: 'work', url: 'file:///a.mjs', lineNumber: 0 }, hitCount: 1 },
+    ],
+    samples: [99, 2],
+    timeDeltas: [1000, 1000],
+  };
+  const parsed = parseV8Profile(profile, 'gap.cpuprofile');
+  assert.equal(parsed.stacks.length, 1);
+  assert.equal(parsed.stacks[0].at, 1, 'the unresolved sample still consumed its interval');
 });
 
 test('V8 profiles without a samples array fall back to hitCount weights', () => {
@@ -89,7 +109,11 @@ test('speedscope sampled profiles convert units and read shared frames', () => {
   assert.equal(parsed.stacks.length, 2);
   assert.equal(parsed.stacks[0].weight, 0.3);
   assert.equal(parsed.stacks[0].frames[1].name, 'leaf');
+  assert.equal(parsed.stacks[0].at, 0);
   assert.equal(parsed.stacks[1].weight, 0.2);
+  assert.equal(parsed.stacks[1].at, 0.3);
+  assert.equal(parsed.meta.timed, true);
+  assert.equal(parsed.meta.wallMs, 1);
 });
 
 test('speedscope evented profiles turn open/close events into stacks', () => {
@@ -115,8 +139,12 @@ test('speedscope evented profiles turn open/close events into stacks', () => {
   assert.equal(parsed.stacks[0].weight, 10);
   assert.deepEqual(parsed.stacks[1].frames.map((frame) => frame.name), ['main', 'work']);
   assert.equal(parsed.stacks[1].weight, 15);
+  assert.equal(parsed.stacks[1].at, 10);
   assert.deepEqual(parsed.stacks[2].frames.map((frame) => frame.name), ['main']);
   assert.equal(parsed.stacks[2].weight, 15);
+  assert.equal(parsed.stacks[2].at, 25);
+  assert.equal(parsed.meta.timed, true);
+  assert.equal(parsed.meta.wallMs, 40);
 });
 
 test('profile text is detected from its content', () => {

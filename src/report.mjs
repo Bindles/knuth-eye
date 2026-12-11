@@ -1,6 +1,6 @@
 import { knuthModelLabel, knuthVerdict } from './analysis.mjs';
+import { insightsJson } from './insights.mjs';
 import {
-  escapeXml,
   fmtCount,
   fmtDuration,
   fmtPct,
@@ -47,7 +47,7 @@ function idleDetail(analysis) {
   return `${fmtCount(analysis.excluded.idleCount)} idle samples${weight} - not counted`;
 }
 
-function framesLabel(count) {
+export function framesLabel(count) {
   return `${count} frame${count === 1 ? '' : 's'}`;
 }
 
@@ -56,7 +56,7 @@ function measureLine(analysis) {
   return `${fmtCount(analysis.sampleCount)} samples  -  ${time}  -  ${fmtCount(analysis.frameCount)} code frames  -  max depth ${analysis.maxDepth}`;
 }
 
-function attributionLines(analysis) {
+export function attributionLines(analysis) {
   if (analysis.critical.length > 0 && analysis.critical.every((frame) => frame.kind === 'unknown')) {
     return ['this profile has no source metadata (folded stacks), so runtime and code cannot be split.'];
   }
@@ -103,6 +103,7 @@ export function consoleReport(analysis, meta, options = {}) {
   const lines = [];
   const rowLabel = (text) => dim(pad(text, 9));
   const top = options.top ?? 20;
+  const insights = options.insights;
 
   lines.push(`${bold('knuth-eye')}${dim('  -  the eye of Knuth')}`);
   lines.push(dim(`the ${fmtPctOption(analysis.criticalPct)}% of code where the time actually goes`));
@@ -118,6 +119,21 @@ export function consoleReport(analysis, meta, options = {}) {
   const idle = idleDetail(analysis);
   if (idle) lines.push(`${rowLabel('excluded')}${idle}`);
   if (meta.note) lines.push(`${rowLabel('note')}${dim(meta.note)}`);
+  if (insights) {
+    const sampling = insights.sampling.intervalMs === null ? null : `~${insights.sampling.intervalMs.toFixed(2)} ms sampling`;
+    const detail = [
+      `${fmtCount(insights.counts.files)} files`,
+      `${fmtCount(insights.counts.directories)} directories`,
+      sampling,
+      `quality ${insights.quality.grade} ${insights.quality.score}/100`,
+    ]
+      .filter(Boolean)
+      .join('  -  ');
+    lines.push(`${rowLabel('detail')}${truncate(detail, 90)}`);
+    for (const warning of insights.quality.notes.filter((note) => note.level === 'warn').slice(0, 2)) {
+      for (const wrapped of wrapText(warning.text, 86, '')) lines.push(dim(`         ${wrapped}`));
+    }
+  }
   lines.push('');
 
   lines.push(
@@ -175,9 +191,10 @@ function frameRow(frame, rank) {
   };
 }
 
-export function jsonReport(analysis, meta, artifacts) {
+export function jsonReport(analysis, meta, artifacts, insights) {
   const verdict = knuthVerdict(analysis);
   return {
+    schema: 'knuth-eye/report/1',
     tool: { name: 'knuth-eye', version: VERSION },
     meta: {
       source: meta.sourceLabel,
@@ -223,15 +240,17 @@ export function jsonReport(analysis, meta, artifacts) {
       weight: roundValue(stack.weight, 4),
       sharePct: roundValue(stack.sharePct, 3),
     })),
+    insights: insights ? insightsJson(insights) : null,
     artifacts: artifacts
       ? {
           directory: artifacts.directory,
-          svg: artifacts.files.svg,
-          html: artifacts.files.html,
-          markdown: artifacts.files.md,
-          json: artifacts.files.json,
-          folded: artifacts.files.folded,
-          speedscope: artifacts.files.speedscope,
+          svg: artifacts.names.svg,
+          html: artifacts.names.html,
+          markdown: artifacts.names.md,
+          json: artifacts.names.json,
+          folded: artifacts.names.folded,
+          speedscope: artifacts.names.speedscope,
+          bundle: artifacts.names.bundle ?? null,
         }
       : null,
   };
@@ -273,7 +292,28 @@ export function markdownReport(analysis, meta, options = {}) {
     lines.push(mdRow(['idle excluded', `${fmtCount(analysis.excluded.idleCount)} samples${analysis.unit === 'ms' ? ` (${fmtDuration(analysis.excluded.idleWeight, 'ms')})` : ''}`]));
   }
   if (meta.note) lines.push(mdRow(['note', meta.note]));
+  if (options.insights) {
+    const sampling = options.insights.sampling;
+    lines.push(
+      mdRow([
+        'sampling',
+        sampling.intervalMs === null ? 'not reported' : `~${sampling.intervalMs.toFixed(2)} ms (${fmtCount(sampling.hz)} Hz)`,
+      ]),
+    );
+    if (options.insights.wallMs > 0) lines.push(mdRow(['wall clock', fmtDuration(options.insights.wallMs, 'ms')]));
+    lines.push(mdRow(['quality', `${options.insights.quality.grade} (${options.insights.quality.score}/100)`]));
+  }
   lines.push('');
+
+  if (options.insights && options.insights.timeline) {
+    const timeline = options.insights.timeline;
+    lines.push('## Timeline');
+    lines.push('');
+    lines.push(
+      `Sampled code spans **${fmtDuration(timeline.durationMs, 'ms')}**. The busiest ${fmtPctOption(roundValue(timeline.hot.endPct - timeline.hot.startPct, 1))}% of the run holds **${fmtPct(timeline.hot.sharePct)}** of the samples.`,
+    );
+    lines.push('');
+  }
 
   lines.push(`## The critical ${fmtPctOption(analysis.criticalPct)}%`);
   lines.push('');
@@ -334,6 +374,81 @@ export function markdownReport(analysis, meta, options = {}) {
   if (analysis.knuth.length > top) lines.push(`_${analysis.knuth.length - top} more frames are in report.html and report.json._`);
   lines.push('');
 
+  if (options.insights) {
+    const insights = options.insights;
+    if (insights.files.length) {
+      lines.push('## Where the time goes');
+      lines.push('');
+      lines.push('### Files');
+      lines.push('');
+      lines.push(mdRow(['share', 'self', 'frames', 'file']));
+      lines.push(mdRow(['---:', '---:', '---:', '---']));
+      for (const file of insights.files.slice(0, 8)) {
+        lines.push(mdRow([fmtPct(file.sharePct), fmtDuration(file.self, analysis.unit), file.frames, file.label]));
+      }
+      lines.push('');
+      lines.push('### Directories');
+      lines.push('');
+      lines.push(mdRow(['share', 'self', 'kind', 'directory']));
+      lines.push(mdRow(['---:', '---:', '---', '---']));
+      for (const directory of insights.directories.slice(0, 8)) {
+        lines.push(
+          mdRow([fmtPct(directory.sharePct), fmtDuration(directory.self, analysis.unit), directory.kind, directory.name]),
+        );
+      }
+      lines.push('');
+      if (insights.sites.length) {
+        lines.push('### Hot lines');
+        lines.push('');
+        lines.push(mdRow(['share', 'self', 'frame', 'site']));
+        lines.push(mdRow(['---:', '---:', '---', '---']));
+        for (const site of insights.sites.slice(0, 8)) {
+          lines.push(mdRow([fmtPct(site.sharePct), fmtDuration(site.self, analysis.unit), site.frame || '-', site.site]));
+        }
+        lines.push('');
+      }
+    }
+
+    lines.push('## Profile details');
+    lines.push('');
+    lines.push(mdRow(['', '']));
+    lines.push(mdRow(['---', '---']));
+    lines.push(mdRow(['files', fmtCount(insights.counts.files)]));
+    lines.push(mdRow(['directories', fmtCount(insights.counts.directories)]));
+    lines.push(mdRow(['hot lines', fmtCount(insights.counts.sites)]));
+    lines.push(mdRow(['mean stack depth', insights.depth.mean]));
+    lines.push(mdRow(['median stack depth', insights.depth.median ?? '-']));
+    lines.push(mdRow(['p90 stack depth', insights.depth.p90 ?? '-']));
+    lines.push(mdRow(['recursive stacks', `${fmtCount(insights.recursion.stacks)} (max ${insights.recursion.maxRepeat}x)`]));
+    lines.push(
+      mdRow([
+        'call tree',
+        `${fmtCount(insights.tree.nodes)} nodes, ${fmtCount(insights.tree.leaves)} leaves, max ${fmtCount(insights.tree.maxChildren)} children`,
+      ]),
+    );
+    lines.push('');
+    if (insights.quality.notes.length) {
+      lines.push('## Data quality');
+      lines.push('');
+      for (const note of insights.quality.notes) lines.push(`- ${note.text}`);
+      lines.push('');
+    }
+    if (insights.inclusive.length) {
+      lines.push('## Inclusive time');
+      lines.push('');
+      lines.push('Total self time of every subtree rooted at a frame; recursive frames can appear in several paths.');
+      lines.push('');
+      lines.push(mdRow(['frame', 'inclusive', 'share', 'self', 'paths']));
+      lines.push(mdRow(['---', '---:', '---:', '---:', '---:']));
+      for (const entry of insights.inclusive.slice(0, 10)) {
+        lines.push(
+          mdRow([entry.name, fmtDuration(entry.total, analysis.unit), fmtPct(entry.sharePct), fmtDuration(entry.self, analysis.unit), entry.occurrences]),
+        );
+      }
+      lines.push('');
+    }
+  }
+
   if (analysis.stacks.length) {
     lines.push('## Slowest stacks');
     lines.push('');
@@ -363,244 +478,4 @@ export function markdownReport(analysis, meta, options = {}) {
   );
   lines.push('');
   return `${lines.join('\n')}\n`;
-}
-
-function htmlTable(columns, rows) {
-  const head = columns
-    .map((column) => `<th${column.num ? ' class="num"' : ''}>${escapeXml(column.label)}</th>`)
-    .join('');
-  const body = rows
-    .map(
-      (row) =>
-        `<tr>${row
-          .map((cell, index) => {
-            const column = columns[index];
-            const classes = [column.num ? 'num' : '', column.mono ? 'mono' : '', cell && cell.className ? cell.className : '']
-              .filter(Boolean)
-              .join(' ');
-            const text = cell && typeof cell === 'object' ? cell.text : cell;
-            return `<td${classes ? ` class="${classes}"` : ''}>${escapeXml(text ?? '')}</td>`;
-          })
-          .join('')}</tr>`,
-    )
-    .join('\n');
-  return `<table>\n<thead><tr>${head}</tr></thead>\n<tbody>\n${body}\n</tbody>\n</table>`;
-}
-
-export function htmlReport(analysis, meta, svg, options = {}) {
-  const top = options.top ?? 20;
-  const verdict = knuthVerdict(analysis);
-  const inlineSvg = String(svg).replace(/^<\?xml[^>]*>\s*/, '');
-  const criticalTable = htmlTable(
-    [
-      { label: '#', num: true },
-      { label: 'self', num: true },
-      { label: 'share', num: true },
-      { label: 'cum.', num: true },
-      { label: 'frame', mono: true },
-      { label: 'site', mono: true },
-    ],
-    analysis.critical.slice(0, top).map((frame, index) => [
-      index + 1,
-      fmtDuration(frame.self, analysis.unit),
-      fmtPct(frame.sharePct),
-      fmtPct(frame.cumulativePct),
-      { text: frame.name, className: 'crit' },
-      siteOf(frame),
-    ]),
-  );
-  const coverageTable = htmlTable(
-    [
-      { label: '#', num: true },
-      { label: 'self', num: true },
-      { label: 'share', num: true },
-      { label: 'cum.', num: true },
-      { label: 'frame', mono: true },
-      { label: 'site', mono: true },
-    ],
-    analysis.knuth.slice(0, top).map((frame, index) => [
-      index + 1,
-      fmtDuration(frame.self, analysis.unit),
-      fmtPct(frame.sharePct),
-      fmtPct(frame.cumulativePct),
-      frame.name,
-      siteOf(frame),
-    ]),
-  );
-  const stacksTable = htmlTable(
-    [
-      { label: '#', num: true },
-      { label: 'time', num: true },
-      { label: 'share', num: true },
-      { label: 'stack', mono: true },
-    ],
-    analysis.stacks.slice(0, Math.min(20, top)).map((stack, index) => [
-      index + 1,
-      fmtDuration(stack.weight, analysis.unit),
-      fmtPct(stack.sharePct),
-      stack.frames.join(' > '),
-    ]),
-  );
-
-  const criticalNote =
-    analysis.critical.length > top
-      ? `critical table: showing the top ${top}, ${analysis.critical.length - top} more in report.json`
-      : '';
-  const coverageNote =
-    analysis.knuth.length > top
-      ? `coverage table: showing the top ${top}, ${analysis.knuth.length - top} more in report.json`
-      : '';
-  const stackNote =
-    analysis.stacks.length > Math.min(20, top)
-      ? `stack table: showing the top ${Math.min(20, top)} of ${analysis.stacks.length}`
-      : '';
-
-  const stats = [
-    { label: 'code time', value: analysis.unit === 'ms' ? fmtDuration(analysis.total, 'ms') : `${fmtCount(analysis.total)} samples` },
-    { label: 'samples', value: fmtCount(analysis.sampleCount) },
-    { label: 'code frames', value: fmtCount(analysis.frameCount) },
-    { label: 'max depth', value: String(analysis.maxDepth) },
-    { label: `critical ${fmtPctOption(analysis.criticalPct)}%`, value: framesLabel(analysis.critical.length) },
-    { label: 'their share of time', value: fmtPct(analysis.criticalTimePct) },
-  ];
-  if (analysis.excluded.idleCount) {
-    stats.push({
-      label: 'idle excluded',
-      value: analysis.unit === 'ms' ? `${fmtCount(analysis.excluded.idleCount)} (${fmtDuration(analysis.excluded.idleWeight, 'ms')})` : fmtCount(analysis.excluded.idleCount),
-    });
-  }
-
-  return `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>knuth-eye - flamegraph report</title>
-<style>
-:root{color-scheme:light;--ink:#1d1712;--muted:#6b5d51;--line:#e6dcd1;--accent:#0b5cad;--bg:#faf6f0;--card:#fffdfa}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:1280px;margin:0 auto;padding:40px 24px 64px}
-.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:var(--muted);margin:0 0 10px}
-h1{font-size:30px;line-height:1.15;margin:0 0 10px}
-.lede{color:var(--muted);margin:0 0 22px;max-width:80ch}
-.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 26px;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-.stats div{min-width:118px}
-.stats dt{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-.stats dd{margin:2px 0 0;font-variant-numeric:tabular-nums;font-weight:600}
-section{margin:0 0 30px}
-h2{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 12px}
-.quote{margin:0 0 14px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--card);color:#3d332b;font-style:italic}
-.quote footer{font-style:normal;color:var(--muted);font-size:12px;margin-top:6px}
-.verdict{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:16px 18px}
-.verdict strong{display:block;margin-bottom:4px;font-size:16px}
-.verdict p{margin:6px 0 0;color:var(--muted)}
-.graph{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px;overflow:auto}
-.graph svg{max-width:100%;height:auto;display:block}
-.toolbar{display:flex;gap:12px;align-items:center;margin:0 0 10px;flex-wrap:wrap}
-input[type=search]{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;min-width:300px;background:var(--card);color:var(--ink)}
-.hint{color:var(--muted);font-size:12px}
-table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
-td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
-td.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
-td.crit,.crit{color:var(--accent);font-weight:700}
-.scroll{max-height:420px;overflow:auto;border-radius:12px}
-details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 16px;margin:0 0 30px}
-summary{cursor:pointer;color:var(--muted);font-size:13px}
-details[open] summary{margin-bottom:12px}
-.note{color:var(--muted);font-size:12px;margin:10px 0 0}
-footer.page{color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:16px}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
-</style>
-</head>
-<body>
-<main>
-<header>
-  <p class="eyebrow">knuth-eye - the eye of Knuth</p>
-  <h1>Where did the time go?</h1>
-  <p class="lede">A flamegraph profile reduced to the question Knuth asked: which small part of this code is worth optimizing? Width is time. The blue outline is the critical ${escapeXml(fmtPctOption(analysis.criticalPct))}%.</p>
-  <dl class="stats">
-${stats.map((stat) => `    <div><dt>${escapeXml(stat.label)}</dt><dd>${escapeXml(stat.value)}</dd></div>`).join('\n')}
-  </dl>
-</header>
-
-<section>
-  <div class="quote">
-    "We should forget about small efficiencies, say about 97% of the time: premature optimization is the root of all evil."
-    <footer>Donald E. Knuth, <em>Structured Programming with go to Statements</em> (1974)</footer>
-  </div>
-  <div class="verdict">
-    <strong>${escapeXml(verdict.code)} - ${escapeXml(verdict.headline)}</strong>
-    <p>${escapeXml(verdict.advice)}</p>
-    <p>${escapeXml(fmtPct(analysis.criticalTimePct))} of measured time is inside ${escapeXml(framesLabel(analysis.critical.length))} of the critical set.</p>
-${attributionLines(analysis).map((line) => `    <p>${escapeXml(line)}</p>`).join('\n')}
-${verdict.caveat ? `    <p class="note">caveat: ${escapeXml(verdict.caveat)}</p>` : ''}
-  </div>
-</section>
-
-<section>
-  <h2>The flamegraph</h2>
-  <div class="toolbar">
-    <input id="frame-filter" type="search" placeholder="filter frames by name (e.g. parse, node internals)" autocomplete="off" spellcheck="false">
-    <span class="hint" id="filter-hits"></span>
-    <span class="hint">hover a frame for self time, share and source site</span>
-  </div>
-  <div class="graph">
-${inlineSvg}
-  </div>
-  <p class="note">${escapeXml(meta.sourceLabel)} - ${escapeXml(meta.formatLabel)}${meta.note ? ` - ${escapeXml(meta.note)}` : ''}</p>
-</section>
-
-<section>
-  <h2>The critical ${escapeXml(fmtPctOption(analysis.criticalPct))}% - the slowest code</h2>
-  ${criticalTable}
-  ${criticalNote ? `<p class="note">${escapeXml(criticalNote)}</p>` : ''}
-</section>
-
-<details>
-  <summary>Frames needed to cover ${escapeXml(fmtPctOption(analysis.coveragePct))}% of the time (${framesLabel(analysis.knuth.length)} = ${escapeXml(fmtPct(analysis.knuthFramePct))} of the code)</summary>
-  <div class="scroll">
-  ${coverageTable}
-  </div>
-  ${coverageNote ? `<p class="note">${escapeXml(coverageNote)}</p>` : ''}
-</details>
-
-<section>
-  <h2>Slowest stacks</h2>
-  ${stacksTable}
-  ${stackNote ? `<p class="note">${escapeXml(stackNote)}</p>` : ''}
-  <p class="note">Each row is one sampled stack, largest first. The last frame is where that sample spent its self time; the rest are the call path that led there.</p>
-</section>
-
-<footer class="page">
-  Generated by knuth-eye ${escapeXml(VERSION)}. Artifacts beside this file: <code>flamegraph.svg</code>, <code>report.md</code>, <code>report.json</code>, <code>flamegraph.folded</code>, <code>speedscope.json</code>.
-  Verdict codes: confirmed, mostly, split, diffuse.
-</footer>
-</main>
-<script>
-(function () {
-  var input = document.getElementById('frame-filter');
-  var hits = document.getElementById('filter-hits');
-  var frames = Array.prototype.slice.call(document.querySelectorAll('svg .frame'));
-  if (!input) return;
-  function apply() {
-    var needle = input.value.trim().toLowerCase();
-    var count = 0;
-    for (var i = 0; i < frames.length; i += 1) {
-      var name = (frames[i].getAttribute('data-name') || '').toLowerCase();
-      var match = !needle || name.indexOf(needle) !== -1;
-      frames[i].style.opacity = match ? '1' : '0.15';
-      if (match) count += 1;
-    }
-    if (hits) hits.textContent = needle ? count + ' of ' + frames.length + ' frames match' : frames.length + ' frames';
-  }
-  input.addEventListener('input', apply);
-  apply();
-})();
-</script>
-</body>
-</html>
-`;
 }

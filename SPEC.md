@@ -1,6 +1,6 @@
 # knuth-eye — specification
 
-**Version:** 0.1.0 · **Status:** complete, implemented and tested · **Normative words:**
+**Version:** 0.2.0 · **Status:** complete, implemented and tested · **Normative words:**
 MUST, MUST NOT, SHOULD are used in the RFC sense.
 
 This document specifies what `knuth-eye` computes, what it accepts, what it writes, and how
@@ -18,8 +18,11 @@ it fails. The README is the tour; this is the contract.
 3. ranks code frames by self time and computes a **critical set** (default: the slowest 3%
    of code frames) and a **coverage set** (default: the smallest set of frames covering 97%
    of measured time);
-4. emits a flamegraph, a human report and a machine-readable report;
-5. optionally compares two profiles and exits nonzero when a hotspot regressed.
+4. emits a flamegraph, an interactive profile atlas, a human report and a machine-readable
+   report, including detailed profile insights (timeline, file/directory/hot-line rollups,
+   inclusive time, depth, recursion and a data-quality assessment);
+5. optionally packs every artifact into a deterministic zip archive;
+6. optionally compares two profiles and exits nonzero when a hotspot regressed.
 
 ### Non-goals
 
@@ -30,6 +33,8 @@ it fails. The README is the tour; this is the contract.
 - Profiling runtimes other than Node.js and Bun. Other runtimes are supported through
   their own samplers via `analyze`.
 - Reproducing the exact wall-clock of a run. Samples measure on-CPU time.
+- Inventing timestamps. The timeline is emitted only when the input format carries sample
+  times; folded profiles have no timeline.
 
 ---
 
@@ -48,6 +53,10 @@ it fails. The README is the tour; this is the contract.
 | **attributable code** | critical frames with source metadata and non-runtime names |
 | **runtime** | GC, `(program)`, `(native)`, `(node internals)`, `node:` frames |
 | **unknown** | frames with no source metadata (typical for folded input) |
+| **insight** | a derived, non-ranking fact about the profile (timeline, rollups, depth, quality) |
+| **timeline** | sample time binned into a fixed number of buckets across the sampled span |
+| **rollup** | self time grouped by file, directory or exact source line |
+| **quality** | a 0–100 grade of how far the percentages can be trusted |
 
 Frame identity is the **display name** after normalization (section 3.2). Sites are not
 part of frame identity; a frame may have many sites, and its reported site is the one with
@@ -247,6 +256,7 @@ only short option.
 | `--quiet` | flag | off | — |
 | `--open` | flag | off | best effort |
 | `--title <text>` | string | auto | — |
+| `--bundle` | flag | off | writes `knuth-eye-profile.zip` after the other artifacts |
 
 ### 4.3 `run`
 
@@ -309,6 +319,8 @@ same options. **Units MUST match**; a mismatch exits 2 with
 - With `--quiet`, only artifacts are written (plus `--json` output if both are given).
 - `--open` launches the default handler for `report.html` (`explorer.exe` on Windows,
   `open` on macOS, `xdg-open` elsewhere), detached, with stdio ignored.
+- `--bundle` writes `knuth-eye-profile.zip` after all six regular artifacts, then returns;
+  the JSON artifact records `artifacts.bundle` (section 7.7).
 
 ### 4.8 Exit codes
 
@@ -321,7 +333,7 @@ same options. **Units MUST match**; a mismatch exits 2 with
 ### 4.9 Help and version
 
 `help`, `--help`, `-h` print usage and exit 0. `--version`, `-v`, `version` print
-`0.1.0` and exit 0. `run --version` and `check --version` are handled before validation.
+`0.2.0` and exit 0. `run --version` and `check --version` are handled before validation.
 
 ---
 
@@ -340,7 +352,9 @@ JSON object with `nodes` (required) and either `samples` or `hitCount`s.
   `timeDeltas[i] / 1000` ms; otherwise `(endTime − startTime) / 1000 / samples.length`.
   Samples with non-positive weight are skipped. If every sample is skipped, the window is
   re-expanded with uniform weights; if there are still no usable stacks, exit 2.
-  Unit: **ms**.
+  Unit: **ms**. With usable `timeDeltas`, each stack also gets `at` — the cumulative
+  milliseconds **before** its delta — and `meta.timed = true`. The uniform fallback and
+  the `hitCount` path produce no `at` and `meta.timed = false`.
 - **Hit-count path** (no samples): `perHit = wallMs / Σ hitCount` (or 1 when the span is 0),
   weight = `hitCount × perHit`; `meta.estimated = true`. Unit: **ms**.
 
@@ -353,13 +367,17 @@ JSON object with `nodes` (required) and either `samples` or `hitCount`s.
 - weight = `weights[i]`, else `(endValue − startValue) / samples.length`, else 1;
 - multiplied by the unit factor: `milliseconds 1`, `microseconds 1e-3`, `nanoseconds 1e-6`,
   `seconds 1e3`;
-- a profile with no known time unit counts as **samples**; a known one as **ms**.
+- a profile with no known time unit counts as **samples**; a known one as **ms**;
+- when the unit is known, each stack gets `at = cumulative raw weight before the sample ×
+  factor` and `meta.timed = true`; sample-unit profiles get `at = null`, `timed = false`.
 
 ### 5.3 speedscope, evented
 
 `events[]` with `at`, `type` (`O`/`Open`, `C`/`Close`) and `frame`. Open pushes the frame;
 Close removes the last occurrence (or pops). Between consecutive event timestamps, the open
-stack receives `dt` (times the unit factor) as weight. Unit rules are as above.
+stack receives `dt` (times the unit factor) as weight and `at = (timestamp − first event
+timestamp) × factor`; when the unit is unknown, `at = null` and `timed = false`. Unit rules
+are as above.
 
 Any other `type` exits 2 with `unsupported speedscope profile type`.
 
@@ -369,7 +387,7 @@ Text, one stack per line: `frame;frame;leaf <weight>`, matching
 `^(.*\S)\s+([0-9]+(?:\.[0-9]+)?)$`. Blank lines and lines starting with `#` are skipped;
 other malformed lines are skipped and counted (`meta.skippedLines`). Frame names are
 trimmed, empty segments dropped, and interned (one ref per distinct name). Weight must be
-finite and `> 0`. Unit: **samples**.
+finite and `> 0`. Unit: **samples**; `meta.timed = false` (folded stacks carry no times).
 
 ### 5.5 Detection
 
@@ -388,7 +406,10 @@ cannot merge profiles with different units (ms, samples): pass one kind of profi
 ```
 
 Merging concatenates stacks, sums `meta.wallMs`, records `meta.parts`, and reports
-`format: "merged"`. The same rule protects `check` (section 8).
+`format: "merged"`. When every part has `meta.timed = true`, each part's `at` values are
+shifted by the sum of the preceding part durations, producing one continuous timeline
+across runs; if any part is untimed, `at` is dropped from every merged stack. The same unit
+rule protects `check` (section 8).
 
 ---
 
@@ -396,13 +417,17 @@ Merging concatenates stacks, sums `meta.wallMs`, records `meta.parts`, and repor
 
 ```
 read → parse → merge → normalize → trie + aggregates → rank → critical → coverage
-     → attribution → verdict → stacks → render (console/SVG/HTML/MD/JSON/folded/speedscope)
+     → attribution → verdict → stacks
+     → insights (timeline, files, directories, hot lines, inclusive, depth, tree,
+        recursion, quality)
+     → render (console/SVG/HTML/MD/JSON/folded/speedscope) → optional zip bundle
 ```
 
 Complexity is linear in the number of samples times average stack depth for parsing and
 normalization; sorting is `O(F log F)` in code frames; rendering is linear in trie nodes.
-No recursion is used for analysis; the trie is walked recursively only for rendering and is
-bounded by stack depth.
+Insights add one linear pass over ranked frames plus the retained stacks. No recursion is
+used for analysis; the trie is walked iteratively for insights and recursively only for
+rendering, bounded by stack depth.
 
 ---
 
@@ -412,6 +437,7 @@ All artifacts are written to `--out` (created recursively). File names are fixed
 
 ```
 flamegraph.svg  report.html  report.md  report.json  flamegraph.folded  speedscope.json
+knuth-eye-profile.zip        (only with --bundle)
 ```
 
 ### 7.1 `flamegraph.svg`
@@ -431,7 +457,8 @@ Geometry:
 | usable | `width − 32` |
 | x-scale | `usable / total` |
 | body height | `(maxDepth + 1) × 18` |
-| total height | `HEADER_H + bodyHeight + 16 + 66` |
+| total height | `HEADER_H + bodyHeight + 102` without timeline, `+ 150` with it |
+| timeline | 48 buckets over the sampled span, 26 px bars, hot window = 5 buckets |
 
 Frames:
 
@@ -439,36 +466,97 @@ Frames:
   scale`;
 - row `y = HEADER_H + depth × 18 + 1`, rect height 16, `rx=1`;
 - frames narrower than 0.5 px are not drawn (their children are still laid out);
-- root fill `#ded4c8`; other frames get a deterministic `hsl()` fill derived from a hash of
-  the name (hue 8..51, saturation 58..79%, lightness `max(70, 93 − 4×depth)`);
+- root fill `#ded4c8`; code frames get a deterministic `hsl()` fill derived from a hash of
+  the name (hue 8..51, saturation 58..79%, lightness `max(70, 93 − 4×depth)`); runtime
+  frames use `hsl(205, 32%, max(72, 92 − 3×depth))`; source-less frames use
+  `hsl(38, 16%, ...)`;
 - critical frames: stroke `#0b5cad`, width 1.5; others `#4b3a2c`, width 0.6, opacity 0.45;
+- each frame group carries `data-kind="code|runtime|unknown"` in addition to `data-name`;
 - labels are drawn only if at least 4 columns fit; labels are truncated by **display
   columns** (CJK/emoji count 2), not code units;
 - each frame group carries `data-name` and, when critical, `data-critical="1"`;
-- each rect has a `<title>` tooltip: name, self time and share, kind, site, and inclusive
-  time; the root tooltip has total, frame count, max depth and critical share.
+- each rect has a `<title>` tooltip: name, this node's exact self time and share, kind,
+  site, and this node's inclusive time; the root tooltip has total, frame count, max depth
+  and critical share.
+
+Timeline strip (only when `insights.timeline` exists): 48 bars scaled to the busiest bucket,
+with the hottest 5-bucket window shaded accent blue, a caption naming the span and the hot
+share, and a per-bucket `<title>`. Footer: frame legend, critical legend, a file/sampling/
+quality line, and Knuth's quote.
 
 Header: title, source/time/frames line, critical/coverage line, hint line, all truncated to
-the width in columns. Footer: legend swatches for a frame and for the critical outline, the
-"critical N% - N frames to optimize" legend, and Knuth's quote.
+the width in columns. Footer: legend swatches for a frame and the critical outline, the
+"critical N% - N frames to optimize" legend, the quality line, and Knuth's quote.
 
 XML escaping covers `& < > " '` and replaces invalid control characters with U+FFFD.
 
 ### 7.2 `report.html`
 
-Single self-contained file: inline SVG, inline CSS, inline filter script, no network
-requests. Sections: header stats (code time, samples, frames, depth, critical size and
-share, idle), quote and verdict (with caveat and attribution), flamegraph with a frame-name
-filter (non-matches fade to 15% opacity), critical table, collapsible coverage table,
-slowest stacks, footer with version and artifact names. Ranked tables are limited by
-`--top`; when truncated they say so and point at `report.json`.
+One self-contained offline file: inline CSS, inline data, inline script, no network
+requests, no external fonts. It is the interactive **profile atlas**.
+
+Layout, top to bottom:
+
+1. **Hero** — source, format, note and six KPI cards: code time, critical share, code
+   frames, stack depth, coverage set and quality.
+2. **Verdict** — code badge, headline, advice, a gauge of critical share against the
+   coverage target, attribution lines, caveat and the Knuth model label.
+3. **Flamegraph** — interactive SVG built from embedded call-tree data. Click a non-leaf
+   to focus its subtree; the breadcrumb shows and changes the path; `Esc` resets; `/`
+   focuses search; `Enter` zooms to the first match. Hover reports name, this node's self
+   time and profile share, its inclusive time and view share, kind, site and whether it is
+   critical. Non-matches dim to 28% opacity. Critical frames keep the accent outline.
+4. **Timeline** — when `insights.timeline` is present: 48 bars over the sampled span, the
+   hottest 5-bucket window shaded, axis labels and a hot-window callout. Omitted, never
+   faked, when the format has no times.
+5. **Rollups** — three cards: files, directories and exact hot lines, eight rows each,
+   with share bars and self time.
+6. **Tables** — the critical set (up to `--top`), the coverage set in a `<details>`, and up
+   to `min(20, top)` slowest stacks.
+7. **Full profile** — an open `<details>` with the fact grid, quality grade and notes, the
+   stack-depth histogram and the inclusive-time table.
+8. **Save** — download the embedded JSON (Blob), copy a Markdown summary, open sibling
+   artifacts; mentions `--bundle` and lists the artifact names.
+9. **Footer** — version, format, sample count and Knuth's quote.
+
+Embedded data:
+
+```html
+<script type="application/json" id="knuth-data">
+  { unit, total, tree: { names: [string], root, pruned }, meta, pruned,
+    critical: [string], summaryRows: [[self, share, name, site]], headline, model,
+    verdict }
+</script>
+<script type="application/json" id="report-data"> … full report.json … </script>
+```
+
+A tree node is `[nameIndex, self, total, children]`; `meta[name]` is
+`[kind, site, sharePct]`. Both payloads are serialized with `<` replaced by `\u003c` so a
+frame name can never close the script element. The page is fully usable offline; no
+request is made at any point.
+
+**Graph pruning.** To keep the client usable on huge profiles, the embedded tree omits
+subtrees whose total is below `0.005%` of the profile and that contain no critical frame.
+Each parent where this happens gets one synthetic child `(N smaller frames)` whose
+`self`/`total` are the sum of the removed siblings, so parent widths still add up and the
+visualization stays honest. `pruned` records `{nodes, groups, thresholdPct}` (nodes =
+original call-tree nodes folded). Critical frames are never pruned. This affects only the
+interactive graph: ranked tables, percentages and `insights` are computed on the full
+analysis.
+
+Accessibility: the graph SVG has `role="img"` and a label, controls are real buttons, the
+search box has an accessible label, the tooltip is `role="status"` with `aria-live`, and
+focus rings are preserved. Dark mode follows `prefers-color-scheme`; print styles hide the
+controls and unbound the scroll areas. No timestamps are embedded.
 
 ### 7.3 `report.md`
 
 Title, quote, one-line headline, profile table, critical table, attribution line, Knuth
 check block, coverage table, slowest stacks (at most `min(10, top)`), and a "How to read
 this" section explaining self time, the critical fraction, the coverage set, verdict codes
-and the caveat.
+and the caveat. When insights exist it also contains: a timeline paragraph, "Where the time
+goes" (files, directories, hot lines), a profile-details table (sampling, wall clock,
+quality, depth, recursion, tree shape), data-quality notes, and an inclusive-time table.
 
 ### 7.4 `report.json`
 
@@ -476,6 +564,7 @@ Top-level shape:
 
 | field | type | notes |
 | --- | --- | --- |
+| `schema` | string | `knuth-eye/report/1` |
 | `tool` | `{name, version}` | `name: "knuth-eye"` |
 | `meta` | object | `source`, `format`, `files` (absolute input paths), `note` |
 | `profile` | object | `unit`, `codeTime`, `samples`, `rawSamples`, `codeFrames`, `maxDepth`, `excluded{idleSamples, idleWeight, emptySamples, zeroWeightSamples}` |
@@ -484,7 +573,8 @@ Top-level shape:
 | `coverage` | frame[] | coverage set, ranked |
 | `top` | frame[] | first 200 ranked frames |
 | `warmStacks` | stack[] | up to 25 stacks: `frames[]`, `weight`, `sharePct` |
-| `artifacts` | object | `directory` (absolute) plus stable file names: `svg`, `html`, `markdown`, `json`, `folded`, `speedscope` |
+| `insights` | object \| null | detailed profile facts, section 7.4.1 |
+| `artifacts` | object | `directory` (absolute) plus stable file names: `svg`, `html`, `markdown`, `json`, `folded`, `speedscope`, and `bundle` (name or null) |
 
 `knuth` fields:
 
@@ -522,6 +612,53 @@ Frame rows:
 Numbers are rounded with half-up `Math.round` at the stated precision; non-finite values
 become `null`.
 
+#### 7.4.1 `insights`
+
+All fields are derived from the same analysis and retained stacks; none changes the ranking.
+Top-N arrays are capped as noted, but `counts` always describes the whole profile.
+
+| field | type | notes |
+| --- | --- | --- |
+| `counts.files` | int | distinct source files with self time (source-less excluded) |
+| `counts.directories` | int | distinct project/dependency/runtime directories |
+| `counts.sites` | int | distinct `url` + `line` leaves |
+| `counts.unknownFiles` | int | 1 when a source-less bucket exists, else 0 |
+| `counts.unknownSelf` | number | self time with no source metadata |
+| `quality.score` | int 0..100 | 100 minus penalties for few samples, missing metadata, diffuse time, coarse sampling, tiny frame count |
+| `quality.grade` | string | `excellent` ≥ 90, `good` ≥ 75, `fair` ≥ 55, else `weak` |
+| `quality.metadataPct` | number | `100 − unknownPct`: self time with any source URL |
+| `quality.codePct` | number | self time classified as optimizable code |
+| `quality.runtimePct` | number | GC, native, node-internal share |
+| `quality.unknownPct` | number | source-less share |
+| `quality.samplingIntervalMs` | number \| null | median stack weight for time profiles; null for sample units |
+| `quality.samplingHz` | number \| null | `1000 / samplingIntervalMs` |
+| `quality.notes` | `{level, text}[]` | `level` is `info`, `warn` or `good` |
+| `wallMs` | number \| null | profile span when the format reports it |
+| `timeline` | object \| null | see below |
+| `files` | array (≤ 12) | `{path, label, self, sharePct, frames, criticalFrames}`; `label` keeps the last two path segments; includes a `(no source)` bucket when needed |
+| `directories` | array (≤ 10) | `{name, kind, self, sharePct, frames}`; `kind` is `project`, `dependency`, `runtime` or `unknown` |
+| `hotSites` | array (≤ 20) | `{frame, site, path, line, self, sharePct, critical}`; `frame` is the biggest contributor at that line |
+| `inclusive` | array (≤ 20) | `{name, total, sharePct, self, occurrences}` aggregated over every trie node with that name; shares can sum past 100% under recursion |
+| `depth` | object | `{mean, median, p90, max, histogram}`; histogram bins are 1..min(max, 16), the last bin capped and flagged `capped` |
+| `tree` | object | `{nodes, leaves, branches, maxChildren, meanChildren, widest}`; `widest` is `{name, children, total}` or null |
+| `recursion` | object | `{stacks, repeatedFrames, maxRepeat}` over retained stacks after adjacent-duplicate merging |
+
+Timeline object:
+
+| field | type | notes |
+| --- | --- | --- |
+| `durationMs` | number | last sample end in the sampled span |
+| `bucketMs` | number | `durationMs / 48` |
+| `hot` | object | `{startPct, endPct, sharePct}` for the busiest 5-bucket window |
+| `partial` | bool | true when timed stacks cover < 99.9% of self time |
+| `buckets` | array (48) | `{index, startMs, weight, sharePct}` |
+
+`timeline` is `null` unless the unit is ms and at least half of the retained self time
+carries `at`. Every percentage uses the same `total` as the rest of the report. Directory
+classification: `node:` URLs → `runtime`; a `/node_modules/` segment → its package name
+(`dependency`); other `file:`/path URLs → the last two directory segments (`project`); no
+URL → `unknown`.
+
 ### 7.5 `flamegraph.folded`
 
 One line per exported stack: `names.join(';') + ' ' + weight`, no trailing spaces, final
@@ -535,6 +672,38 @@ speedscope schema object: `shared.frames` (deduplicated by name, first-seen orde
 `sampled` profile named `knuth-eye`, `unit` `microseconds` or `samples`, `startValue: 0`,
 `endValue` = Σ weights, `samples` = frame index arrays, `weights` in the same converted
 units. Single-line JSON plus a newline.
+
+### 7.7 `knuth-eye-profile.zip`
+
+Written only with `--bundle`, after the six regular artifacts. Entries, in order:
+
+```
+flamegraph.svg  report.html  report.md  report.json  flamegraph.folded  speedscope.json  manifest.json
+```
+
+- Deflate (method 8) is used when it shrinks an entry; otherwise the entry is stored
+  (method 0). Names are UTF-8 (general-purpose flag bit 11).
+- Every entry carries a fixed 1980-01-01 DOS timestamp, so the same inputs and options
+  produce a byte-identical archive.
+- Raw profiles are **not** included; the archive is a portable report, not a profile store.
+- `manifest.json` (pretty-printed, trailing newline):
+
+```json
+{
+  "schema": "knuth-eye/bundle/1",
+  "tool": { "name": "knuth-eye", "version": "0.2.0" },
+  "source": "<meta.sourceLabel>",
+  "format": "<meta.formatLabel>",
+  "note": null,
+  "profile": { "unit": "ms", "codeTime": 4200.944, "samples": 4200, "codeFrames": 125, "maxDepth": 3 },
+  "knuth": { "verdict": "mostly", "criticalPct": 3, "criticalFrames": 4, "criticalTimePct": 83.717, "coveragePct": 97, "coverageFrames": 74 },
+  "quality": { "grade": "excellent", "score": 100 },
+  "files": [{ "name": "flamegraph.svg", "bytes": 55274, "sha256": "<64 hex>" }]
+}
+```
+
+`files` lists the six embedded artifacts (not the manifest itself) with uncompressed byte
+counts and SHA-256 digests. The archive is readable by any standard unzip implementation.
 
 ---
 
@@ -568,11 +737,14 @@ improvements (max 10), new critical frames (max 10), the total line and `PASS`/`
 ## 9. Determinism, performance, memory
 
 - **Determinism.** Frame ties are broken by name; the demo profile is generated from fixed
-  data; JSON contains no timestamps; artifact names are fixed. The same input profile and
-  options produce the same numbers and the same SVG bytes.
+  data; JSON contains no timestamps; artifact names are fixed; zip entries use a fixed DOS
+  timestamp. The same input profile, options and output directory produce the same numbers,
+  the same SVG bytes, the same HTML bytes and the same zip bytes.
 - **Parse cost.** Folded parsing interns frame references by name, so session-wide memory is
   proportional to distinct frames plus trie nodes, not to `samples × depth`. Measured: a
-  60,000 × 15-frame folded file → 120 ms parse, 84 ms analyze, 69 MB heap.
+  60,000 × 15-frame random-path folded file → 115 ms parse, 150 ms analyze, 136 ms
+  insights. The full analyze + atlas + bundle run takes ~4 s and writes 581 KB of HTML
+  (729k trie nodes, 720k pruned, 18k graph nodes).
 - **Rendering.** SVG size is linear in trie nodes (frames narrower than 0.5 px are skipped).
 - **No recursion in analysis**; rendering recursion is bounded by `maxDepth`.
 - The tool writes small text files only; it never reads the profiled process's memory.
@@ -620,24 +792,29 @@ knuth-eye help` hint.
 
 ## 12. Test plan
 
-`node --test test/` → **40 tests**:
+`node --test test/` → **54 tests**:
 
 | area | covered |
 | --- | --- |
-| formats | V8 samples/timeDeltas, hitCount fallback, idle filtering, speedscope sampled/evented units, folded parsing and skipped lines, unit-mismatch merge refusal |
+| formats | V8 samples/timeDeltas and sample `at`, hitCount fallback, idle filtering, speedscope sampled/evented units and times, folded parsing and skipped lines, unit-mismatch merge refusal |
 | analysis | critical selection and tie-break, coverage prefix, share/cumulative math, attribution (code/runtime/unknown/mixed), verdicts and caveat, stack dedupe, idle inclusion |
-| flamegraph | well-formed SVG with matching viewBox, every critical frame drawn, XML escaping, CJK/wide-label truncation, width clamping |
+| insights | file/directory/hot-line rollups, timeline buckets and hot window, inclusive time, depth histogram and quantiles, tree shape, recursion, quality penalties and notes, JSON projection |
+| flamegraph | well-formed SVG with matching viewBox, every critical frame drawn, XML escaping, CJK/wide-label truncation, width clamping, kind data and timeline strip |
+| atlas | embedded `knuth-data`/`report-data` parse, no external scripts or styles, demo HTML contains the atlas sections, `--top` truncation note |
+| zip | deflate and store round-trip, UTF-8 names, byte-identical archives, manifest schema and hashes |
 | compare | regression and improvement thresholds, tolerance 0, min-share, total growth on/off, unit mismatch reporting |
-| report | JSON contract (model, caveat, null attribution, artifact names), `--top` truncation notes in Markdown and HTML |
-| CLI end-to-end | `demo` artifacts, glob analysis, custom options copy, `run` on node, `run` of `node --test` children, target exit-code passthrough, `--save-profile` non-destructiveness, cross-unit `check` refusal, check PASS/FAIL |
-| safety | `--save-profile` never deletes unlisted files; manifest contents |
+| report | JSON contract (schema, model, caveat, null attribution, insights, artifact names), `--top` truncation notes in Markdown and HTML |
+| CLI end-to-end | `demo` artifacts and bundle, glob analysis, custom options copy, `run` on node, `run` of `node --test` children, target exit-code passthrough, `--save-profile` non-destructiveness, cross-unit `check` refusal, check PASS/FAIL |
+| safety | `--save-profile` never deletes unlisted files; manifest contents; deterministic zip |
 
 ---
 
 ## 13. Versioning
 
 - Semantic versioning for the CLI and the JSON schema.
-- Adding JSON fields is a minor change; renaming or removing fields is a major change.
+- `report.json` identifies its shape with `schema: "knuth-eye/report/1"`; the bundle uses
+  `knuth-eye/bundle/1`. Adding fields is a minor change; renaming or removing fields is a
+  major change.
 - Artifact file names are stable within a major version.
 - `report.json` carries the tool version; `report.html` and the SVG carry the version or a
   generated-by line.
@@ -646,6 +823,7 @@ knuth-eye help` hint.
 
 - Native `perf`/DTrace sampling (use `analyze` with folded input).
 - Statement-level attribution (would require source maps and V8 position ticks).
-- A diff flamegraph view (the `check` tables cover the regression use case).
-- Per-format renderer modules: the report layer is intentionally one module sharing one
-  row model; splitting it is a maintainability change, not a behavior change.
+- A diff flamegraph or side-by-side atlas view (the `check` tables cover the regression use
+  case).
+- Off-CPU timelines; the current timeline describes sampled on-CPU code only.
+- A source preview pane in the atlas (files are intentionally not read by the tool).

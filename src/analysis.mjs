@@ -97,7 +97,7 @@ export function analyze(stacks, options = {}) {
 
     total += weight;
     sampleCount += 1;
-    included.push({ frames: names, weight });
+    included.push({ frames: names, weight, at: Number.isFinite(sample.at) ? sample.at : null });
 
     let node = root;
     node.total += weight;
@@ -110,6 +110,7 @@ export function analyze(stacks, options = {}) {
       }
       child.total += weight;
       node = child;
+      if (depth === names.length - 1) node.self += weight;
       if (node.depth > maxDepth) maxDepth = node.depth;
 
       let aggregate = aggregates.get(name);
