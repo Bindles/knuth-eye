@@ -1,5 +1,7 @@
 # knuth-eye
 
+[![CI](https://github.com/Bindles/knuth-eye/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Bindles/knuth-eye/actions/workflows/ci.yml)
+
 **Profile. Flamegraph. Find the 3%.**
 
 ![Node 22+](https://img.shields.io/badge/node-%E2%89%A522-339933)
