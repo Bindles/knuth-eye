@@ -8,7 +8,7 @@
     "knuth-eye": "./bin/knuth-eye.mjs"
   },
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test",
     "demo": "node bin/knuth-eye.mjs demo",
     "site:build": "node site/build.mjs",
     "profile:bench": "node bin/knuth-eye.mjs run -- node bench/workload.mjs"
