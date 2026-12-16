@@ -6,7 +6,7 @@
 
 ![Node 22+](https://img.shields.io/badge/node-%E2%89%A522-339933)
 ![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
-![Tests](https://img.shields.io/badge/tests-54%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-55%20passing-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
 **[Open the live profile atlas](https://knuth-eye-x8hmgc.freebuff.site/demo/)** ·
